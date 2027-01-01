@@ -1,4 +1,4 @@
-# Third-Party Notices
+# Third-Party Notices — Vega Encore
 
 This repository contains our own code (MIT, see `LICENSE`) plus material derived
 from or intended for use with third-party projects. Their licenses are reproduced

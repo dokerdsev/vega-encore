@@ -130,7 +130,7 @@
                        "Area":  "HIP runtime",
                        "Item":  "hipInit/hipGetDeviceCount",
                        "Status":  "FAIL",
-                       "Detail":  "краш в HIP runtime (access violation 0xC0000005) на первом вызове API — ожидаемый блокер gfx900 на Windows: loaded: amdhip64_7.dll | Traceback (most recent call last): |   File \"C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\vega-hip-gfx900\\scripts\\hip_probe.py\", line 76, in \u003cmodule\u003e"
+                       "Detail":  "краш в HIP runtime (access violation 0xC0000005) на первом вызове API — ожидаемый блокер gfx900 на Windows: loaded: amdhip64_7.dll | Traceback (most recent call last): |   File \"C:\\Users\\<user>\\Documents\\deepseek-harness\\default-workspace\\vega-encore\\scripts\\hip_probe.py\", line 76, in \u003cmodule\u003e"
                    },
                    {
                        "Area":  "WDDM",

@@ -60,7 +60,7 @@ docs/12:55 и docs/10:43 подтверждён. Корректность: greed
 2. **B2 `README.md`** — L59/L75 литеральные `` `r`n `` ломают блок структуры; L86 релиз-баннер вставлен
    **внутрь** ```powershell (L83-104) → битый front page. Плюс устаревшие противоречия: L20, L23, L37,
    L90 («ожидаемо exit 2»), L106-114 (ревью с неверным вердиктом), L116-121.
-3. **B3 `release/vega-hip-gfx900-v1.0.0.zip`** — собран до HEAD: внутри `docs/13-usage-persistence.md`,
+3. **B3 `release/vega-encore-v1.0.0.zip`** — собран до HEAD: внутри `docs/13-usage-persistence.md`,
    нет `docs/12`, нет `notes/release-qa-report.md` (ссылки: RELEASE.md:78, README:86), мусор
    `results/_tmp.json`, `SHA256SUMS` устарел. Пересобрать после freeze.
 4. **B4** переименование доки не завершено: `docs/12-usage-persistence.md:1` — заголовок «# 13»;

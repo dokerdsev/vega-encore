@@ -32,21 +32,21 @@ ggml/src/ggml-cuda/ggml-cuda.cu | 18 ++++++++++++++++++
     OK   ggml-hip.dll contains the gfx900 marker
 
 [7] Smoke: llama-cli --list-devices on runtime 721 [build-time runtime (ROCm 7.2.1)]
-    OK   exit -1073741819 (0xC0000005, access violation == HIP runtime crash); log: C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-hip-gfx900\results\hip-runtime-721-listdevices.txt
+    OK   exit -1073741819 (0xC0000005, access violation == HIP runtime crash); log: C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-encore\results\hip-runtime-721-listdevices.txt
     ..   warning not reached (process died before backend init)
 
 [8] Smoke: llama-cli --list-devices on runtime 711 [alternate runtime (ROCm 7.1.1)]
-    OK   exit 0 (success); log: C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-hip-gfx900\results\hip-runtime-711-listdevices.txt
+    OK   exit 0 (success); log: C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-encore\results\hip-runtime-711-listdevices.txt
       Available devices:
         (none)
       [stderr] 0.00.018.270 E ggml_cuda_init: failed to initialize ROCm: no ROCm-capable device is detected; if this is a gfx900 (RX Vega 56/64), Windows HIP SDK 7.x does not support it -- use Vulkan or HIP on Linux.
     OK   gfx900 diagnostics hint present in the output
 
 [9] Smoke: llama-bench -ngl 99 on runtime 721
-    OK   exit -1073741819 (0xC0000005, access violation == HIP runtime crash); log: C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-hip-gfx900\results\hip-bench-721.txt
+    OK   exit -1073741819 (0xC0000005, access violation == HIP runtime crash); log: C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-encore\results\hip-bench-721.txt
 
 [10] Smoke: llama-bench -ngl 99 on runtime 711
-    OK   exit 0 (success); log: C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-hip-gfx900\results\hip-bench-711.txt
+    OK   exit 0 (success); log: C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-encore\results\hip-bench-711.txt
       | model                          |       size |     params | backend    | ngl | threads |            test |                  t/s |
       | ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | --------------: | -------------------: |
       | qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | ROCm       |  99 |       2 |            pp32 |         44.18 В± 0.00 |

@@ -61,7 +61,7 @@ llama.cpp и не в сборке.** Подробности и подтверж�
 cd N:\vega-hip\src\llama.cpp
 git branch vega-gfx900 v1.2.0
 git switch vega-gfx900
-git apply <repo>\vega-hip-gfx900\patches\0001-hip-gfx900-diagnostics.patch
+git apply <repo>\vega-encore\patches\0001-hip-gfx900-diagnostics.patch
 git diff v1.2.0 --stat
 #  ggml/src/ggml-cuda/ggml-cuda.cu | 19 +++++++++++++++++++
 #  1 file changed, 19 insertions(+)

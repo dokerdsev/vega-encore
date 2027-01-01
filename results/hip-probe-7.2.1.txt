@@ -9,10 +9,10 @@
   cmd: python scripts\hip_probe.py N:\vega-hip\rocm-7.2.1\_rocm_sdk_core\bin
   | loaded: amdhip64_7.dll
   | Traceback (most recent call last):
-  |   File "C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-hip-gfx900\scripts\hip_probe.py", line 76, in <module>
+  |   File "C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-encore\scripts\hip_probe.py", line 76, in <module>
   |     sys.exit(main())
   |              ~~~~^^
-  |   File "C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-hip-gfx900\scripts\hip_probe.py", line 43, in main
+  |   File "C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-encore\scripts\hip_probe.py", line 43, in main
   |     err = hip.hipInit(0)
   | OSError: exception: access violation reading 0x0000000000008660
   exit code: 1  (0x00000001)
