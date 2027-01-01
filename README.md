@@ -57,7 +57,8 @@ The original performance target (pp512 at least 15–30 % faster than Vulkan) is
 **not** met on this hardware: HIP is 17–23 % slower on prefill. Decode is at parity
 or faster for IQ1_S and Qwen2.5-1.5B, and slower for Q8_0. The reason is
 architectural: gfx900 has no dp4a or matrix cores, so the MMQ path emulates dot
-products with integer multiplies. Full analysis: [docs/08-final-report.md](docs/08-final-report.md) §13.
+products with integer multiplies. The condensed engineering story is in
+[docs/development-story.md](docs/development-story.md); raw logs are in `results/`.
 
 ## Features
 
@@ -191,7 +192,7 @@ Both scripts exit non-zero on failure and write their logs to `results/`.
 compatible client can use the GPU. Third-party applications that ship their own
 llama.cpp runtime (for example LM Studio) will not pick up this fix — use their
 Vulkan backend or point them at `llama-server`. See
-[docs/12-usage-persistence.md](docs/12-usage-persistence.md) for details.
+[docs/development-story.md](docs/development-story.md) for the project background.
 
 ## Limitations
 
@@ -230,8 +231,7 @@ Vulkan backend or point them at `llama-server`. See
 ## Repository layout
 
 ```
-docs/            Engineering notes (Russian): audit, architecture, build, benchmarks,
-                 diary, analysis (00-12)
+docs/            Development story (English)
 patches/         llama.cpp v1.2.0 diagnostics patch and its README
 shim/            amdhip64_7.dll: generator, bundled HIP headers, build script, README
 scripts/         PowerShell tooling: environment, dependency fetch, builds, benchmarks,
@@ -244,15 +244,8 @@ results/         Raw measurement logs (text)
 ## Documentation
 
 - [RELEASE.md](RELEASE.md) — release notes and verified results.
-- [docs/11-diary.md](docs/11-diary.md) — step-by-step bring-up diary (from "is the GPU
-  visible" to benchmarks).
-- [docs/06-hip-build.md](docs/06-hip-build.md) — build details and workarounds.
-- [docs/08-final-report.md](docs/08-final-report.md) — acceptance report.
-- [docs/12-usage-persistence.md](docs/12-usage-persistence.md) — runtime environment,
-  persistence, and third-party software.
-
-Engineering notes under `docs/` are written in Russian; this README is the English
-entry point for users.
+- [docs/development-story.md](docs/development-story.md) — how the project was
+  developed, without the engineering minutiae.
 
 ## License
 

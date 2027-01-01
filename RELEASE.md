@@ -25,7 +25,7 @@ HIP 5.7 runtime that works on this GPU. Vega Encore bridges the two worlds:
 | Path | Contents |
 |---|---|
 | `README.md` | Overview, quick start, build instructions, limitations |
-| `docs/00`–`docs/12` | Engineering notes: audit, architecture, build, benchmarks, diary, analysis (Russian) |
+| `docs/development-story.md` | How the project was developed (English) |
 | `shim/` | Shim source, generator, bundled HIP headers, build script, README |
 | `patches/` | Diagnostics patch for llama.cpp v1.2.0 and its README |
 | `scripts/` | PowerShell tooling: environment, dependencies, builds, benchmarks, bring-up, smoke tests |
@@ -34,8 +34,8 @@ HIP 5.7 runtime that works on this GPU. Vega Encore bridges the two worlds:
 | `results/` | Raw measurement logs (text) |
 
 Binaries and models are **not** included (size and licensing). The working build is
-produced by `scripts/build-gfx900-mmq.ps1`; the bring-up sequence is documented in
-`docs/11-diary.md`.
+produced by `scripts/build-gfx900-mmq.ps1`; the development story is in
+`docs/development-story.md`.
 
 ## Verified functionality
 
@@ -105,7 +105,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\hip-llamacpp-smoke.ps1
 
 Both commands must exit 0. The smoke test compares the generated GPU text with the
 CPU reference in `tests/expected/qwen2-0.5b-q8_0-hello.txt` and exits 1 on a
-mismatch. Full acceptance details: `docs/08-final-report.md` §13.
+mismatch. Raw evidence is in `results/` and `notes/`.
 
 ## Pre-release QA
 

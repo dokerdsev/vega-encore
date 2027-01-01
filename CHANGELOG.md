@@ -21,10 +21,9 @@ under Windows, using the driver-shipped HIP 5.7 runtime.
   `hip-llamacpp-smoke.ps1` (device, benchmark, and GPU-vs-CPU answer comparison).
 - `scripts/build-gfx900-mmq.ps1`: reproducible build of the working configuration
   (code object v4, `--no-offload-compress`, `GGML_CUDA_FORCE_MMQ`, shim deployment).
-- `docs/11-diary.md`: step-by-step bring-up diary (visibility → kernel → llama.cpp →
-  correctness → speed → FORCE_MMQ → Tensile → rocBLAS).
-- `docs/12-usage-persistence.md`: runtime environment, persistence, and third-party
-  software notes.
+- `docs/development-story.md`: concise narrative of how the project was
+  developed, from the first failed attempts to a working build.
+
 - `notes/`: FORCE_MMQ, Tensile gfx900, rocBLAS end-to-end, QA, and review reports.
 - `patches/0001-hip-gfx900-diagnostics.patch`: 19-line diagnostics patch for
   llama.cpp v1.2.0.
