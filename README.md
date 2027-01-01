@@ -1,31 +1,48 @@
-# Vega Encore — HIP-бэкенд llama.cpp для RX Vega 56 (gfx900) под Windows
+# Vega Encore
 
-**Vega Encore — экспериментальный релиз v1.0.0 (2027-01-01).** Проверен на одной карте и одном драйвере,
-на нескольких небольших квантованных моделях; на чужом компьютере не проверялся. Что входит
-и какие ограничения — [RELEASE.md](RELEASE.md), история — [CHANGELOG.md](CHANGELOG.md),
-QA-прогон субагентом на этой же машине — [notes/release-qa-report.md](notes/release-qa-report.md).
+**Experimental HIP backend for llama.cpp on AMD RX Vega 56 (gfx900) under Windows.**
 
-Проект закрывает исходное ТЗ «нативный HIP-бэкенд llama.cpp для AMD RX Vega 56 (gfx900)
-на Windows x64 без WSL». Итог: **llama.cpp считает на этой карте через HIP**, хотя AMD
-не поддерживает gfx900 в своих HIP SDK для Windows.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/release-v1.0.0-informational.svg)](https://github.com/dokerdsev/vega-encore/releases/tag/v1.0.0)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey.svg)](#requirements)
+[![GPU](https://img.shields.io/badge/GPU-gfx900%20%7C%20RX%20Vega%2056%2F64-red.svg)](#requirements)
 
-Репозиторий: **Vega Encore**; релизный архив — `vega-encore-v1.0.0.zip`.
+> This release was validated on a single GPU (Radeon RX Vega 56), a single driver
+> version, and a small set of quantized models. It has not been tested on other
+> hardware. Prefill is slower than the Vulkan backend; generation speed depends on
+> the model. See [RELEASE.md](RELEASE.md) for details and known limitations.
 
-## Как это устроено (коротко)
+---
 
-1. Драйвер Adrenalin кладёт в `C:\Windows\System32` **HIP 5.7 runtime** (`amdhip64.dll`) —
-   он gfx900 видит, а портативные wheels ROCm 7.x — нет.
-2. Прослойка **`amdhip64_7.dll`** (`shim/`) переадресует 554 экспорта 5.7-рантайма в
-   имена, которые ждут бинарники HIP SDK 7.x, и сама реализует
-   `hipGetDevicePropertiesR0600` (перекладка `hipDeviceProp_t` 5.7→R0600) и
-   `hipExtGetLastError`.
-3. `ggml-hip` собирается с **`-mcode-object-version=4`** (v5/v6 рантайм 5.7 не
-   принимает) и **`-DGGML_CUDA_FORCE_MMQ`**, чтобы prefill не уходил в rocBLAS
-   (там нет рабочих `T,N`-ядер gfx900).
+## Overview
 
-## Результат приёмки (2 потока, default ubatch 512, `-r 3`)
+AMD does not support Polaris/Vega-class GPUs (gfx900) in the Windows HIP SDK, so
+llama.cpp's HIP backend normally reports zero devices on an RX Vega 56. Vega Encore
+makes the HIP backend usable on that GPU through three small, well-understood
+pieces:
 
-| Модель | Тест | HIP | Vulkan | CPU | HIP/Vulkan |
+1. **Driver HIP 5.7 runtime.** The Adrenalin driver installs `amdhip64.dll` in
+   `C:\Windows\System32`. Unlike the portable ROCm 7.x wheels, this runtime does
+   enumerate and execute kernels on gfx900.
+2. **ABI shim (`amdhip64_7.dll`).** Binaries built against HIP SDK 7.x import
+   symbols the 5.7 runtime does not export. The shim forwards all 554 exports to
+   the driver runtime and implements the missing entry points
+   (`hipGetDevicePropertiesR0600`, `hipExtGetLastError`), translating the old
+   `hipDeviceProp_t` into the new layout.
+3. **Compatible build flags.** `ggml-hip` is built with
+   `-mcode-object-version=4` (the 5.7 runtime rejects v5/v6 for gfx900) and
+   `-DGGML_CUDA_FORCE_MMQ` (dense matmuls use ggml's own MMQ kernels instead of
+   rocBLAS, whose gfx900 `T,N` path is broken in this stack).
+
+The result is a working HIP path for llama.cpp on RX Vega 56 — verified end to end
+with generation output identical to the CPU build.
+
+## Acceptance results
+
+Measured on Windows 11, Radeon RX Vega 56, Adrenalin 31.0.21927.6001, 2 threads,
+default ubatch 512, `-r 3` (higher is better):
+
+| Model | Test | HIP | Vulkan | CPU | HIP / Vulkan |
 |---|---|---:|---:|---:|---:|
 | Qwen2.5-0.5B Q8_0 | pp512 | 3110.39 | 3881.00 | 132.66 | 0.80× |
 | Qwen2.5-0.5B Q8_0 | tg128 | 176.96 | 232.41 | 31.28 | 0.76× |
@@ -34,171 +51,219 @@ QA-прогон субагентом на этой же машине — [notes/
 | Qwen2.5-1.5B Q5_K_M | pp512 | 1071.72 | 1386.21 | — | 0.77× |
 | Qwen2.5-1.5B Q5_K_M | tg128 | 108.93 | 89.71 | — | 1.21× |
 
-**Вердикт:** функциональные критерии ТЗ выполнены; цель «pp512 ≥ +15–30 % к Vulkan» —
-**не достигнута** (HIP на prefill в 0.76–0.83× от Vulkan); tg128 в норме для IQ1_S и
-1.5B Q5_K_M, хуже для Q8_0. Подробный разбор — [docs/08](docs/08-final-report.md) §13,
-[docs/11](docs/11-diary.md) записи 11–13.
+**Verdict.** Functional goals are met: HIP works on gfx900, generation output is
+byte-identical to the CPU build, and memory stays far below the 7.1 GB budget.
+The original performance target (pp512 at least 15–30 % faster than Vulkan) is
+**not** met on this hardware: HIP is 17–23 % slower on prefill. Decode is at parity
+or faster for IQ1_S and Qwen2.5-1.5B, and slower for Q8_0. The reason is
+architectural: gfx900 has no dp4a or matrix cores, so the MMQ path emulates dot
+products with integer multiplies. Full analysis: [docs/08-final-report.md](docs/08-final-report.md) §13.
 
-## Быстрый старт (нужна уже собранная сборка)
+## Features
 
-Здесь проверяется только работоспособность **уже собранной** HIP-сборки
-(`$env:VEGA_ROOT\build\hip`) на модели GGUF. Если сборки нет — сначала раздел
-«Сборка с нуля» ниже. Ничего из этого **не проверялось на чужом компьютере** — только
-на одной карте и одном драйвере (см. [RELEASE.md](RELEASE.md)).
+- Works on gfx900 with the driver-shipped HIP 5.7 runtime — no admin rights required.
+- Verified quantized models: Q8_0, Q5_K_M, IQ1_S (MMQ/MMVQ kernels).
+- Default ubatch (512) works with `GGML_CUDA_FORCE_MMQ`.
+- FlashAttention available (`-fa on` / `-fa auto`).
+- Memory footprint: about 0.57 GB of GPU buffers for a 0.5B Q8_0 model with a
+  2048-token context; about 0.99 GB with a 32K context.
+- Reproducible: PowerShell build scripts, a deterministic shim generator, and
+  offline-bundled HIP headers.
+- Honest documentation: acceptance numbers, limitations, and failure modes are
+  written down and reproducible.
+
+## Requirements
+
+- Windows 10 or 11, x64.
+- AMD Radeon RX Vega 56 or Vega 64 (gfx900).
+- AMD Adrenalin driver that ships the HIP 5.7 runtime
+  (`C:\Windows\System32\amdhip64.dll`; validated with 31.0.21927.6001).
+- No administrator rights are needed for the runtime path.
+
+To build from source you additionally need:
+
+- **MSVC + Windows SDK.** `scripts/fetch-deps.ps1` does not install a compiler.
+  Either install **Visual Studio Build Tools 2022** (workload *Desktop development
+  with C++*) with **Windows SDK 10.0.26100** — `scripts/env.ps1` locates them
+  automatically — or use a portable MSVC layout under `N:\toolchain\msvc` with the
+  SDK under `N:\toolchain\winsdk\c` (paths are defined in `scripts/env.ps1`).
+- **CMake 3.24+ and Ninja** (not downloaded by the scripts).
+- **Python 3.10+** for `scripts/hip_probe.py` and `shim/gen_shim.py` (not required
+  for the build itself).
+
+## Quick start (with an existing build)
+
+These commands verify an already-built HIP installation. If you do not have one,
+follow [Build from source](#build-from-source) first.
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass -Force
-$env:VEGA_ROOT = 'N:\vega-hip'          # каталог с build\, rocm-7.2.1\, models\
-. .\scripts\hip-env.ps1                  # PATH + ROCBLAS_TENSILE_LIBPATH + проверка драйвера/шима
+$env:VEGA_ROOT = 'N:\vega-hip'          # directory containing build\, rocm-7.2.1\, models\
+. .\scripts\hip-env.ps1                 # PATH, ROCBLAS_TENSILE_LIBPATH, sanity checks
 
-# 1) карта видна рантайму:
+# 1) The GPU is visible to the HIP runtime
 & "$env:VEGA_ROOT\build\hip\bin\llama-cli.exe" --list-devices
 #   ROCm0: Radeon RX Vega (8176 MiB, 8048 MiB free)
 
-# 2) простейшее ядро a+b (exit 0, RESULT: OK):
+# 2) A minimal HIP kernel (a + b) runs and matches the CPU
 powershell -ExecutionPolicy Bypass -File .\scripts\hip-kernel-bringup.ps1
+#   exit 0, RESULT: OK (0/1024 mismatches)
 
-# 3) llama.cpp end-to-end (exit 0, ответ совпадает с CPU):
+# 3) llama.cpp runs on the GPU and matches the CPU reference answer
 powershell -ExecutionPolicy Bypass -File .\scripts\hip-llamacpp-smoke.ps1
+#   exit 0, "OK: GPU answer matches the CPU reference"
 ```
 
-## Сборка с нуля
+Both scripts exit non-zero on failure and write their logs to `results/`.
 
-Порядок (Windows x64, без прав администратора):
+## Build from source
 
-1. **llama.cpp v1.2.0.** Клонируйте в `$env:VEGA_ROOT\src\llama.cpp` (именно этот путь
-   по умолчанию использует `scripts/build-gfx900-mmq.ps1`):
-   `git clone https://github.com/ggml-org/llama.cpp "$env:VEGA_ROOT\src\llama.cpp"`,
-   затем `git -C "$env:VEGA_ROOT\src\llama.cpp" checkout 7b923e6` (это тег v1.2.0).
-   В upstream нет ветки `vega-gfx900` — в этом
-   проекте она создавалась локально: коммиты `7de3b7f`, `e7dc1b7` (позже `c66785f`) —
-   это ровно `7b923e6` **+ наш патч**. Если в логах проекта/QA встречается `e7dc1b7`,
-   речь о локальной сборке v1.2.0 с патчем, а не об upstream-коммите.
-2. **Патч** (путь к патчу абсолютный: `git -C <llama.cpp>` иначе не найдёт файл):
-   `git -C "$env:VEGA_ROOT\src\llama.cpp" apply "$PWD\patches\0001-hip-gfx900-diagnostics.patch"`.
-   Проверка применимости к чистому v1.2.0: `git apply --check` → `1 file changed,
-   19 insertions(+)`.
-   В логах проекта встречается локальный коммит `e7dc1b7` — там патч был ещё
-   18-строчным; в релизном патче 19 строк (правка текста подсказки).
-3. **Зависимости и SDK:** `scripts/fetch-deps.ps1` (ROCm wheels 7.2.1, официальные
-   сборки llama.cpp, модели Qwen2.5-1.5B Q5_K_M **и Qwen2.5-0.5B Q8_0** для smoke-теста)
-   и при необходимости `scripts/fetch-rocm.ps1 -Version 7.1.1`. Компилятор и CMake/Ninja
-   эти скрипты **не ставят** — см. «Требования».
-4. **Прослойка:** `shim/build-shim.ps1` → `shim/out/amdhip64_7.dll`. Исходник
-   генерируется `python shim/gen_shim.py` (офлайн, заголовки HIP 5.7.1/7.2.1 лежат в
-   `shim/headers/`); готовый `amdhip64_7_shim.c` закоммичен.
-5. **Сборка llama.cpp:** `scripts/build-gfx900-mmq.ps1` — собирает `ggml-hip` с
-   `-mcode-object-version=4 --no-offload-compress -DGGML_CUDA_FORCE_MMQ` и копирует
-   шим в `build\hip\bin`.
-6. **Проверки:** `scripts/hip-kernel-bringup.ps1` (ядро a+b) и
-   `scripts/hip-llamacpp-smoke.ps1` (устройство, llama-bench и сверка greedy-ответа GPU
-   с CPU-эталоном `tests/expected/qwen2-0.5b-q8_0-hello.txt`; при расхождении — exit 1).
+1. **Get llama.cpp v1.2.0.** Clone into `$env:VEGA_ROOT\src\llama.cpp` (the path
+   expected by `scripts/build-gfx900-mmq.ps1`) and check out the release commit:
 
-## Требования
+   ```powershell
+   git clone https://github.com/ggml-org/llama.cpp "$env:VEGA_ROOT\src\llama.cpp"
+   git -C "$env:VEGA_ROOT\src\llama.cpp" checkout 7b923e6   # v1.2.0
+   ```
 
-- Windows 10/11 x64; GPU gfx900 (RX Vega 56/64); драйвер Adrenalin с HIP 5.7 runtime в
-  `C:\Windows\System32` (проверено на 31.0.21927.6001).
-- **MSVC + Windows SDK.** `fetch-deps.ps1` их не скачивает. Варианты:
-  * **Visual Studio Build Tools 2022** с workload «Desktop development with C++» +
-    Windows SDK 10.0.26100: `scripts/env.ps1` находит их автоматически (vswhere /
-    стандартные каталоги `C:\Program Files (x86)\Microsoft Visual Studio` и
-    `C:\Program Files (x86)\Windows Kits\10`);
-  * **портативный MSVC** (как в этом проекте): распаковка в
-    `N:\toolchain\msvc` (ожидается
-    `N:\toolchain\msvc\Contents\VC\Tools\MSVC\<ver>\bin\Hostx64\x64\cl.exe`) и
-    Windows SDK в `N:\toolchain\winsdk\c`; эти пути зашиты в `scripts/env.ps1` —
-    при другой раскладке поправьте `$portableRoot` / `$roots`.
-- **CMake ≥ 3.24 и Ninja** — `fetch-deps.ps1` их не скачивает. Либо установите (pip/VS),
-  либо используйте портативные из `N:\toolchain` (как в этом проекте); `build-gfx900-mmq.ps1`
-  вызывает `cmake`/`ninja` из `PATH`.
-- Python 3.10+ — для `scripts/hip_probe.py` и `shim/gen_shim.py` (диагностика и
-  кодогенерация; для самой сборки не требуется).
+   There is no `vega-gfx900` branch upstream: the commits `7de3b7f` and `e7dc1b7`
+   (later `c66785f`) mentioned in the logs are local commits that equal upstream
+   `7b923e6` plus the diagnostics patch.
 
-## Статус v1.0.0
+2. **Apply the diagnostics patch** (use an absolute path — `git -C` resolves
+   relative paths against the llama.cpp directory):
 
-| Направление | Статус | Где |
+   ```powershell
+   git -C "$env:VEGA_ROOT\src\llama.cpp" apply "$PWD\patches\0001-hip-gfx900-diagnostics.patch"
+   # verify against a clean v1.2.0: git apply --check -> 1 file changed, 19 insertions(+)
+   ```
+
+3. **Fetch dependencies and the HIP SDK:**
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\scripts\fetch-deps.ps1
+   ```
+
+   This downloads the ROCm 7.2.1 wheels, the official llama.cpp builds, and the
+   test models (Qwen2.5-1.5B Q5_K_M and Qwen2.5-0.5B Q8_0 for the smoke test).
+   It does **not** install MSVC, the Windows SDK, CMake, or Ninja.
+   Optionally fetch another runtime with `scripts/fetch-rocm.ps1 -Version 7.1.1`.
+
+4. **Build the shim:**
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\shim\build-shim.ps1
+   ```
+
+   The generator (`python shim\gen_shim.py`) regenerates the shim source offline
+   from the bundled HIP headers; the generated source is committed as well.
+
+5. **Build llama.cpp with the gfx900 configuration:**
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\scripts\build-gfx900-mmq.ps1
+   ```
+
+   This configures CMake with `-mcode-object-version=4 --no-offload-compress
+   -DGGML_CUDA_FORCE_MMQ`, builds `llama-cli`, `llama-bench`, and `llama-server`,
+   and copies the shim next to them.
+
+6. **Verify:** run `scripts/hip-kernel-bringup.ps1` and
+   `scripts/hip-llamacpp-smoke.ps1` as shown in the quick start.
+
+## Usage
+
+```powershell
+. .\scripts\hip-env.ps1
+
+# Interactive generation
+& "$env:VEGA_ROOT\build\hip\bin\llama-cli.exe" -m "$env:VEGA_ROOT\models\Qwen2.5-0.5B-Instruct-Q8_0.gguf" `
+    -ngl 99 -t 2 -p "Hello, my name is" -n 32
+
+# Benchmarks (prefill / token generation)
+& "$env:VEGA_ROOT\build\hip\bin\llama-bench.exe" -m <model.gguf> -p 512 -n 128 -r 3 -ngl 99 -t 2
+
+# OpenAI-compatible server
+& "$env:VEGA_ROOT\build\hip\bin\llama-server.exe" -m <model.gguf> -ngl 99 -t 2 --port 8080
+```
+
+`llama-server` exposes an OpenAI-compatible API at `http://127.0.0.1:8080/v1`, so any
+compatible client can use the GPU. Third-party applications that ship their own
+llama.cpp runtime (for example LM Studio) will not pick up this fix — use their
+Vulkan backend or point them at `llama-server`. See
+[docs/12-usage-persistence.md](docs/12-usage-persistence.md) for details.
+
+## Limitations
+
+- **Prefill is slower than Vulkan** (0.76–0.83×). This is a hardware limitation of
+  gfx900 (no dp4a, no matrix cores) compounded by the Vulkan shader tuning.
+- **rocBLAS path is unusable.** Tensile kernels for gfx900 can be generated and
+  rocBLAS accepts them, but the `T,N` (`Bljk`) dispatch that llama.cpp needs fails.
+  The working path is forced MMQ.
+- **F16 / BF16 / IQ1_M with ubatch > 8.** `GGML_CUDA_FORCE_MMQ` only routes
+  quantized types through MMQ. For these types the matmul still goes to rocBLAS
+  and is expected to fail; use `-ub 8` as a workaround. This was not exhaustively
+  tested for every type.
+- **FlashAttention:** `-fa on` / `-fa auto` work; `-fa off` with ubatch > 8 crashes
+  in rocBLAS. Keep the default (`auto`) or use `-ub 8`.
+- **Perplexity on HIP was not measured.** The −0.31 % and −1.34 % figures in the
+  engineering notes come from the Vulkan path.
+- **Quant coverage** is limited to the tested types (Q8_0, Q5_K_M, IQ1_S).
+  Byte-identical comparison with the CPU build was performed for Q8_0 and IQ1_S
+  only. `test-backend-ops` was not run.
+- **Driver dependency:** the setup relies on the HIP 5.7 runtime shipped with the
+  Adrenalin driver. A driver update may replace it.
+- **Single-machine validation:** tested on one card and one driver version; not
+  validated on another computer.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
 |---|---|---|
-| HIP runtime на gfx900 (драйверный 5.7) | ✅ видит карту, исполняет ядра | `docs/11` записи 6–7, `scripts/hip-kernel-bringup.ps1` |
-| llama.cpp на HIP (прослойка + cov4 + FORCE_MMQ) | ✅ работает, ubatch 512, ответы = CPU | `docs/11` записи 9–11, `scripts/hip-llamacpp-smoke.ps1` |
-| FlashAttention | ✅ `-fa on`/`auto` работают; ⚠️ `-fa off` при ubatch > 8 падает (rocBLAS `Bljk`) | `docs/08` §13, `notes/release-qa-report.md` |
-| VRAM | ✅ Q8_0 0.5B + ctx 32768 ≈ 992 MiB (≤ 7.1 ГБ) | `docs/08` §13, `results/release-vram-verbose.txt` |
-| rocBLAS/Tensile gfx900 | ⚠️ ядра собраны (2718), `sgemm` TT/NT OK; класс `T,N` не диспатчится → рабочий путь MMQ | `docs/07`, `docs/11` записи 12–13 |
-| Baseline 2 (Vulkan) | ✅ рабочий альтернативный GPU-путь, быстрее на prefill | `docs/03`, `docs/05` |
-| Сторонний софт (LM Studio и др.) | ⚠️ свой runtime не подхватит фикс; используйте Vulkan или наш `llama-server` | `docs/12` |
-| Perplexity на HIP | ⚠️ **не измерялась** (−0.31 % / −1.34 % — это Vulkan, не HIP) | `docs/05` §4 |
+| `--list-devices` prints `(none)`, exit 0 | Running portable ROCm 7.x wheels, which do not support gfx900 | Use the driver HIP 5.7 runtime and the shim (see above) |
+| `shared object initialization failed` | Code object version v5/v6, rejected by the 5.7 runtime | Rebuild with `-mcode-object-version=4` |
+| `hipGetDevicePropertiesR0600` not found / `0xC0000139` | `amdhip64_7.dll` shim missing next to the binaries | Build the shim and copy it into `build\hip\bin` |
+| `TensileLibrary.dat` not found | rocBLAS path is used (ubatch > 8) without gfx900 kernels | Use `-ub 8` or rebuild with `-DGGML_CUDA_FORCE_MMQ` |
+| `CUBLAS_STATUS_INTERNAL_ERROR` on prefill | rocBLAS `T,N` (`Bljk`) dispatch fails | Same as above |
+| GPU not detected after a driver update | Driver replaced the HIP 5.7 runtime | Re-check `amdhip64.dll` version and the shim |
 
-## Структура
+## Repository layout
 
 ```
-docs/
-  00-environment-audit.md     аудит железа/драйвера/тулчейна
-  01-stage1-hip-runtime.md    проверка HIP runtime и rocBLAS-поддержки gfx900 (итерация 1)
-  02-architecture.md          карта gfx900-поддержки в llama.cpp v1.2.0
-  03-test-report.md           отчёт о тестировании (итерация 1)
-  04-runtime-recheck.md       перепроверка runtime 7.2.1 / 7.1.1 / 6.4.4-эпоха
-  05-bench-gap.md             матрица Vulkan, IQ1_S, истинный CPU-PPL, ловушка -ngl 0
-  06-hip-build.md             сборка GGML_HIP=ON под gfx900: обойдённые дефекты, смоуки
-  07-rocblas-gfx900.md        rocBLAS/Tensile для gfx900: пайплайн и результаты
-  08-final-report.md          ИТОГОВЫЙ отчёт + финальная приёмка v1.0.0 (§13)
-  09-review.md                независимое ревью пакета (BLOCKER нет)
-  10-review-fixes.md          что исправлено по итогам ревью
-  11-diary.md                 дневник bring-up: карта → ядро → llama.cpp → корректность → скорость
-  12-usage-persistence.md     перманентность окружения, запуск, сторонний софт
-tests/
-  add_arrays.hip              простейшее ядро a+b (компилируется под gfx900)
-shim/
-  README.md                   зачем прослойка, как устроена, как собрать
-  gen_shim.py                 генератор amdhip64_7_shim.c (офлайн, из заголовков в headers/)
-  headers/                    HIP 5.7.1 и 7.2.1 hip_runtime_api.h (MIT, AMD)
-  build-shim.ps1              сборка amdhip64_7.dll
-  amdhip64_7_shim.c           сгенерированный исходник прослойки
-scripts/
-  env.ps1                     окружение: портативный MSVC + Windows SDK + ROCm/HIP
-  fetch-deps.ps1              ROCm wheels 7.2.1, сборки llama.cpp, модель
-  fetch-rocm.ps1              портативная установка ROCm (7.1.1/7.2/7.2.1/6.4.4)
-  verify-stack.ps1            предполётная проверка стека
-  build-gfx900-mmq.ps1        сборка рабочего конфига (cov4 + --no-offload-compress + FORCE_MMQ) + шим
-  build-llama.ps1             сборка llama.cpp (cpu / hip gfx900 / vulkan)
-  build-hip-artifacts.ps1     HIP-сборка с патчем + смоуки на 7.2.1 и 7.1.1
-  build-all.ps1               полный конвейер
-  build-rocblas-gfx900.ps1    TensileLibrary_gfx900 (Plan/Tensile/Full)
-  bench.ps1                   llama-bench / llama-perplexity + VRAM
-  bench-matrix.ps1            матрица замеров
-  hip_probe.py                проверка HIP runtime без компилятора (ctypes)
-  hip-env.ps1                 окружение для запуска HIP-сборок
-  hip-kernel-bringup.ps1      bring-up ядра на драйверном HIP 5.7
-  hip-llamacpp-smoke.ps1      запуск llama.cpp через прослойку (устройство → bench → сверка ответа с CPU)
-patches/
-  0001-hip-gfx900-diagnostics.patch   диагностика «0 HIP-устройств» с подсказкой про gfx900
-notes/                        отчёты: FORCE_MMQ, Tensile, rocBLAS end-to-end, release QA
-results/                      сырые логи замеров (текстом)
+docs/            Engineering notes (Russian): audit, architecture, build, benchmarks,
+                 diary, analysis (00-12)
+patches/         llama.cpp v1.2.0 diagnostics patch and its README
+shim/            amdhip64_7.dll: generator, bundled HIP headers, build script, README
+scripts/         PowerShell tooling: environment, dependency fetch, builds, benchmarks,
+                 bring-up and smoke tests
+tests/           Minimal HIP kernel and CPU reference answers for the smoke test
+notes/           Agent reports: FORCE_MMQ, Tensile gfx900, rocBLAS end-to-end, QA and review
+results/         Raw measurement logs (text)
 ```
 
-## Ограничения
+## Documentation
 
-* **Производительность:** Vulkan на prefill быстрее HIP (0.76–0.83×); причина — у gfx900
-  нет dp4a/матричных ядер, MMQ-путь эмулирует их через `v_mul_i32_i24`.
-* **rocBLAS-путь:** Tensile-ядра gfx900 собраны и принимаются, но нужный llama.cpp
-  класс `T,N` (`Bljk`) не диспатчится — prefill идёт через MMQ.
-* **FlashAttention:** `-fa off` при ubatch > 8 падает в rocBLAS; используйте `auto`/`on`
-  (по умолчанию `auto`) или `-ub 8` с `-fa off`.
-* **Драйвер:** нужен Adrenalin с HIP 5.7 runtime в System32 (проверено на
-  31.0.21927.6001); обновление драйвера может заменить рантайм.
-* **Сторонний софт:** LM Studio и подобные со своим llama.cpp-рантаймом фикс не
-  подхватят — используйте Vulkan-бэкенд или наш `llama-server` (OpenAI API).
-* **Perplexity на HIP не измерялась.** −0.31 % (8 чанков) и −1.34 % (IQ1_S, 1 чанк) —
-  результаты **Vulkan**-пути; PPL-критерий ТЗ «≤ 0.1 % к CPU» формально не подтверждён
-  ни для одного GPU-пути на этой машине.
-* **Кванты:** проверены Q8_0, Q5_K_M, IQ1_S; посимвольное совпадение с CPU — Q8_0 и
-  IQ1_S. «Полный quant support» не заявляется, `test-backend-ops` не прогонялся.
-* **F16 / BF16 / IQ1_M при ubatch > 8**: FORCE_MMQ не спасает (MMQ только для квантованных
-  типов) — такие matmul уходят в rocBLAS и, вероятно, падают; обход — `-ub 8`.
-* Стенд аппаратно нестабилен под длительной нагрузкой (MCE/Kernel-Power 41); замеры
-  выполнены с `-t 2` — это влияет на абсолютные tg-цифры.
+- [RELEASE.md](RELEASE.md) — release notes and verified results.
+- [docs/11-diary.md](docs/11-diary.md) — step-by-step bring-up diary (from "is the GPU
+  visible" to benchmarks).
+- [docs/06-hip-build.md](docs/06-hip-build.md) — build details and workarounds.
+- [docs/08-final-report.md](docs/08-final-report.md) — acceptance report.
+- [docs/12-usage-persistence.md](docs/12-usage-persistence.md) — runtime environment,
+  persistence, and third-party software.
 
-## Лицензия
+Engineering notes under `docs/` are written in Russian; this README is the English
+entry point for users.
 
-**MIT** — весь код и документация репозитория (см. [LICENSE](LICENSE), SPDX-заголовки
-в исходниках). Сторонние компоненты — тоже MIT: HIP-заголовки AMD и llama.cpp;
-уведомления — [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Сторонние компоненты (llama.cpp, ROCm/rocBLAS/Tensile) —
-MIT и в архив не входят.
+## License
+
+MIT — see [LICENSE](LICENSE). All source files carry SPDX headers. Third-party
+components are MIT as well: AMD HIP headers (bundled as generator inputs), llama.cpp
+(patch target), and ROCm/rocBLAS/Tensile. See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No third-party binaries are
+distributed.
+
+## Links
+
+- Repository: <https://github.com/dokerdsev/vega-encore>
+- Release v1.0.0: <https://github.com/dokerdsev/vega-encore/releases/tag/v1.0.0>
+- Issue tracker: <https://github.com/dokerdsev/vega-encore/issues>
