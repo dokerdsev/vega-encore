@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+# Real GPU tests: require a self-hosted Windows runner with a gfx900 GPU.
+# See docs/ci.md for the one-time runner setup.
+name: tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+jobs:
+  gpu:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'gpu'
+    runs-on: [self-hosted, windows, gpu]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the GPU test suite
+        shell: pwsh
+        env:
+          VEGA_ROOT: ${{ vars.VEGA_ROOT || 'N:\vega-hip' }}
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-tests.ps1 -VegaRoot $env:VEGA_ROOT
+      - name: Upload test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpu-test-logs
+          path: results/test-*.txt
+          if-no-files-found: ignore

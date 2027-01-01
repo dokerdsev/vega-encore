@@ -25,6 +25,7 @@ PUBLIC_EN = [
     'THIRD_PARTY_NOTICES.md',
     'docs/development-story.md',
     'docs/rocblas-gfx900-fix.md',
+    'docs/ci.md',
     'shim/README.md',
     'patches/README.md',
     'notes/audit-hacks.md',

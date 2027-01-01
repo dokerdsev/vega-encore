@@ -16,6 +16,6 @@ backed by a committed log or a runnable check, and the working tree must stay gr
 | 5 | M10 deps | SHA256 pins and verification in `scripts/fetch-deps.ps1` | hashes match local downloads |
 | 6 | L1/L4 cleanup | `--no-offload-compress` wording; host crash data removed from `results/hip-probe-7.2.1.txt` | no unrelated host logs |
 
-Backlog left for later (explicitly out of scope): automated GPU CI (needs a
+See also: automated GPU CI is now wired (`.github/workflows/tests.yml`, self-hosted Windows runner, see `docs/ci.md`) and F16 ubatch behaviour is recorded (`results/f16-*`). Still out of scope: BF16/IQ1_M recordings (models absent), old log encodings. Original wording: automated GPU CI (needs a
 self-hosted runner), F16/BF16/IQ1_M `-ub 8` recordings (models not available), and
 log-encoding cleanup for old captures.

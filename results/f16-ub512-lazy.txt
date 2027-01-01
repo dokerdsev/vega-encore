@@ -1,0 +1,41 @@
+llama-cli.exe : 
+строка:1 знак:494
++ ... .txt"; $o = & "$bin\llama-cli.exe" -m $m -p 'Hello' -n 8 -ngl 99 -t 2 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+rocBLAS error: Cannot read N:\vega-hip\build\hip\bin\/rocblas/library/TensileLibrary.dat: No such file or directory for
+ GPU arch : gfx900
+ List of available TensileLibrary Files : 
+
+rocBLAS error: Could not initialize Tensile host:
+directory_iterator::directory_iterator: The system cannot find the path specified.: "N:\vega-hip\build\hip\bin\/rocblas
+/library"
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b3-e7dc1b7
+model      : N:\vega-hip\models\qwen2.5-0.5b-instruct-fp16.gguf
+ftype      : F16
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Hello

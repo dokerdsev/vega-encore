@@ -62,7 +62,9 @@ Verified properties:
   times 2s → 128.0 expected, 128.0 actual);
 - sgemm throughput for 512x896x896: TT ≈ 6.3, TN ≈ 6.0, NT ≈ 6.35, NN ≈ 4.2 TFLOPS
   (the fallback catalog gives 2.5–3.7 TFLOPS);
-- `-fa off` with `-ub 64` no longer crashes;
+- `-fa off` with `-ub 64` no longer crashes (`results/fa-off-ub64.txt`);
+- F16 models work at `-ub 512` (`results/f16-ub512-tuned.txt`); with the lazy
+  catalog the same run crashes, so the fix also removes the F16 ubatch limitation;
 - llama.cpp prefill is no longer slower than Vulkan.
 
 ## Measured results

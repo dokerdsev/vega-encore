@@ -77,9 +77,10 @@ gfx900 has no dp4a or matrix cores, so the MMQ path emulates dot products.
   rocBLAS, but rocBLAS 7.2.1 does not load the lazy catalog, so the `T,N` dispatch
   that llama.cpp requires fails. A monolithic Tensile catalog fixes it on `main`
   (see `docs/rocblas-gfx900-fix.md`); this archive still uses forced MMQ.
-- **F16 / BF16 / IQ1_M with ubatch > 8:** `GGML_CUDA_FORCE_MMQ` only routes
-  quantized types to MMQ. For these types the matmul still reaches rocBLAS and is
-  expected to fail; use `-ub 8`. This has not been exhaustively tested.
+- **F16 with ubatch > 8:** F16 matmul reaches rocBLAS even in the forced-MMQ
+  build. This archive uses the lazy Tensile catalog, where ubatch 512 crashes; use
+  `-ub 8`, or switch to the monolithic catalog documented on `main`
+  (`docs/rocblas-gfx900-fix.md`). BF16 and IQ1_M were not tested.
 - **FlashAttention:** `-fa on` / `-fa auto` work; `-fa off` with ubatch > 8 crashes in
   rocBLAS. Keep the default or use `-ub 8`.
 - **Perplexity on HIP was not measured.** The −0.31 % (8 chunks) and −1.34 % (IQ1_S,

@@ -233,10 +233,12 @@ Vulkan backend or point them at `llama-server`. See
   load the lazy Tensile catalog for gfx900, so only `T,T` dispatches while llama.cpp
   needs `T,N`. The optional tuned rocBLAS path (see above) fixes this with a
   monolithic catalog; the forced-MMQ build remains the reference configuration.
-- **F16 / BF16 / IQ1_M with ubatch > 8.** `GGML_CUDA_FORCE_MMQ` only routes
-  quantized types through MMQ. For these types the matmul still goes to rocBLAS
-  and is expected to fail; use `-ub 8` as a workaround. This was not exhaustively
-  tested for every type.
+- **F16 with ubatch > 8.** `GGML_CUDA_FORCE_MMQ` only routes quantized types
+  through MMQ; F16 matmul still reaches rocBLAS. With the default lazy Tensile
+  catalog ubatch 512 crashes (`0xC0000409`); with the tuned monolithic catalog it
+  works (`results/f16-ub512-tuned.txt`). At `-ub 8` both catalogs work
+  (`results/f16-ub8-lazy.txt`). BF16 and IQ1_M were not tested (no models of these
+  types were available).
 - **FlashAttention:** `-fa on` / `-fa auto` work; `-fa off` with ubatch > 8 crashes
   in rocBLAS. Keep the default (`auto`) or use `-ub 8`.
 - **Perplexity on HIP was not measured.** The −0.31 % and −1.34 % figures in the
