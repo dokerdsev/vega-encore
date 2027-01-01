@@ -60,6 +60,28 @@ architectural: gfx900 has no dp4a or matrix cores, so the MMQ path emulates dot
 products with integer multiplies. The condensed engineering story is in
 [docs/development-story.md](docs/development-story.md); raw logs are in `results/`.
 
+
+## Tuned rocBLAS path (optional)
+
+The default build in this repository uses forced MMQ. There is also a working
+**rocBLAS path** for gfx900 once rocBLAS is given a monolithic Tensile library:
+the lazy Tensile format is not loaded correctly by rocBLAS 7.2.1, so only `T,T`
+dispatches; a monolithic catalog fixes `T,N` (the layout llama.cpp needs for f16
+matmul). Reproduction: `scripts/build-tensile-monolithic.ps1`, root cause and
+measurements: [docs/rocblas-gfx900-fix.md](docs/rocblas-gfx900-fix.md).
+
+| Model | HIP rocBLAS (tuned) | HIP MMQ (default) | Vulkan | vs Vulkan |
+|---|---:|---:|---:|---:|
+| Qwen2.5-0.5B Q8_0 | 4945.28 / 198.77 | 3110.39 / 176.96 | 3881.00 / 232.41 | +27 % / −14 % |
+| Qwen2.5-0.5B IQ1_S | 5167.30 / 208.14 | 3360.15 / 203.03 | 4038.23 / 181.24 | +28 % / +15 % |
+| Qwen2.5-1.5B Q5_K_M | 1564.86 / 118.10 | 1071.72 / 108.93 | 1386.21 / 89.71 | +13 % / +32 % |
+
+`pp512 / tg128` in tokens per second (`-ngl 99 -t 2`, default ubatch). With the tuned
+rocBLAS path prefill beats Vulkan and `-fa off` with `ubatch > 8` no longer crashes.
+
+Caveat: the non-MMQ build computes matmul in f16, so answers are not byte-identical
+to the CPU build. The default forced-MMQ build remains the reference configuration.
+
 ## Features
 
 - Works on gfx900 with the driver-shipped HIP 5.7 runtime — no admin rights required.
@@ -197,8 +219,9 @@ Vulkan backend or point them at `llama-server`. See
 
 ## Limitations
 
-- **Prefill is slower than Vulkan** (0.76–0.83×). This is a hardware limitation of
-  gfx900 (no dp4a, no matrix cores) compounded by the Vulkan shader tuning.
+- **Prefill is slower than Vulkan in the default forced-MMQ build** (0.76–0.83×).
+  The optional tuned rocBLAS path removes this gap (see above); the hardware itself
+  still lacks dp4a and matrix cores.
 - **rocBLAS path is unusable.** Tensile kernels for gfx900 can be generated and
   rocBLAS accepts them, but the `T,N` (`Bljk`) dispatch that llama.cpp needs fails.
   The working path is forced MMQ.
@@ -247,6 +270,8 @@ results/         Raw measurement logs (text)
 - [RELEASE.md](RELEASE.md) — release notes and verified results.
 - [docs/development-story.md](docs/development-story.md) — how the project was
   developed, without the engineering minutiae.
+- [docs/rocblas-gfx900-fix.md](docs/rocblas-gfx900-fix.md) — rocBLAS gfx900 root
+  cause, Tensile fix, and measurements.
 
 ## License
 

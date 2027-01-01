@@ -4,6 +4,23 @@ All notable changes to Vega Encore are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `docs/rocblas-gfx900-fix.md`: root cause of the gfx900 `T,N` rocBLAS failure
+  (lazy Tensile format not loaded by rocBLAS 7.2.1) and the monolithic-library fix,
+  with measurements.
+- `scripts/build-tensile-monolithic.ps1`: reproducible build of the monolithic
+  gfx900 Tensile library.
+- Optional tuned rocBLAS path: prefill +27–28 % over Vulkan on 0.5B models,
+  `-fa off` with `ubatch > 8` no longer crashes.
+
+### Changed
+
+- README: the "prefill slower than Vulkan" limitation now applies to the default
+  forced-MMQ build; the tuned rocBLAS alternative is documented.
+
 ## [1.0.0] — 2027-01-01
 
 First official release: llama.cpp runs through HIP on the AMD RX Vega 56 (gfx900)
