@@ -1,0 +1,1 @@
+0.00.018.270 E ggml_cuda_init: failed to initialize ROCm: no ROCm-capable device is detected; if this is a gfx900 (RX Vega 56/64), Windows HIP SDK 7.x does not support it -- use Vulkan or HIP on Linux.

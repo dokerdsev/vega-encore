@@ -1,0 +1,120 @@
+﻿clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+In file included from N:/vega-hip/src/llama.cpp/tools/server/server.cpp:6:
+In file included from N:/vega-hip/src/llama.cpp/tools/server\server-cors-proxy.h:4:
+In file included from N:/vega-hip/src/llama.cpp/common/.\http.h:5:
+N:/vega-hip/src/llama.cpp/vendor/nlohmann/..\cpp-httplib/httplib.h:333:17: warning: extension used [-Wlanguage-extension-token]
+  333 | using ssize_t = __int64;
+      |                 ^
+1 warning generated.
+[346/362] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-http.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+In file included from N:/vega-hip/src/llama.cpp/tools/server/server-http.cpp:2:
+In file included from N:/vega-hip/src/llama.cpp/common/.\http.h:5:
+N:/vega-hip/src/llama.cpp/vendor/nlohmann/..\cpp-httplib/httplib.h:333:17: warning: extension used [-Wlanguage-extension-token]
+  333 | using ssize_t = __int64;
+      |                 ^
+In file included from N:/vega-hip/src/llama.cpp/tools/server/server-http.cpp:4:
+In file included from N:/vega-hip/src/llama.cpp/tools/server\server-common.h:9:
+In file included from N:/vega-hip/src/llama.cpp/common/.\subproc.h:9:
+N:/vega-hip/src/llama.cpp/vendor/nlohmann/..\sheredom/subprocess.h:459:5: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  459 |     struct {
+      |     ^
+N:/vega-hip/src/llama.cpp/vendor/nlohmann/..\sheredom/subprocess.h:459:5: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+3 warnings generated.
+[347/362] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models-sched.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+[348/362] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-service.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+In file included from N:/vega-hip/src/llama.cpp/tools/server/server-service.cpp:9:
+N:/vega-hip/src/llama.cpp/vendor/nlohmann/..\cpp-httplib/httplib.h:333:17: warning: extension used [-Wlanguage-extension-token]
+  333 | using ssize_t = __int64;
+      |                 ^
+1 warning generated.
+[349/362] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+In file included from N:/vega-hip/src/llama.cpp/tools/server/server-models.cpp:2:
+In file included from N:/vega-hip/src/llama.cpp/common/.\http.h:5:
+N:/vega-hip/src/llama.cpp/vendor/nlohmann/..\cpp-httplib/httplib.h:333:17: warning: extension used [-Wlanguage-extension-token]
+  333 | using ssize_t = __int64;
+      |                 ^
+1 warning generated.
+[350/362] Building CXX object tools/llama-bench/CMakeFiles/llama-bench-impl.dir/llama-bench.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+[351/362] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+In file included from N:/vega-hip/src/llama.cpp/tools/cli/cli.cpp:5:
+In file included from N:/vega-hip/src/llama.cpp/tools/cli\cli-context.h:6:
+In file included from N:/vega-hip/src/llama.cpp/tools/cli\cli-server.h:5:
+In file included from N:/vega-hip/src/llama.cpp/common/.\http.h:5:
+N:/vega-hip/src/llama.cpp/vendor/nlohmann/..\cpp-httplib/httplib.h:333:17: warning: extension used [-Wlanguage-extension-token]
+  333 | using ssize_t = __int64;
+      |                 ^
+1 warning generated.
+[352/362] Linking CXX shared library bin\llama-server-impl.dll
+[353/362] Linking CXX shared library bin\llama-bench-impl.dll
+[354/362] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli-client.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+In file included from N:/vega-hip/src/llama.cpp/tools/cli/cli-client.cpp:3:
+In file included from N:/vega-hip/src/llama.cpp/common/.\http.h:5:
+N:/vega-hip/src/llama.cpp/vendor/nlohmann/..\cpp-httplib/httplib.h:333:17: warning: extension used [-Wlanguage-extension-token]
+  333 | using ssize_t = __int64;
+      |                 ^
+1 warning generated.
+[355/362] Building CXX object tools/llama-bench/CMakeFiles/llama-bench.dir/main.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+[356/362] Building CXX object tools/cli/CMakeFiles/llama-cli.dir/main.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+[357/362] Building CXX object tools/server/CMakeFiles/llama-server.dir/main.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+[358/362] Linking CXX executable bin\llama-bench.exe
+[359/362] Linking CXX executable bin\llama-server.exe
+[360/362] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli-context.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]
+In file included from N:/vega-hip/src/llama.cpp/tools/cli/cli-context.cpp:1:
+In file included from N:/vega-hip/src/llama.cpp/tools/cli\cli-context.h:6:
+In file included from N:/vega-hip/src/llama.cpp/tools/cli\cli-server.h:5:
+In file included from N:/vega-hip/src/llama.cpp/common/.\http.h:5:
+N:/vega-hip/src/llama.cpp/vendor/nlohmann/..\cpp-httplib/httplib.h:333:17: warning: extension used [-Wlanguage-extension-token]
+  333 | using ssize_t = __int64;
+      |                 ^
+1 warning generated.
+[361/362] Linking CXX shared library bin\llama-cli-impl.dll
+[362/362] Linking CXX executable bin\llama-cli.exe
+BUILD_EXITCODE=0 
+==== build end 01.01.2027  0:41:25,16 ==== 

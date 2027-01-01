@@ -1,0 +1,9 @@
+{
+    "backend":  "cpu",
+    "mode":  "bench",
+    "model":  "Qwen2.5-1.5B-Instruct-Q5_K_M.gguf",
+    "timestamp":  "20261230-233000",
+    "powerplan":  "GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная)",
+    "vram_dedicated_gb_max":  1.09,
+    "vram_shared_gb_max":  0.12
+}

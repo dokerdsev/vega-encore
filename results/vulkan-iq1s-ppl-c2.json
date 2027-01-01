@@ -1,0 +1,26 @@
+{
+    "name":  "vulkan-iq1s-ppl-c2",
+    "mode":  "Run",
+    "exe":  "N:\\vega-hip\\baseline\\vulkan\\llama-perplexity.exe",
+    "args":  [
+                 "-m",
+                 "N:\\vega-hip\\models\\qwen2-0.5b-instruct-iq1_s-imat.gguf",
+                 "-f",
+                 "N:\\vega-hip\\models\\corpus\\wikitext-2-raw\\wiki.test.raw",
+                 "-c",
+                 "4096",
+                 "--chunks",
+                 "2",
+                 "-ngl",
+                 "99",
+                 "-t",
+                 "2"
+             ],
+    "started":  "2026-12-30T22:37:55.1894380+02:00",
+    "duration_s":  11.6,
+    "exit_code":  0,
+    "timed_out":  false,
+    "vram_dedicated_gb_max":  1.64,
+    "vram_shared_gb_max":  1.49,
+    "power_plan":  "GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная)"
+}

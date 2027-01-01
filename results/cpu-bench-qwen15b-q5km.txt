@@ -1,0 +1,2 @@
+load_backend: loaded RPC backend from N:\vega-hip\baseline\cpu\ggml-rpc.dll
+load_backend: loaded CPU backend from N:\vega-hip\baseline\cpu\ggml-cpu-haswell.dll

@@ -1,0 +1,18 @@
+﻿# Reproduction: hipcc.exe (ROCm 7.2.1 portable, Windows) drops escaped quotes in -D.
+# Command (equivalent to the compiler line CMake generates for ggml-cuda.cu):
+#   hipcc.exe -x hip --offload-arch=gfx900 -DGGML_CUDA_FA_QUANTS="q4_0-q4_0,q8_0-q8_0,..." -c t.cu
+# Result: macro expands to unquoted tokens -> ggml-cuda.cu fails at line 4238.
+# The same file compiled with clang++.exe from the same SDK works (macro is a string).
+#
+# Observed (compact reproduction with a shortened value):
+#   hipcc   -x hip --offload-arch=gfx900 -DGGML_CUDA_FA_QUANTS=\"a-b,c-d\"  -> error: use of undeclared identifier 'a'
+#   clang++ -x hip --hip-path=<core> --offload-arch=gfx900 -DGGML_CUDA_FA_QUANTS=\"a-b,c-d\" -> OK, prints [a-b,c-d]
+#
+# Original build failure (first full build attempt with CMAKE_CXX_COMPILER=hipcc.exe):
+FAILED: [code=1] ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/ggml-cuda.cu.obj
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:4238:43: error: use of undeclared identifier 'q4_0'
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:4238:43: error: use of undeclared identifier 'q8_0'
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:4238:43: error: use of undeclared identifier 'f16'
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:4238:43: error: use of undeclared identifier 'bf16'
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:4238:43: error: use of undeclared identifier 'f8_e4m3'
+ninja: build stopped: subcommand failed.

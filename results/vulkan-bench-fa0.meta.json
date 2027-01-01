@@ -1,0 +1,31 @@
+{
+    "name":  "vulkan-bench-fa0",
+    "mode":  "Bench",
+    "exe":  "N:\\vega-hip\\baseline\\vulkan\\llama-bench.exe",
+    "args":  [
+                 "-m",
+                 "N:\\vega-hip\\models\\Qwen2.5-1.5B-Instruct-Q5_K_M.gguf",
+                 "-ngl",
+                 "99",
+                 "-t",
+                 "2",
+                 "-p",
+                 "512",
+                 "-n",
+                 "128",
+                 "-r",
+                 "3",
+                 "-fa",
+                 "off",
+                 "-o",
+                 "json"
+             ],
+    "arg_string":  "-m N:\\vega-hip\\models\\Qwen2.5-1.5B-Instruct-Q5_K_M.gguf -ngl 99 -t 2 -p 512 -n 128 -r 3 -fa off -o json",
+    "started":  "2026-12-30T22:13:29.4477866+02:00",
+    "duration_s":  11.7,
+    "exit_code":  0,
+    "timed_out":  false,
+    "vram_dedicated_gb_max":  2.49,
+    "vram_shared_gb_max":  0.37,
+    "power_plan":  "GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная)"
+}

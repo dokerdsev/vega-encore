@@ -1,0 +1,30 @@
+﻿# hip-probe-7.1.1 — проверка HIP runtime ROCm 7.1.1 на RX Vega 56 (gfx900)
+# дата: 2026-12-30 22:14:52
+# runtime: N:\vega-hip\rocm-7.1.1\_rocm_sdk_core\bin\amdhip64_7.dll (17 590 272 байт, ver 10.0.3581.0)
+# получен: scripts/fetch-rocm.ps1 -Version 7.1.1 (wheels rocm_sdk_core-0.1.dev0 + rocm_sdk_libraries_custom-0.1.dev0)
+
+## 1. hipconfig --version
+  | 7.1.52802-561cc400e1
+
+## 2. python ctypes: hipInit / hipGetDeviceCount / hipGetDeviceProperties
+  hipRuntimeGetVersion -> 0, version=70152802
+  hipInit(0)            -> 100 'no ROCm-capable device is detected'
+  hipGetDeviceCount     -> 100 'no ROCm-capable device is detected', count=0
+  hipGetDeviceProperties(0) -> 100 'no ROCm-capable device is detected'
+  ПАДЕНИЯ НЕТ (exit 0).
+
+## 3. hipInfo.exe из SDK 7.1.1
+  exit code: 1
+  stderr: checkHipErrors() HIP API error = 0100 \
+          from file <C:\develop\TheRock\rocm-systems\projects\hip-tests\samples\1_Utils\hipInfo\hipInfo.cpp>, line 197.
+  stdout: (пусто)
+  ПАДЕНИЯ НЕТ — корректная обработка ошибки.
+
+## 4. Журнал Application Error за время прогона
+  [22:11:38] Имя сбойного приложения: hipInfo.exe, версия: 0.0.0.0, метка времени: 0x69a25990 | Имя сбойного модуля: amdhip64_7.dll, версия: 10.0.3581.0, метка времени: 0x69a2598e | Код исключения: 0xc0000005 | Смещение ошибки: 0x00000000004cddc1 | Идентификатор сбойного процесса: 0x140 | Время запуска сбойного приложения: 0x1DD9899F9D49F80 | Путь сбойного приложения: N:\vega-hip\rocm-7.2.1\_rocm_sdk_core\bin\hipInfo.exe | Путь сбойного модуля: N:\vega-hip\rocm-7.2.1\_rocm_sdk_core\bin\amdhip64_7.dll | Идентификатор отчета: 2117cd1a-ee4f-416d-bf67-1617e9ff27df | Полное имя сбойного пакета:  | Код приложения, связанного со сбойным пакетом: 
+
+## 5. Сравнение с 7.2.1
+  7.2.1: 0xC0000005 в amdhip64_7.dll+0x4cddc1 на первом же вызове (hipInit).
+  7.1.1: чистая ошибка 100 'no ROCm-capable device is detected'.
+  => режим отказа ВЕРСИОННО-ЗАВИСИМ (7.2.1 регрессировал в падение),
+     но РЕЗУЛЬТАТ одинаков: gfx900 не принимается runtime ни в одной версии.

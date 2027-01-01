@@ -1,0 +1,11 @@
+﻿llama-cli.exe : 0.00.015.619 E ggml_cuda_init: failed to initialize ROCm: no ROCm-capable device is detected; if this i
+s a gfx900 (RX Vega 56/64), Windows HIP SDK 7.x does not support it -- use Vulkan or HIP on Linux.
+строка:1 знак:442
++ ...  + $env:PATH; $o = & "$bin\llama-cli.exe" --list-devices 2>&1 | Out-S ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (0.00.015.619 E ...r HIP on Linux.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Available devices:
+  (none)
+

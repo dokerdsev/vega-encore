@@ -1,0 +1,11 @@
+# llama-bench (Vulkan baseline b13805) -- vulkan-bench-fa0
+# args: -m N:\vega-hip\models\Qwen2.5-1.5B-Instruct-Q5_K_M.gguf -ngl 99 -t 2 -p 512 -n 128 -r 3 -fa off
+# started: 2026-12-30 22:13:29  duration: 11.7s  exit: 0  timedOut: False
+# VRAM peak, all GPU adapters incl. desktop: dedicated 2.49 GB, shared 0.37 GB
+
+| model | backend | ngl | test | t/s | samples | test_time |
+|---|---|---:|---|---:|---|---|
+| qwen2 1.5B Q5_K - Medium | Vulkan | 99 | pp512 | 1416.82 ± 29.81 | 1382.40, 1433.54, 1434.51 | 2026-12-30T20:13:30Z |
+| qwen2 1.5B Q5_K - Medium | Vulkan | 99 | tg128 | 115.84 ± 3.08 | 112.44, 116.62, 118.45 | 2026-12-30T20:13:34Z |
+
+build: 7bbd21307 (13805); fa=off; threads=2; batch=2048; ubatch=512; model=N:\vega-hip\models\Qwen2.5-1.5B-Instruct-Q5_K_M.gguf

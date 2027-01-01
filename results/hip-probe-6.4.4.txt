@@ -1,0 +1,41 @@
+﻿# hip-probe-6.4.4 — попытка проверить HIP runtime ROCm 6.4.4 на RX Vega 56 (gfx900)
+# дата: 2026-12-30 22:14:52
+
+## 1. Главное: официальных SDK-wheels для 6.4.4 НЕТ
+  Проверено (HTTP HEAD/GET, repo.radeon.com):
+    https://repo.radeon.com/rocm/windows/                     -> каталоги: rocm-rel-6.4.4, 7.1.1, 7.2, 7.2.1
+    https://repo.radeon.com/rocm/windows/rocm-rel-6.4.4/      -> только torch/, torchaudio/, torchvision/
+    .../rocm-rel-6.4.4/rocm_sdk_core-6.4.4-py3-none-win_amd64.whl          -> HTTP 404
+    .../rocm-rel-6.4.4/rocm_sdk_core-6.4.4.dev0-py3-none-win_amd64.whl     -> HTTP 404
+    .../rocm-rel-6.4.4/rocm-6.4.4.tar.gz                                  -> HTTP 404
+    https://repo.radeon.com/rocm/whl/rocm_sdk_core/                       -> HTTP 404
+  Установщики HIP SDK (AMD-Software-PRO-Edition-*.exe) на repo.radeon.com/rocm/windows/ тоже 404,
+  а штатная установка HIP SDK требует прав администратора, которых на стенде нет.
+  => HIP runtime 6.4.4 (amdhip64_6.dll) на этом стенде получить НЕЛЬЗЯ без прав администратора.
+
+## 2. Что удалось получить для 6.4.4-эпохи: официальный PyTorch-preview wheel
+  URL: https://repo.radeon.com/rocm/windows/rocm-rel-6.4.4/torch-2.8.0a0%2Bgitfc14c65-cp312-cp312-win_amd64.whl
+  размер: 781 653 850 байт; torch.__version__=2.8.0a0+gitfc14c65, torch.version.hip=6.4.50101-9a6572ae7
+  распакован в N:\vega-hip\tmp\extract-644\ (портативно, tar -xf)
+  Состав torch\lib (ключевое): rocblas.dll 44.5 MB, hipblas.dll 1.08 MB, rocsolver.dll 97.5 MB,
+                              MIOpen.dll 579 MB, amd_comgr0604.dll 121 MB, hiprtc0604.dll 1.9 MB.
+  ВАЖНО: amdhip64_*.dll в wheel НЕТ — PyTorch для Windows использует HIP runtime из установленного HIP SDK.
+  => протестировать hipInit/hipGetDeviceCount на 6.4.4-эпохе невозможно: нет самого runtime.
+
+## 3. Косвенная проверка 6.4.4-эпохи: Tensile-ядра rocBLAS
+  torch\lib\rocblas\library: 851 файл, 1060.2 MB
+    gfx906  156   gfx1030  88   gfx1100  96   gfx1101  96   gfx1102  96
+    gfx1150  96   gfx1151  56   gfx1200  56   gfx1201  56
+    gfx900    0   gfx90a    0
+  torch\lib\hipblaslt\library: 1176 файлов, 152.7 MB — только gfx1100/1101/1102/1103/1150/1151/1200/1201, gfx900=0.
+  Вывод: даже в 6.4.4-эпохе rocBLAS не поставлял ни одного ядра gfx900 (gfx906 был, но не gfx900).
+
+## 4. Что протестировано вместо 6.4.4
+  Ближайшая реально доступная версия Windows HIP SDK с полными wheels — ROCm 7.1.1
+  (rocm_sdk_core-0.1.dev0, hipconfig 7.1.52802-561cc400e1). Результат — results/hip-probe-7.1.1.txt:
+  hipInit -> 100 'no ROCm-capable device is detected', падения нет, устройств 0.
+
+## 5. Итог по 6.4.4
+  Версия 6.4.4 проверена частично: runtime недоступен без прав администратора,
+  rocBLAS 6.4.4-эпохи gfx900 не содержит. Полноценный вывод по 6.4.4 в части runtime
+  можно сделать только при наличии установщика HIP SDK 6.4.4 и прав администратора.

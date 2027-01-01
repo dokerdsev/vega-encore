@@ -1,0 +1,43 @@
+﻿# rocm-tensile-arch.txt — состав Tensile-ядер rocBLAS по архитектурам
+# дата: 2026-12-30 22:14:38
+
+## ROCm 7.2.1 (rocm_sdk_libraries_custom-7.2.1), bin\rocblas\library
+  файлов: 647, объём: 117,7 MB
+  gfx1100     96
+  gfx1101     96
+  gfx1102     96
+  gfx1150     96
+  gfx1151     96
+  gfx1200     56
+  gfx1201     56
+  gfx900: 0   gfx906: 0   gfx90a: 0
+
+## ROCm 6.4.4-эпоха (PyTorch-preview wheel torch-2.8.0a0+gitfc14c65, HIP 6.4.50101), torch\lib\rocblas\library
+  файлов: 851, объём: 1060,2 MB
+  gfx1030     88
+  gfx1100     96
+  gfx1101     96
+  gfx1102     96
+  gfx1150     96
+  gfx1151     56
+  gfx1200     56
+  gfx1201     56
+  gfx906     156
+  gfx900: 0   gfx906: 156   gfx90a: 0
+
+## ROCm 6.4.4-эпоха, torch\lib\hipblaslt\library (hipBLASLt)
+  файлов: 1176, объём: 152,7 MB
+  gfx1100     95
+  gfx1101    111
+  gfx1102     95
+  gfx1103     95
+  gfx1150     95
+  gfx1151     95
+  gfx1200    289
+  gfx1201    299
+  gfx900: 0
+
+## Вывод
+  Ни в одной из проверенных версий rocBLAS НЕТ ни одного Tensile-ядра gfx900.
+  В 6.4.4-эпохе gfx906 ещё присутствует (156 файлов), в 7.2.1 — уже 0.
+  Значит: (а) gfx900 не поддерживался rocBLAS и в 6.4.4; (б) gfx906 потерян между 6.4.4 и 7.2.1.

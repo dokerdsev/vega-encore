@@ -1,0 +1,10 @@
+﻿llama-cli.exe : 0.00.016.007 E ggml_cuda_init: failed to initialize ROCm: no ROCm-capable device is detected
+строка:1 знак:350
++ ...  $env:PATH; $out = & "$bin\llama-cli.exe" --list-devices 2>&1 | Out-S ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (0.00.016.007 E ...ice is detected:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Available devices:
+  (none)
+

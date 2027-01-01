@@ -1,0 +1,36 @@
+# Build outputs
+build/
+out/
+bin/
+*.exe
+*.dll
+*.lib
+*.exp
+*.obj
+*.pdb
+*.ilk
+*.so
+*.hsaco
+*.co
+
+# Models and large binaries (not part of the source release)
+*.gguf
+*.bin
+models/
+
+# Local tools / venvs
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Scratch
+tmp/
+*.log
+!results/
+!notes/
+
+# Release artifacts
+*.zip
+SHA256SUMS
+release/

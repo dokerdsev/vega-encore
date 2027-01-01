@@ -1,0 +1,404 @@
+﻿# HIP build log TAIL (full logs: N:\vega-hip\results\hip-build.log = stage -j2,
+# hip-build-j3.log = continuation -j3, hip-build-incremental-patch3.log = rebuild after patch v2)
+# last 400 lines below; the build itself exited 0 (259/259 targets, ggml-hip.dll 127.58 MB)
+
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:138:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  138 |     GGML_API int64_t gguf_remove_key(struct gguf_context * ctx, const char * key);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:141:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  141 |     GGML_API void gguf_set_val_u8  (struct gguf_context * ctx, const char * key, uint8_t      val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:142:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  142 |     GGML_API void gguf_set_val_i8  (struct gguf_context * ctx, const char * key, int8_t       val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:143:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  143 |     GGML_API void gguf_set_val_u16 (struct gguf_context * ctx, const char * key, uint16_t     val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:144:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  144 |     GGML_API void gguf_set_val_i16 (struct gguf_context * ctx, const char * key, int16_t      val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:145:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  145 |     GGML_API void gguf_set_val_u32 (struct gguf_context * ctx, const char * key, uint32_t     val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:146:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  146 |     GGML_API void gguf_set_val_i32 (struct gguf_context * ctx, const char * key, int32_t      val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:147:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  147 |     GGML_API void gguf_set_val_f32 (struct gguf_context * ctx, const char * key, float        val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:148:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  148 |     GGML_API void gguf_set_val_u64 (struct gguf_context * ctx, const char * key, uint64_t     val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:149:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  149 |     GGML_API void gguf_set_val_i64 (struct gguf_context * ctx, const char * key, int64_t      val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:150:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  150 |     GGML_API void gguf_set_val_f64 (struct gguf_context * ctx, const char * key, double       val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:151:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  151 |     GGML_API void gguf_set_val_bool(struct gguf_context * ctx, const char * key, bool         val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:152:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  152 |     GGML_API void gguf_set_val_str (struct gguf_context * ctx, const char * key, const char * val);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:155:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  155 |     GGML_API void gguf_set_arr_data(struct gguf_context * ctx, const char * key, enum gguf_type type, const void * data, size_t n);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:158:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  158 |     GGML_API void gguf_set_arr_str (struct gguf_context * ctx, const char * key, const char ** data, size_t n);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:161:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  161 |     GGML_API void gguf_set_kv(struct gguf_context * ctx, const struct gguf_context * src);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:164:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  164 |     GGML_API void gguf_add_tensor(struct gguf_context * ctx, const struct ggml_tensor * tensor);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:168:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  168 |     GGML_API void gguf_set_tensor_type(struct gguf_context * ctx, const char * name, enum ggml_type type);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:171:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  171 |     GGML_API void gguf_set_tensor_data(struct gguf_context * ctx, const char * name, const void * data);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:201:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  201 |     GGML_API bool gguf_write_to_file_ptr(const struct gguf_context * ctx, FILE * file, bool only_meta);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:202:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  202 |     GGML_API bool gguf_write_to_file(const struct gguf_context * ctx, const char * fname, bool only_meta);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:205:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  205 |     GGML_API size_t gguf_get_meta_size(const struct gguf_context * ctx);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:6:
+N:/vega-hip/src/llama.cpp/ggml/src/../include\gguf.h:208:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  208 |     GGML_API void   gguf_get_meta_data(const struct gguf_context * ctx, void * data);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:138:1: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  138 | GGML_API void ggml_rope_yarn_corr_dims(
+      | ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:141:1: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  141 | GGML_API bool ggml_rope_get_truncate(const struct ggml_tensor * a);
+      | ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:148:1: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  148 | GGML_API void ggml_log_internal        (enum ggml_log_level level, const char * format, ...);
+      | ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:149:1: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  149 | GGML_API void ggml_log_callback_default(enum ggml_log_level level, const char * text, void * user_data);
+      | ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:410:1: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  410 | GGML_API bool ggml_op_can_inplace(enum ggml_op op);
+      | ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:415:1: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  415 | GGML_API void * ggml_aligned_malloc(size_t size);
+      | ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:416:1: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  416 | GGML_API void ggml_aligned_free(void * ptr, size_t size);
+      | ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:829:1: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  829 | GGML_API bool ggml_can_fuse_subgraph_ext(const struct ggml_cgraph * cgraph,
+      | ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:901:1: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  901 | GGML_API size_t gguf_type_size(enum gguf_type type);
+      | ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-impl.h:902:1: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  902 | GGML_API void gguf_write_to_buf(const struct gguf_context * ctx, std::vector<int8_t> & buf, bool only_meta);
+      | ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:44:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+   44 |     GGML_API bool ggml_op_alloc_size_may_expand(enum ggml_op op);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:90:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+   90 |     GGML_API ggml_backend_buffer_t ggml_backend_buffer_init(
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:97:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+   97 |     GGML_API bool ggml_backend_buffer_copy_tensor(const struct ggml_tensor * src, struct ggml_tensor * dst);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:101:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  101 |     GGML_API ggml_backend_buffer_t ggml_backend_multi_buffer_alloc_buffer(ggml_backend_buffer_t * buffers, size_t n_buffers);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:102:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  102 |     GGML_API bool                  ggml_backend_buffer_is_multi_buffer(ggml_backend_buffer_t buffer);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:103:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  103 |     GGML_API void                  ggml_backend_multi_buffer_set_usage(ggml_backend_buffer_t buffer, enum ggml_backend_buffer_usage usage);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:104:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  104 |     GGML_API void                  ggml_backend_meta_buffer_set_usage (ggml_backend_buffer_t buffer, enum ggml_backend_buffer_usage usage);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:110:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  110 |     GGML_API bool ggml_backend_is_meta       (ggml_backend_t backend);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:111:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  111 |     GGML_API bool ggml_backend_buffer_is_meta(ggml_backend_buffer_t buf);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:112:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  112 |     GGML_API bool ggml_backend_buft_is_meta  (ggml_backend_buffer_type_t buft);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:114:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  114 |     GGML_API size_t         ggml_backend_meta_n_backends    (ggml_backend_t meta_backend);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:3:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-backend-impl.h:115:5: warning: __declspec attribute 'dllimport' is not supported [-Wignored-attributes]
+  115 |     GGML_API ggml_backend_t ggml_backend_meta_simple_backend(ggml_backend_t meta_backend, size_t index);
+      |     ^~~~~~~~
+N:/vega-hip/src/llama.cpp/ggml/src/../include\ggml.h:8:41: note: expanded from macro 'GGML_API'
+    8 | #            define GGML_API __declspec(dllimport) extern
+      |                                         ^~~~~~~~~
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:5:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-cuda/allreduce.cuh:3:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-cuda\common.cuh:34:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:207:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  207 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:243:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  243 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:264:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  264 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:314:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  314 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:341:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  341 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:358:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  358 |         struct {
+      |         ^
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:6:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-cuda/common-arch.cuh:84:42: warning: unused parameter 'cc' [-Wunused-parameter]
+   84 | static bool amd_mfma_available(const int cc) {
+      |                                          ^
+620 warnings generated when compiling for gfx900.
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:5:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-cuda/allreduce.cuh:3:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-cuda\common.cuh:34:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:207:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  207 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:243:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  243 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:264:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  264 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:314:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  314 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:341:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  341 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:358:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  358 |         struct {
+      |         ^
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:6:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-cuda/common-arch.cuh:84:42: warning: unused parameter 'cc' [-Wunused-parameter]
+   84 | static bool amd_mfma_available(const int cc) {
+      |                                          ^
+7 warnings generated when compiling for host.
+[3/13] Linking CXX shared library bin\ggml-hip.dll
+[4/13] Linking CXX shared library bin\ggml.dll
+[5/13] Linking CXX shared library bin\llama.dll
+[6/13] Linking CXX shared library bin\mtmd.dll
+[7/13] Linking CXX shared library bin\llama-common.dll
+[8/13] Linking CXX shared library bin\llama-bench-impl.dll
+[9/13] Linking CXX shared library bin\llama-server-impl.dll
+[10/13] Linking CXX executable bin\llama-bench.exe
+[11/13] Linking CXX shared library bin\llama-cli-impl.dll
+[12/13] Linking CXX executable bin\llama-server.exe
+[13/13] Linking CXX executable bin\llama-cli.exe

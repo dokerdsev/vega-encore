@@ -1,0 +1,62 @@
+﻿{
+    "timestamp":  "20261230-221448",
+    "host":  "DESKTOP-LC68O3P",
+    "root":  "N:\\vega-hip",
+    "source":  "N:\\vega-hip\\src\\llama.cpp",
+    "llama_cpp_commit":  "7b923e6 -dirty",
+    "llama_cpp_dirty":  1,
+    "rocm_path":  null,
+    "msvc_path":  null,
+    "gpu_targets":  "gfx900",
+    "jobs":  2,
+    "dry_run":  true,
+    "builds":  [
+                   {
+                       "Backend":  "cpu",
+                       "Status":  "DRY-RUN",
+                       "Dir":  "N:\\vega-hip\\build\\cpu",
+                       "Seconds":  0,
+                       "Log":  ""
+                   },
+                   {
+                       "Backend":  "vulkan",
+                       "Status":  "DRY-RUN",
+                       "Dir":  "N:\\vega-hip\\build\\vulkan",
+                       "Seconds":  0,
+                       "Log":  ""
+                   },
+                   {
+                       "Backend":  "hip",
+                       "Status":  "DRY-RUN",
+                       "Dir":  "N:\\vega-hip\\build\\hip",
+                       "Seconds":  0,
+                       "Log":  ""
+                   }
+               ],
+    "smoke_tests":  [
+
+                    ],
+    "artifacts":  [
+                      {
+                          "backend":  "cpu",
+                          "name":  "ggml-base.dll",
+                          "path":  "N:\\vega-hip\\build\\cpu\\bin\\ggml-base.dll",
+                          "mb":  0.7,
+                          "sha256":  "E4289C6F217FA9FB3FBEA569E1E0AE04F57D40D867C83CE78552F92452B0A22F"
+                      },
+                      {
+                          "backend":  "cpu",
+                          "name":  "ggml-cpu.dll",
+                          "path":  "N:\\vega-hip\\build\\cpu\\bin\\ggml-cpu.dll",
+                          "mb":  1.09,
+                          "sha256":  "DE521188F8EE455DD2C050439697C4381C9FAC9262D090564DAFD8AD738C762E"
+                      },
+                      {
+                          "backend":  "cpu",
+                          "name":  "ggml.dll",
+                          "path":  "N:\\vega-hip\\build\\cpu\\bin\\ggml.dll",
+                          "mb":  0.06,
+                          "sha256":  "31C776D43696AB4B879943C30FE2D9952B887BF8AE6B0F6D53A19F963BA7F94A"
+                      }
+                  ]
+}

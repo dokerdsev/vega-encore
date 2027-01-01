@@ -1,0 +1,19 @@
+﻿# dxdiag-vram: авторитетная проверка VRAM (2026-12-30)
+# Windows dxdiag /t, карта Radeon RX Vega (0x687F)
+# Вывод: Dedicated Memory = 8119 MB (~8 GB HBM2) — это реальный объём;
+#         Shared Memory 16338 MB = половина RAM (32 GB), не VRAM;
+#         Display Memory 24457 MB = Dedicated + Shared.
+
+           Card name: Radeon RX Vega
+           Chip type: AMD Radeon Graphics Processor (0x687F)
+      Display Memory: 24457 MB
+    Dedicated Memory: 8119 MB
+       Shared Memory: 16338 MB
+      Driver Version: 31.0.21927.6001
+   Device Identifier: {D7B71EE2-2B3F-11CF-8264-F2706CC2D235}
+           Vendor ID: 0x1002
+           Device ID: 0x687F
+          Driver Version: Unknown
+
+# Дополнительно (реестр): HardwareInformation.qwMemorySize = 8573157376 байт = 7.98 GiB
+# AdapterRAM в WMI = 4293918720 (4 GiB) — артефакт 32-битного поля, не реальный объём.

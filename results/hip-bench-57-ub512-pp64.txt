@@ -1,0 +1,18 @@
+llama-bench.exe : ggml_cuda_init: found 1 ROCm devices (Total VRAM: 8176 MiB):
+строка:1 знак:468
++ ... $bin; $o1 = & '.\llama-bench.exe' -m $m -p 64 -n 8 -r 1 -ngl 99 -t 2  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_cuda_init:...RAM: 8176 MiB)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Device 0: Radeon RX Vega, gfx900:xnack- (0x900), VMM: no, Wave Size: 64, VRAM: 8176 MiB
+
+rocBLAS error: Cannot read N:\vega-hip\build\hip\bin\/rocblas/library/TensileLibrary.dat: No such file or directory for
+ GPU arch : gfx900
+ List of available TensileLibrary Files : 
+
+rocBLAS error: Could not initialize Tensile host:
+directory_iterator::directory_iterator: The system cannot find the path specified.: "N:\vega-hip\build\hip\bin\/rocblas
+/library"
+| model                          |       size |     params | backend    | ngl | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | --------------: | -------------------: |

@@ -1,0 +1,60 @@
+﻿N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:207:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  207 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:243:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  243 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:264:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  264 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:314:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  314 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:341:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  341 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:358:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  358 |         struct {
+      |         ^
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:6:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-cuda/common-arch.cuh:84:42: warning: unused parameter 'cc' [-Wunused-parameter]
+   84 | static bool amd_mfma_available(const int cc) {
+      |                                          ^
+620 warnings generated when compiling for gfx900.
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:5:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-cuda/allreduce.cuh:3:
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-cuda\common.cuh:34:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:207:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  207 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:243:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  243 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:264:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  264 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:314:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  314 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:341:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  341 |         struct {
+      |         ^
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-common.h:358:9: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+  358 |         struct {
+      |         ^
+In file included from N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:6:
+N:/vega-hip/src/llama.cpp/ggml/src/ggml-hip/..\ggml-cuda/common-arch.cuh:84:42: warning: unused parameter 'cc' [-Wunused-parameter]
+   84 | static bool amd_mfma_available(const int cc) {
+      |                                          ^
+7 warnings generated when compiling for host.
+[3/13] Linking CXX shared library bin\ggml-hip.dll
+[4/13] Linking CXX shared library bin\ggml.dll
+[5/13] Linking CXX shared library bin\llama.dll
+[6/13] Linking CXX shared library bin\mtmd.dll
+[7/13] Linking CXX shared library bin\llama-common.dll
+[8/13] Linking CXX shared library bin\llama-bench-impl.dll
+[9/13] Linking CXX shared library bin\llama-server-impl.dll
+[10/13] Linking CXX executable bin\llama-bench.exe
+[11/13] Linking CXX shared library bin\llama-cli-impl.dll
+[12/13] Linking CXX executable bin\llama-server.exe
+[13/13] Linking CXX executable bin\llama-cli.exe

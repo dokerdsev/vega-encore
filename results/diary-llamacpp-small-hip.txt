@@ -1,0 +1,46 @@
+﻿llama-cli.exe : 0.00.018.316 E ggml_cuda_init: failed to initialize ROCm: no ROCm-capable device is detected; if this i
+s a gfx900 (RX Vega 56/64), Windows HIP SDK 7.x does not support it -- use Vulkan or HIP on Linux.
+строка:1 знак:499
++ ... New(); $o = & $exe -m $m -ngl $ngl -t 2 -p 'Hello, my name is' -n 16  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (0.00.018.316 E ...r HIP on Linux.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b2-7de3b7f
+model      : N:\vega-hip\models\qwen2-0.5b-instruct-iq1_s-imat.gguf
+ftype      : IQ1_S - 1.5625 bpw
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Hello, my name is
+Hello! How can I help make your day more enjoyable?
+
+[ Prompt: 122.1 t/s | Generation: 8.8 t/s ]
+
+> 
+
+Exiting...
+

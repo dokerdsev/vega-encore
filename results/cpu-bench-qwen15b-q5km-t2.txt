@@ -1,0 +1,8 @@
+load_backend: loaded RPC backend from N:\vega-hip\baseline\cpu\ggml-rpc.dll
+load_backend: loaded CPU backend from N:\vega-hip\baseline\cpu\ggml-cpu-haswell.dll
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | CPU        |       2 |           pp512 |         71.84 ± 0.00 |
+| qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | CPU        |       2 |           tg128 |         20.94 ± 0.00 |
+
+build: 7bbd21307 (13805)

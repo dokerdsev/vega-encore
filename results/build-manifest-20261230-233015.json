@@ -1,0 +1,125 @@
+﻿{
+    "timestamp":  "20261230-233015",
+    "host":  "DESKTOP-LC68O3P",
+    "root":  "N:\\vega-hip",
+    "source":  "N:\\vega-hip\\src\\llama.cpp",
+    "llama_cpp_commit":  "e7dc1b7 -dirty",
+    "llama_cpp_dirty":  0,
+    "rocm_path":  null,
+    "msvc_path":  null,
+    "gpu_targets":  "gfx900",
+    "jobs":  2,
+    "dry_run":  true,
+    "builds":  [
+                   {
+                       "Backend":  "vulkan",
+                       "Status":  "DRY-RUN",
+                       "Dir":  "N:\\vega-hip\\build\\vulkan",
+                       "Seconds":  0,
+                       "Log":  ""
+                   },
+                   {
+                       "Backend":  "hip",
+                       "Status":  "DRY-RUN",
+                       "Dir":  "N:\\vega-hip\\build\\hip",
+                       "Seconds":  0,
+                       "Log":  ""
+                   }
+               ],
+    "smoke_tests":  [
+
+                    ],
+    "artifacts":  [
+                      {
+                          "backend":  "hip",
+                          "name":  "ggml-base.dll",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\ggml-base.dll",
+                          "mb":  0.88,
+                          "sha256":  "54D31D1BD219A4928FDDCCA350684ACC605B7656F66CC5AAC364370C073C33BE"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "ggml-cpu.dll",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\ggml-cpu.dll",
+                          "mb":  1.39,
+                          "sha256":  "2CD2D46599C55A96F04167E0389C42708DF0367D6BFC50FD70A7CCC2E43DD59B"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "ggml-hip.dll",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\ggml-hip.dll",
+                          "mb":  127.58,
+                          "sha256":  "2F8138FFB83D6BD143B4F3C1105A9C44D33F3EE0CC297BEE78E9AF4E4F87D2AD"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "ggml.dll",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\ggml.dll",
+                          "mb":  0.08,
+                          "sha256":  "E2792C9E57EF343AB5E5063C5DB09DBC06EC900AB4D6D8EDA590F3EC90D9DA08"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "llama-bench-impl.dll",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\llama-bench-impl.dll",
+                          "mb":  0.41,
+                          "sha256":  "FC2D81E2A727A8C415418297031986B8BAE5D3D069007E84920822FF61B8935D"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "llama-bench.exe",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\llama-bench.exe",
+                          "mb":  0.01,
+                          "sha256":  "B4D70B048FAFEF499DFE6392168447A109FDCAE5A2563FE9D7F281A229AA1EC9"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "llama-cli-impl.dll",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\llama-cli-impl.dll",
+                          "mb":  1.41,
+                          "sha256":  "6CCAA69EA12382613891FC46C3163E0AD013C983FCC4CA9DCEF3DEAC1BF081A2"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "llama-cli.exe",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\llama-cli.exe",
+                          "mb":  0.01,
+                          "sha256":  "6646CC369F51C98E6A81ACC33590EBFBBF6DCD82336D38E7C8A8BA8BC6E9BE6E"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "llama-common.dll",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\llama-common.dll",
+                          "mb":  6.92,
+                          "sha256":  "44706770DCCC0E4C8B5BDFD3F11A667E0F2F3766BCB08994ED1917E22D2A7D26"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "llama-server-impl.dll",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\llama-server-impl.dll",
+                          "mb":  7.89,
+                          "sha256":  "CC76BD5B8D74E3383FCEBD85E36384AB085FAF67DB0623EFE37CA5DE188FE908"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "llama-server.exe",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\llama-server.exe",
+                          "mb":  0.01,
+                          "sha256":  "06B74B9D57F71DCF02FF417164B5B8C13A024AA08AA3940FAAFA91F478CD40D6"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "llama.dll",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\llama.dll",
+                          "mb":  4.51,
+                          "sha256":  "8C9ED62A45B651ED290999023922043D60C7FDCB02835E47F076D48F9171213A"
+                      },
+                      {
+                          "backend":  "hip",
+                          "name":  "mtmd.dll",
+                          "path":  "N:\\vega-hip\\build\\hip\\bin\\mtmd.dll",
+                          "mb":  3.72,
+                          "sha256":  "443A39B3FD3200EAAE80F905C7DF0D7FD19B6360C8747108BF7D3620D8566666"
+                      }
+                  ]
+}

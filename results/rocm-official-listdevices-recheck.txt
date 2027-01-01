@@ -1,0 +1,24 @@
+﻿# rocm-official-listdevices-recheck — Baseline 1, официальная ROCm-сборка llama.cpp b13805
+# дата: 2026-12-30 22:12:22
+# bin: N:\vega-hip\baseline\rocm
+# amdhip64_7.dll в каталоге сборки: 16555520 bytes, ver 10.0.3581.0
+# ggml-hip.dll: 1 884 158 976 bytes
+
+## llama-cli.exe --list-devices
+  | Available devices:
+  |   (none)
+  exit code: 0
+
+## llama-bench.exe -m <Q5_K_M> -p 64 -n 16 (короткий прогон, ожидается CPU)
+  | load_backend: loaded RPC backend from N:\vega-hip\baseline\rocm\ggml-rpc.dll
+  | load_backend: loaded CPU backend from N:\vega-hip\baseline\rocm\ggml-cpu-haswell.dll
+  | | model                          |       size |     params | backend    | threads |            test |                  t/s |
+  | | ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+  | | qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | CPU        |       4 |            pp64 |         66.12 ± 0.00 |
+  | | qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | CPU        |       4 |            tg16 |         13.87 ± 0.00 |
+  | 
+  | build: 7bbd21307 (13805)
+  exit code: 0
+
+## Application Error Id 1000 за последние 15 минут
+  [22:11:38] Имя сбойного приложения: hipInfo.exe, версия: 0.0.0.0, метка времени: 0x69a25990 | Имя сбойного модуля: amdhip64_7.dll, версия: 10.0.3581.0, метка времени: 0x69a2598e | Код исключения: 0xc0000005 | Смещение ошибки: 0x00000000004cddc1 | Идентификатор сбойного процесса: 0x140 | Время запуска сбойного приложения: 0x1DD9899F9D49F80 | Путь сбойного приложения: N:\vega-hip\rocm-7.2.1\_rocm_sdk_core\bin\hipInfo.exe | Путь сбойного модуля: N:\vega-hip\rocm-7.2.1\_rocm_sdk_core\bin\amdhip64_7.dll | Идентификатор отчета: 2117cd1a-ee4f-416d-bf67-1617e9ff27df | Полное имя сбойного пакета:  | Код приложения, связанного со сбойным пакетом: 

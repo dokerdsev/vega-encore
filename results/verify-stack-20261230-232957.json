@@ -1,0 +1,172 @@
+﻿{
+    "gpu_vram_gib":  7.98,
+    "gpu":  {
+                "name":  "Radeon RX Vega",
+                "pnp":  "PCI\\VEN_1002\u0026DEV_687F\u0026SUBSYS_05551043\u0026REV_C3\\6\u0026D8CFCF8\u00260\u002600000019",
+                "pci_dev":  "687F",
+                "arch":  "gfx900",
+                "driver":  "31.0.21927.6001"
+            },
+    "target_arch":  "gfx900",
+    "msvc":  "19.44.35230",
+    "rocm_versions":  [
+                          "rocm-7.2.1",
+                          "rocm-7.1.1"
+                      ],
+    "rocblas_dll":  "N:\\vega-hip\\rocm-7.2.1\\_rocm_sdk_libraries_custom\\bin\\rocblas.dll",
+    "rocblas_archs":  {
+                          "gfx1102":  96,
+                          "gfx1100":  96,
+                          "gfx1200":  56,
+                          "gfx1201":  56,
+                          "gfx1101":  96,
+                          "gfx1151":  96,
+                          "gfx1150":  96
+                      },
+    "rocblas_has_gfx900":  false,
+    "rocblas_library_dirs":  [
+                                 "N:\\vega-hip\\rocm-7.2.1\\_rocm_sdk_libraries_custom\\bin\\rocblas\\library",
+                                 "N:\\vega-hip\\rocm-7.2.1\\_rocm_sdk_devel\\bin\\rocblas\\library"
+                             ],
+    "disk_free_gib":  201.1,
+    "cpu_throttle_max":  80,
+    "hipconfig_version":  "7.2.53211-158bd99533",
+    "whea_24h":  0,
+    "kp41_24h":  0,
+    "timestamp":  "20261230-232957",
+    "verdict":  "TARGET-ПУТЬ (HIP/gfx900) ЗАБЛОКИРОВАН — см. FAIL-строки",
+    "checks":  [
+                   {
+                       "Area":  "OS",
+                       "Item":  "Windows",
+                       "Status":  "OK",
+                       "Detail":  "Майкрософт Windows 11 Pro build 26200"
+                   },
+                   {
+                       "Area":  "GPU",
+                       "Item":  "Устройство",
+                       "Status":  "OK",
+                       "Detail":  "Radeon RX Vega [gfx900] PCI 0x687F, драйвер 31.0.21927.6001"
+                   },
+                   {
+                       "Area":  "GPU",
+                       "Item":  "Целевая архитектура gfx900",
+                       "Status":  "OK",
+                       "Detail":  "Vega 10 — совпадает с ТЗ (wave64, 56 CU, HBM2)"
+                   },
+                   {
+                       "Area":  "GPU",
+                       "Item":  "VRAM",
+                       "Status":  "OK",
+                       "Detail":  "8,0 GiB (реестр HardwareInformation.qwMemorySize)"
+                   },
+                   {
+                       "Area":  "Toolchain",
+                       "Item":  "MSVC cl.exe",
+                       "Status":  "OK",
+                       "Detail":  "N:\\toolchain\\msvc\\Contents\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe (19.44.35230)"
+                   },
+                   {
+                       "Area":  "Toolchain",
+                       "Item":  "Windows SDK",
+                       "Status":  "OK",
+                       "Detail":  "C:\\Program Files (x86)\\Windows Kits\\10 10.0.26100.0"
+                   },
+                   {
+                       "Area":  "Toolchain",
+                       "Item":  "cmake",
+                       "Status":  "OK",
+                       "Detail":  "C:\\Program Files\\CMake\\bin\\cmake.exe"
+                   },
+                   {
+                       "Area":  "Toolchain",
+                       "Item":  "ninja",
+                       "Status":  "OK",
+                       "Detail":  "C:\\Users\\L-I-E-S\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Ninja-build.Ninja_Microsoft.Winget.Source_8wekyb3d8bbwe\\ninja.exe"
+                   },
+                   {
+                       "Area":  "Toolchain",
+                       "Item":  "git",
+                       "Status":  "OK",
+                       "Detail":  "C:\\Program Files\\Git\\cmd\\git.exe"
+                   },
+                   {
+                       "Area":  "Toolchain",
+                       "Item":  "python",
+                       "Status":  "OK",
+                       "Detail":  "C:\\Users\\L-I-E-S\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+                   },
+                   {
+                       "Area":  "ROCm",
+                       "Item":  "HIP SDK 7.2.1",
+                       "Status":  "OK",
+                       "Detail":  "N:\\vega-hip\\rocm-7.2.1\\_rocm_sdk_core\\bin\\amdhip64_7.dll"
+                   },
+                   {
+                       "Area":  "ROCm",
+                       "Item":  "HIP SDK 7.1.1",
+                       "Status":  "OK",
+                       "Detail":  "N:\\vega-hip\\rocm-7.1.1\\_rocm_sdk_core\\bin\\amdhip64_7.dll"
+                   },
+                   {
+                       "Area":  "rocBLAS",
+                       "Item":  "rocblas.dll",
+                       "Status":  "OK",
+                       "Detail":  "N:\\vega-hip\\rocm-7.2.1\\_rocm_sdk_libraries_custom\\bin\\rocblas.dll ()"
+                   },
+                   {
+                       "Area":  "rocBLAS",
+                       "Item":  "Tensile-ядра gfx900",
+                       "Status":  "FAIL",
+                       "Detail":  "нет ни одного ядра gfx900 (есть только gfx1100:96, gfx1101:96, gfx1102:96, gfx1150:96, gfx1151:96, gfx1200:56, gfx1201:56) → hipBLAS непригоден, нужна сборка TensileLibrary_gfx900 (ТЗ этап 1)"
+                   },
+                   {
+                       "Area":  "rocBLAS",
+                       "Item":  "Tensile-ядра gfx906",
+                       "Status":  "INFO",
+                       "Detail":  "нет (для Vega 10 это ожидаемо)"
+                   },
+                   {
+                       "Area":  "HIP runtime",
+                       "Item":  "проба hipGetDeviceCount",
+                       "Status":  "INFO",
+                       "Detail":  "пропущена (запустите с -ProbeRuntime)"
+                   },
+                   {
+                       "Area":  "WDDM",
+                       "Item":  "TdrDelay",
+                       "Status":  "WARN",
+                       "Detail":  "default (2 c) (для длинного prefill нужно ≥10 c; смена требует прав администратора)"
+                   },
+                   {
+                       "Area":  "Система",
+                       "Item":  "Свободно на N:",
+                       "Status":  "OK",
+                       "Detail":  "201.1 GiB (сборка LLVM/rocBLAS требует ≥20 GiB, Tensile ≥50 GiB)"
+                   },
+                   {
+                       "Area":  "Система",
+                       "Item":  "RAM",
+                       "Status":  "OK",
+                       "Detail":  "31.9 GiB, свободно 21 GiB"
+                   },
+                   {
+                       "Area":  "Система",
+                       "Item":  "Схема питания",
+                       "Status":  "WARN",
+                       "Detail":  "GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная); PROCTHROTTLEMAX = 80% (занижены частоты — цифры CPU-бейзлайна занижены)"
+                   },
+                   {
+                       "Area":  "ROCm",
+                       "Item":  "hipconfig --version",
+                       "Status":  "OK",
+                       "Detail":  "7.2.53211-158bd99533"
+                   },
+                   {
+                       "Area":  "Стабильность",
+                       "Item":  "Сбои за 24 ч",
+                       "Status":  "OK",
+                       "Detail":  "WHEA: 0, Kernel-Power 41: 0. Сбои под нагрузкой делают длинные прогоны невоспроизводимыми."
+                   }
+               ]
+}

@@ -1,0 +1,15 @@
+﻿llama-bench.exe : ggml_cuda_init: failed to initialize ROCm: no ROCm-capable device is detected; gfx900 (RX Vega 56/64)
+ is unsupported on Windows HIP SDK 7.x -- use Vulkan or HIP on Linux.
+строка:1 знак:692
++ ...  ==="; $o = & "$bin\llama-bench.exe" -m $m -p 32 -n 8 -r 3 -ngl 99 -t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_cuda_init:...r HIP on Linux.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+| model                          |       size |     params | backend    | ngl | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | --------------: | -------------------: |
+| qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | ROCm       |  99 |       2 |            pp32 |         54.05 ± 1.91 |
+| qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | ROCm       |  99 |       2 |             tg8 |         18.34 ± 1.17 |
+
+build: 7b923e6 (1)
+

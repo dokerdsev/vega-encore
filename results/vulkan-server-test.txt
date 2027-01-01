@@ -1,0 +1,7 @@
+﻿# llama-server (Vulkan, b13805) smoke test -- 2026-12-30 22:16:09
+args: -m N:\vega-hip\models\Qwen2.5-1.5B-Instruct-Q5_K_M.gguf --host 127.0.0.1 --port 8899 -ngl 99 -t 2 -c 2048 --no-webui
+port 8899; health: {"status":"ok"} (after 6.4s); VRAM dedicated at peak: 2.24 GB; after shutdown: 1.05 GB
+chat elapsed: 1.87 s; error: 
+chat content: OK
+usage: {"completion_tokens":2,"prompt_tokens":36,"total_tokens":38,"prompt_tokens_details":{"cached_tokens":0}}
+server stopped cleanly (SendStop/kill): True

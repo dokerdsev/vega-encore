@@ -1,0 +1,30 @@
+﻿Tensile gfx900 phase-1 evidence (raw, 2027-01-01)
+=================================================
+rocblas library dir: N:\vega-hip\rocm-7.2.1\_rocm_sdk_libraries_custom\bin\rocblas\library
+  files total = 647 : .hsaco=385 .dat=161 .co=100 .txt=1
+  hsaco arch histogram: gfx1100=55 gfx1101=55 gfx1102=55 gfx1150=55 gfx1151=55 gfx1200=55 gfx1201=55
+  non-hsaco: TensileManifest.txt, TensileLibrary_lazy_gfx<arch>.dat (7), TensileLibrary_Type_*_gfx<arch>.dat/.co,
+             TensileLibrary_Type_*_fallback.dat, Kernels.so-000-gfx<arch>.hsaco
+  TensileManifest.txt build paths: C:\develop\TheRock\build\math-libs\BLAS\rocBLAS\build\Tensile\library\...
+rocblas.dll: 32,820,224 bytes (same at N:\vega-hip\build\hip\bin\rocblas.dll)
+  strings include: TensileLibrary_*_gfx900, *_gfx900, ROCBLAS_TENSILE_LIBPATH,
+  "List of available TensileLibrary Files", "Make sure that ROCBLAS_TENSILE_LIBPATH is set correctly.",
+  "/TensileLibrary.dat", "/TensileLibrary_lazy.*", ".../virtualenv/Lib/site-packages/Tensile/Source/lib/source/ContractionProblem.cpp"
+Versions:
+  rocm_sdk_core .info/version = 7.2.1 ; HIP_VERSION = 7.2.53211
+  ROCm/rocm-libraries tag rocm-7.2.1 (sha 03592be0...) shared/tensile/Tensile/__init__.py: __version__ = "4.45.0"
+  ROCm/rocBLAS tag rocm-7.2.1 (sha ab4b53af...) ; .gitmodules empty ; Tensile not a submodule
+  rocBLAS Logic: library/src/blas3/Tensile/Logic/asm_full/vega10/ = 46 YAMLs
+    (SB, HB, HHS_BH, HSS_BH, DB, CB_GB, ZB_GB, SBIc, SBIIc x Ailk_Bjlk / Ailk_Bljk / Alik_Bjlk / Alik_Bljk)
+  Tensile 4.45.0 Common.py: SupportedISA includes (9,0,0) gfx900 (plus gfx803,906,908,90a,942,950,gfx10xx,11xx,12xx)
+Toolchain:
+  AMD clang 22.0.0git at N:\vega-hip\rocm-7.2.1\_rocm_sdk_core\lib\llvm\bin\clang++.exe
+  test: clang++ --target=amdgcn-amd-amdhsa -mcpu=gfx900 -mcode-object-version=4 -x assembler -c tiny.s -> exit 0, 416 B .o
+  python 3.13.17 ; msgpack/yaml/joblib/psutil NOT installed (numpy is) -> pip install needed
+  disk: C: 36.2 GB free, N: 200.6 GB free
+  llama.cpp build: N:\vega-hip\build\hip\bin (llama-bench.exe, ggml-hip.dll 129 MB, rocblas.dll 32.8 MB)
+TensileCreateLibrary CLI (ParseArguments.py): positional LogicPath OutputPath ;
+  --architecture --code-object-version --library-format --merge-files/--no-merge-files
+  --separate-architectures --lazy-library-loading --short-file-names/--no-short-file-names
+  --cxx-compiler --c-compiler --assembler --offload-bundler --jobs --verbose --keep-build-tmp
+  --ignore-asm-cap-cache

@@ -1,0 +1,6 @@
+﻿==== force-mmq build start 01.01.2027  0:05:04,06 ==== 
+[1/362] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.obj
+clang++: warning: argument unused during compilation: '--offload-arch=gfx900' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--hip-path=N:/vega-hip/rocm-7.2.1/_rocm_sdk_core' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-mcode-object-version=4' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '--no-offload-compress' [-Wunused-command-line-argument]

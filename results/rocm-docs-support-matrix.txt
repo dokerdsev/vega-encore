@@ -1,0 +1,42 @@
+﻿# rocm-docs-support-matrix.txt — официальные списки поддерживаемых GPU HIP SDK для Windows
+# дата проверки: 2026-12-30 22:15:03
+
+## Источник 1 (основной): HIP SDK for Windows 7.2.0 — System requirements
+  URL: https://rocm.docs.amd.com/projects/install-on-windows/en/latest/reference/system-requirements.html
+  Дата документа: 2026-07-31. Заголовок страницы: 'HIP SDK for Windows 7.2.0 documentation'.
+  Дословно: 'The tables below show supported GPUs/APUs for AMD Radeon PRO, AMD Radeon, and AMD Ryzen.
+            If a GPU is not listed on this table, it is not officially supported by AMD.'
+  Легенда: ✅ Supported / ⚠️ Deprecated / ❌ Unsupported.
+  '❌: Unsupported - The current HIP SDK release does not support this hardware.
+   Prebuilt HIP SDK libraries are not officially supported and might cause runtime errors.'
+
+  Что есть в таблицах (полный перечень LLVM target):
+    AMD Radeon PRO: gfx1201, gfx1100, gfx1101, gfx1030(❌), gfx1032(❌), gfx1012(❌), gfx906(❌)
+    AMD Radeon:     gfx1201, gfx1200, gfx1100, gfx1101, gfx1102, gfx1030(❌), gfx1031(❌), gfx1032(❌)
+    AMD APU:        gfx1151, gfx1150
+  gfx900 (Vega 10 / RX Vega 56/64) в таблицах ОТСУТСТВУЕТ полностью.
+  gfx906 (Radeon PRO VII, ближайшая GCN5.1) присутствует, но с ❌ и по Runtime, и по HIP SDK.
+  gfx1030 (RDNA2, RX 6800/6900) — тоже ❌: поддержка Windows-стека сузилась до RDNA3+.
+
+## Источник 2: версионированные URL документации 6.4.4 — недоступны
+  Проверены (все HTTP 404):
+    https://rocm.docs.amd.com/projects/install-on-windows/en/docs-6.4.4/reference/system-requirements.html
+    https://rocm.docs.amd.com/projects/install-on-windows/en/docs-6.4.4/index.html
+    https://rocm.docs.amd.com/en/docs-6.4.4/compatibility/compatibility-matrix.html
+    https://raw.githubusercontent.com/ROCm/rocm-install-on-windows/docs-6.4.4/docs/reference/system-requirements.rst
+  Документация AMD перестроена: 'This is legacy documentation', актуальны только latest
+  (HIP SDK for Windows 7.2.0) и ROCm Core SDK 10.2.0. Срез 6.4.4 через публичные URL не отдаётся.
+
+## Источник 3: косвенное подтверждение по составу поставки 6.4.4-эпохи
+  Официальный PyTorch-preview wheel для rocm-rel-6.4.4 (torch.version.hip = 6.4.50101):
+    rocblas\library: gfx906 = 156 файлов, gfx900 = 0 файлов
+  То есть даже в 6.4.4-эпоху AMD поставляла Tensile-ядра для gfx906, но не для gfx900.
+
+## Вывод
+  1. gfx900 не входил в официальный список поддерживаемых GPU HIP SDK для Windows
+     ни в 6.4.4-эпоху (по составу поставки), ни в 7.2.x (по актуальной таблице).
+  2. Ближайшая GCN-архитектура gfx906 в 7.2.x помечена ❌ Unsupported —
+     т.е. линия GCN в Windows-стеке закрыта полностью, не только для Vega 10.
+  3. Формулировка AMD про ❌ прямо объясняет наблюдаемое: 'Prebuilt HIP SDK libraries
+     are not officially supported and might cause runtime errors' — что и наблюдается
+     (0xC0000005 в amdhip64_7.dll на 7.2.1).

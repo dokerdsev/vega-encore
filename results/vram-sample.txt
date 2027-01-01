@@ -1,0 +1,1 @@
+maxDedicatedGB=2.58 maxSharedGB=0.42

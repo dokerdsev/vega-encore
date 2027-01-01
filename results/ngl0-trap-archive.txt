@@ -1,0 +1,26 @@
+﻿# ngl0-trap-archive: независимые прогоны lead (2026-12-30) для docs/05 §4.1
+=== PPL 1 chunk c512 ===
+vulkan-ngl0-1x512 :: 0.03.240.029 I perplexity: 1.80 seconds per pass - ETA 0.03.273.401 I Final estimate: PPL = 6.4440 +/- 1.08277 :: chunks: [1]6.4440, :: wall=3.6s
+cpu-1x512 :: 0.10.269.984 I perplexity: 9.05 seconds per pass - ETA 0.10.297.211 I Final estimate: PPL = 6.5121 +/- 1.09792 :: chunks: [1]6.5121, :: wall=10.6s
+=== PPL 2 chunks c2048 ===
+vulkan-ngl0-2x2048 :: 0.05.969.628 I perplexity: 4.56 seconds per pass - ETA 0.09.758.928 I Final estimate: PPL = 9.2623 +/- 0.52000 :: chunks: [1]7.7579,[2]9.2623, :: wall=10.1s
+cpu-2x2048 :: 0.39.604.649 I perplexity: 38.28 seconds per pass - ETA 1.17.027.904 I Final estimate: PPL = 9.3286 +/- 0.52194 :: chunks: [1]7.8391,[2]9.3286, :: wall=77.3s
+--- -lv 4 -ngl 0 ---
+0.00.733.800 I load_tensors: offloaded 0/29 layers to GPU
+0.00.733.805 I load_tensors:   CPU_Mapped model buffer size =  1067.26 MiB
+0.00.749.093 I llama_kv_cache:        CPU KV buffer size =    56.00 MiB
+0.00.825.577 I sched_reserve:    Vulkan0 compute buffer size =   496.09 MiB
+0.00.825.585 I sched_reserve: Vulkan_Host compute buffer size =    15.52 MiB
+0.03.124.242 I perplexity: 1.72 seconds per pass - ETA 0.03.151.867 I Final estimate: PPL = 6.4440 +/- 1.08277
+--- -lv 4 -ngl 99 ---
+0.00.852.776 I load_tensors: offloaded 29/29 layers to GPU
+0.00.852.782 I load_tensors:   CPU_Mapped model buffer size =   182.57 MiB
+0.00.852.784 I load_tensors:      Vulkan0 model buffer size =  1067.26 MiB
+0.01.443.028 I llama_kv_cache:    Vulkan0 KV buffer size =    56.00 MiB
+0.01.506.366 I sched_reserve:    Vulkan0 compute buffer size =   299.75 MiB
+0.01.506.372 I sched_reserve: Vulkan_Host compute buffer size =    15.52 MiB
+0.04.394.482 I perplexity: 0.64 seconds per pass - ETA 0.04.423.656 I Final estimate: PPL = 6.4440 +/- 1.08277
+vulkan-ngl0 :: | qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | Vulkan     |   0 |       2 |           pp512 |        657.79 ± 0.00 | | | qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | Vulkan     |   0 |       2 |           tg128 |         18.73 ± 0.00 |
+vulkan-ngl0-devnone :: | qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | Vulkan     |   0 |       2 | none         |           pp512 |         62.50 ± 0.00 | | | qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | Vulkan     |   0 |       2 | none         |           tg128 |         14.65 ± 0.00 |
+vulkan-ngl99 :: | qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | Vulkan     |  99 |       2 |           pp512 |       1402.56 ± 0.00 | | | qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | Vulkan     |  99 |       2 |           tg128 |        119.46 ± 0.00 |
+cpu-ngl0 :: | qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | CPU        |       2 |           pp512 |         67.40 ± 0.00 | | | qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | CPU        |       2 |           tg128 |         18.71 ± 0.00 |

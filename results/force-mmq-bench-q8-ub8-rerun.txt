@@ -1,0 +1,8 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 8176 MiB):
+  Device 0: Radeon RX Vega, gfx900:xnack- (0x900), VMM: no, Wave Size: 64, VRAM: 8176 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_ubatch |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -------: | --------------: | -------------------: |
+| qwen2 1B Q8_0                  | 500.79 MiB |   494.03 M | ROCm       |  99 |       2 |        8 |            pp64 |      1068.46 ± 37.24 |
+| qwen2 1B Q8_0                  | 500.79 MiB |   494.03 M | ROCm       |  99 |       2 |        8 |             tg8 |        184.43 ± 2.28 |
+
+build: e7dc1b7 (3)
