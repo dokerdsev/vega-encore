@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party components and licenses are listed in THIRD_PARTY_NOTICES.md.
-In short: HIP headers (bundled as build inputs for shim/gen_shim.py) and
-llama.cpp (patch target) are MIT, Copyright (c) Advanced Micro Devices, Inc. and
-The ggml authors respectively. No third-party binaries are redistributed.
-
-The scripts and documentation in this repository were written for this project
-and are released under the MIT License above. Patches apply to llama.cpp v1.2.0
-(commit 7b923e6) upstream code and do not alter its license.
