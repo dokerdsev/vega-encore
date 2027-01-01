@@ -1,4 +1,4 @@
-﻿# Патчи
+# Патчи
 
 ## 0001-hip-gfx900-diagnostics.patch
 
@@ -8,13 +8,13 @@ CPU (именно это наблюдается с официальной ROCm-�
 понимает, почему `-ngl 99` не даёт ускорения.
 
 Патч трогает одно место — `ggml_cuda_init()` в `ggml/src/ggml-cuda/ggml-cuda.cu`
-(+18 строк относительно `v1.2.0`, только под `#if defined(GGML_USE_HIP)`) и закрывает
+(+19 строк относительно `v1.2.0`, только под `#if defined(GGML_USE_HIP)`) и закрывает
 **оба** режима отказа HIP runtime, наблюдаемых на gfx900/Windows:
 
 | Режим отказа | Что делает патч | Пример на стенде |
 |---|---|---|
-| `hipGetDeviceCount()` вернул ошибку (7.1.1: код 100 «no ROCm-capable device») | в существующую `ERROR`-запись инициализации вклеивается условная подсказка «…; if this is a gfx900 (RX Vega 56/64), Windows HIP SDK 7.x does not support it -- use Vulkan or HIP on Linux» | `llama-cli --list-devices` печатает подсказку и `(none)` (exit 0) |
-| `hipGetDeviceCount()` вернул успех, но устройств 0 | добавляется `WARN` «HIP runtime reported 0 devices… does not support gfx900; use the Vulkan backend instead» | печатается при любом runtime, отдающем 0 без ошибки |
+| `hipGetDeviceCount()` вернул ошибку (например, 7.1.1: код 100 «no ROCm-capable device») | в существующую `ERROR`-запись инициализации вклеивается условная подсказка «…; if this is a gfx900 (RX Vega 56/64): gfx900 on Windows needs the amdhip64_7.dll shim over the driver HIP 5.7 runtime, see shim/README.md» | `llama-cli --list-devices` печатает подсказку и `(none)` (exit 0) |
+| `hipGetDeviceCount()` вернул успех, но устройств 0 | добавляется `WARN` «HIP runtime reported 0 devices… gfx900 needs the amdhip64_7.dll shim over the driver HIP 5.7 runtime, see shim/README.md» | печатается при любом runtime, отдающем 0 без ошибки |
 
 Формулировка условная («if this is a gfx900»), потому что в error-ветку попадает любая
 ошибка счёта устройств (нет драйвера, неподдерживаемая GPU, …) — подсказка не должна
@@ -37,14 +37,14 @@ CPU (именно это наблюдается с официальной ROCm-�
 
 ```powershell
 # 1) применимость к чистому v1.2.0 (commit 7b923e6)
-git -C N:\vega-hip\src\llama.cpp worktree add --detach N:\vega-hip\src\verify v1.2.0
-git -C N:\vega-hip\src\verify apply --check patches\0001-hip-gfx900-diagnostics.patch
-#   → exit 0, 1 file changed, 18 insertions(+)
-git -C N:\vega-hip\src\llama.cpp worktree remove --force N:\vega-hip\src\verify
+git -C <путь-к-llama.cpp> worktree add --detach <tmp> 7b923e6
+git -C <tmp> apply --check patches\0001-hip-gfx900-diagnostics.patch
+#   → exit 0, 1 file changed, 19 insertions(+)
+git -C <путь-к-llama.cpp> worktree remove --force <tmp>
 
 # 2) поведение собранного бинарника (PATH = нужный HIP runtime + его libraries_custom\bin)
 #    7.2.1: краш 0xC0000005 (падение до печати) — ожидаемо, регрессия runtime
-#    7.1.1: exit 0, "(none)" + подсказка про gfx900 из патча
+#    7.1.1: exit 0, "(none)" + подсказка про gfx900/шим из патча
 llama-cli.exe --list-devices
 ```
 
@@ -94,6 +94,11 @@ MMQ/MMVQ для Q5_K_M и IQ1_*). В llama.cpp v1.2.0 это **уже сдела
 (см. `docs/04-runtime-recheck.md`), и патчами llama.cpp он не решается.
 
 ## Что патчить, если runtime gfx900 появится
+
+**Обновление v1.0.0:** runtime gfx900 на Windows уже доступен — через драйверный
+HIP 5.7 + прослойку `amdhip64_7.dll` (`docs/11` записи 6–11), а prefill без rocBLAS
+закрыт пересборкой с `-DGGML_CUDA_FORCE_MMQ`. Пункт 1 ниже (сборка без
+rocblas/hipblas) практически заменён FORCE_MMQ; остаются WDDM-бюджет и порог ubatch.
 
 1. `GGML_HIP_NO_ROCBLAS` — сборка без `rocblas`/`hipblas` для случая, когда в
    HIP SDK нет gfx900-Tensile-ядер. Проверено на v1.2.0: такой опции в upstream нет

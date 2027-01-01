@@ -1,4 +1,4 @@
-﻿# Release v1.0.0 — 2027-01-01
+# Release v1.0.0 — 2027-01-01
 
 **Экспериментальный HIP-путь для llama.cpp на RX Vega 56 под Windows.** Проверен на
 одной карте и одном драйвере, на нескольких небольших квантованных моделях. Prefill
@@ -76,6 +76,10 @@ llama.cpp через **драйверный HIP 5.7 runtime** (`C:\Windows\Syste
   8 чанках) и −1.34 % (IQ1_S, 1 чанк, 14.0890 против 14.2804) получены на **Vulkan**-пути,
   а не на HIP (`docs/05`).
 
+**Локальный коммит.** В логах проекта и QA встречается `e7dc1b7` (и позже `c66785f`):
+это локальная ветка `vega-gfx900` = upstream `7b923e6` (v1.2.0) + наш патч; в upstream
+такого коммита нет.
+
 ## Как проверить
 
 ```powershell
@@ -84,8 +88,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\hip-kernel-bringup.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\hip-llamacpp-smoke.ps1
 ```
 
-Обе команды должны завершиться с exit 0. Полная проверка — `docs/08` (§ приёмка),
-свежий отчёт QA — `notes/release-qa-report.md`.
+Обе команды должны завершиться с exit 0. `hip-llamacpp-smoke.ps1` **сверяет
+сгенерированный текст GPU с CPU-эталоном** (`tests/expected/qwen2-0.5b-q8_0-hello.txt`)
+и завершается с exit 1 при расхождении. Полная проверка — `docs/08` (§ приёмка),
+QA-прогон субагентом — `notes/release-qa-report.md`.
 
 ## Лицензия
 

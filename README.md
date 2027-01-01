@@ -37,10 +37,12 @@ QA-прогон субагентом на этой же машине — [notes/
 1.5B Q5_K_M, хуже для Q8_0. Подробный разбор — [docs/08](docs/08-final-report.md) §13,
 [docs/11](docs/11-diary.md) записи 11–13.
 
-## Быстрый старт (проверено на чистой машине)
+## Быстрый старт (нужна уже собранная сборка)
 
-Требуется уже собранная HIP-сборка (`$env:VEGA_ROOT\build\hip`) и модель GGUF;
-как собрать — [docs/06](docs/06-hip-build.md) и `scripts/build-gfx900-mmq.ps1`.
+Здесь проверяется только работоспособность **уже собранной** HIP-сборки
+(`$env:VEGA_ROOT\build\hip`) на модели GGUF. Если сборки нет — сначала раздел
+«Сборка с нуля» ниже. Ничего из этого **не проверялось на чужом компьютере** — только
+на одной карте и одном драйвере (см. [RELEASE.md](RELEASE.md)).
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass -Force
@@ -57,6 +59,48 @@ powershell -ExecutionPolicy Bypass -File .\scripts\hip-kernel-bringup.ps1
 # 3) llama.cpp end-to-end (exit 0, ответ совпадает с CPU):
 powershell -ExecutionPolicy Bypass -File .\scripts\hip-llamacpp-smoke.ps1
 ```
+
+## Сборка с нуля
+
+Порядок (Windows x64, без прав администратора):
+
+1. **llama.cpp v1.2.0.** `git clone https://github.com/ggml-org/llama.cpp` и
+   `git checkout 7b923e6` (это тег v1.2.0). В upstream нет ветки `vega-gfx900` — в этом
+   проекте она создавалась локально: коммиты `7de3b7f`, `e7dc1b7` (позже `c66785f`) —
+   это ровно `7b923e6` **+ наш патч**. Если в логах проекта/QA встречается `e7dc1b7`,
+   речь о локальной сборке v1.2.0 с патчем, а не об upstream-коммите.
+2. **Патч:** `git -C <llama.cpp> apply patches/0001-hip-gfx900-diagnostics.patch`.
+   Проверка применимости к чистому v1.2.0: `git apply --check` → `1 file changed,
+   19 insertions(+)`.
+3. **Зависимости и SDK:** `scripts/fetch-deps.ps1` (ROCm wheels 7.2.1, официальные
+   сборки llama.cpp, модель) и при необходимости `scripts/fetch-rocm.ps1 -Version 7.1.1`.
+   Компилятор эти скрипты **не ставят** — см. «Требования».
+4. **Прослойка:** `shim/build-shim.ps1` → `shim/out/amdhip64_7.dll`. Исходник
+   генерируется `python shim/gen_shim.py` (офлайн, заголовки HIP 5.7.1/7.2.1 лежат в
+   `shim/headers/`); готовый `amdhip64_7_shim.c` закоммичен.
+5. **Сборка llama.cpp:** `scripts/build-gfx900-mmq.ps1` — собирает `ggml-hip` с
+   `-mcode-object-version=4 --no-offload-compress -DGGML_CUDA_FORCE_MMQ` и копирует
+   шим в `build\hip\bin`.
+6. **Проверки:** `scripts/hip-kernel-bringup.ps1` (ядро a+b) и
+   `scripts/hip-llamacpp-smoke.ps1` (устройство, llama-bench и сверка greedy-ответа GPU
+   с CPU-эталоном `tests/expected/qwen2-0.5b-q8_0-hello.txt`; при расхождении — exit 1).
+
+## Требования
+
+- Windows 10/11 x64; GPU gfx900 (RX Vega 56/64); драйвер Adrenalin с HIP 5.7 runtime в
+  `C:\Windows\System32` (проверено на 31.0.21927.6001).
+- **MSVC + Windows SDK.** `fetch-deps.ps1` их не скачивает. Варианты:
+  * **Visual Studio Build Tools 2022** с workload «Desktop development with C++» +
+    Windows SDK 10.0.26100: `scripts/env.ps1` находит их автоматически (vswhere /
+    стандартные каталоги `C:\Program Files (x86)\Microsoft Visual Studio` и
+    `C:\Program Files (x86)\Windows Kits\10`);
+  * **портативный MSVC** (как в этом проекте): распаковка в
+    `N:\toolchain\msvc` (ожидается
+    `N:\toolchain\msvc\Contents\VC\Tools\MSVC\<ver>\bin\Hostx64\x64\cl.exe`) и
+    Windows SDK в `N:\toolchain\winsdk\c`; эти пути зашиты в `scripts/env.ps1` —
+    при другой раскладке поправьте `$portableRoot` / `$roots`.
+- Python 3.10+ — для `scripts/hip_probe.py` и `shim/gen_shim.py` (диагностика и
+  кодогенерация; для самой сборки не требуется).
 
 ## Статус v1.0.0
 
@@ -111,7 +155,7 @@ scripts/
   hip_probe.py                проверка HIP runtime без компилятора (ctypes)
   hip-env.ps1                 окружение для запуска HIP-сборок
   hip-kernel-bringup.ps1      bring-up ядра на драйверном HIP 5.7
-  hip-llamacpp-smoke.ps1      запуск llama.cpp через прослойку (устройство → bench → ответ)
+  hip-llamacpp-smoke.ps1      запуск llama.cpp через прослойку (устройство → bench → сверка ответа с CPU)
 patches/
   0001-hip-gfx900-diagnostics.patch   диагностика «0 HIP-устройств» с подсказкой про gfx900
 notes/                        отчёты: FORCE_MMQ, Tensile, rocBLAS end-to-end, release QA

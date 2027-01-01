@@ -1,7 +1,10 @@
-﻿#> **Для запуска на драйверном HIP 5.7 (System32):** собрать `ggml-hip` с `-mcode-object-version=4 --no-offload-compress` — код-объект v5 этот рантайм для gfx900 не принимает (`ROCm error: shared object initialization failed`). Плюс прослойка `amdhip64_7.dll` (см. `shim/README.md`). Дневник: `docs/11-diary.md`, записи 9–11. Для ubatch > 8 без rocBLAS — пересборка с `-DGGML_CUDA_FORCE_MMQ` (запись 11).
+#> **Для запуска на драйверном HIP 5.7 (System32):** собрать `ggml-hip` с `-mcode-object-version=4 --no-offload-compress` — код-объект v5 этот рантайм для gfx900 не принимает (`ROCm error: shared object initialization failed`). Плюс прослойка `amdhip64_7.dll` (см. `shim/README.md`). Дневник: `docs/11-diary.md`, записи 9–11. Для ubatch > 8 без rocBLAS — пересборка с `-DGGML_CUDA_FORCE_MMQ` (запись 11).
 
  06 — Сборка HIP-сборки llama.cpp под gfx900 (GGML_HIP=ON) и поведение рантайма
 
+
+> **Локальный коммит:** `e7dc1b7` / `c66785f` в логах — это `7b923e6` (v1.2.0) +
+> патч `patches/0001-hip-gfx900-diagnostics.patch`; в upstream такого коммита нет.
 
 > **Обновление 31.12.2026:** здесь описан рантайм-блокер портативных wheels ROCm 7.x.
 > Драйверный HIP 5.7 (`C:\Windows\System32\amdhip64.dll`) gfx900 **видит** и исполняет
