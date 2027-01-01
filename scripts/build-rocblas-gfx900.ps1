@@ -4,7 +4,7 @@
 #
 # ЗАЧЕМ. hipBLAS/rocBLAS из HIP SDK для Windows не содержит ни одного Tensile-ядра
 # gfx900 (в 7.2.1 есть только gfx1100/1101/1102/1150/1151/1200/1201, см.
-# docs/01-stage1-hip-runtime.md §5). Без gfx900-ядер rocblas_hgemm на Vega 10 либо
+# notes/tensile-gfx900-report.md). Без gfx900-ядер rocblas_hgemm на Vega 10 либо
 # упадёт, либо уйдёт в неэффективный fallback. ТЗ (этап 1) требует собрать
 # rocBLAS/Tensile под gfx900 с отключёнными dot2/dot4.
 #
@@ -19,11 +19,11 @@
 #     rocblas.dll под Windows нельзя, можно только сгенерировать ядра (Tensile).
 #
 # СТАТУС НА ЭТОМ СТЕНДЕ: режим Tensile НЕ исполнялся — HIP runtime на gfx900
-# падает до любого вызова rocBLAS (docs/01), поэтому проверить загрузку библиотеки
+# падает до любого вызова rocBLAS (notes/tensile-gfx900-report.md), поэтому проверить загрузку библиотеки
 # невозможно, а полная генерация логики vega10 занимает часы и десятки ГБ.
 # Скрипт — заготовка автоматизации: он выполняет проверки, строит команды и
 # верифицирует пост-условия, но его прогон требует разблокированного runtime.
-# Подробности — docs/07-rocblas-gfx900.md.
+# Подробности — notes/tensile-gfx900-report.md.
 #
 # Примеры:
 #   powershell -ExecutionPolicy Bypass -File .\scripts\build-rocblas-gfx900.ps1 -Mode Plan
@@ -359,5 +359,5 @@ Write-Host ''
 Write-Host 'Готово (Tensile-стадия).' -ForegroundColor Green
 Write-Host "Подключение к rocBLAS:  set ROCBLAS_TENSILE_LIBPATH=$OutLibraryPath"
 Write-Host "Лог: $logFile"
-Write-Host 'ВАЖНО: загрузка библиотеки на gfx900 не проверялась — HIP runtime на этом стеке падает (docs/01).' -ForegroundColor Yellow
+Write-Host 'ВАЖНО: загрузка библиотеки на gfx900 не проверялась — HIP runtime на этом стеке падает (notes/tensile-gfx900-report.md).' -ForegroundColor Yellow
 exit 0

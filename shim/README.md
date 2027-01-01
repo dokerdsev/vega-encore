@@ -79,7 +79,7 @@ llama-cli.exe --list-devices
 
 До прослойки загрузка падала (`0xC0000135`/err=127), после — устройство видно.
 Запуск ядер требует пересборки `ggml-hip.dll` с `-mcode-object-version=4`
-(5.7-рантайм не принимает code object v5): см. `docs/11-diary.md`, записи 9–10.
+(5.7-рантайм не принимает code object v5): см. `docs/development-story.md`.
 
 ## Диагностика, которая привела к shim (для истории)
 

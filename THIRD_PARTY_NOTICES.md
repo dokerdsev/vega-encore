@@ -75,7 +75,7 @@ THE SOFTWARE.
 
 ## 3. ROCm / rocBLAS / Tensile (referenced, not redistributed)
 
-The Tensile kernel-generation pipeline described in `docs/07` and implemented in
+The Tensile kernel-generation pipeline described in `notes/tensile-gfx900-report.md` and implemented in
 `scripts/build-rocblas-gfx900.ps1` uses sources from ROCm, rocBLAS and Tensile
 (https://github.com/ROCm), which are distributed under the MIT License
 (Copyright (c) 2016-2025 Advanced Micro Devices, Inc.). Generated kernel

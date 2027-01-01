@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/release-v1.0.0-informational.svg)](https://github.com/dokerdsev/vega-encore/releases/tag/v1.0.0)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey.svg)](#requirements)
-[![GPU](https://img.shields.io/badge/GPU-gfx900%20%7C%20RX%20Vega%2056%2F64-red.svg)](#requirements)
+[![GPU](https://img.shields.io/badge/GPU-RX%20Vega%2056%20%7C%20gfx900-red.svg)](#requirements)
 
 > This release was validated on a single GPU (Radeon RX Vega 56), a single driver
 > version, and a small set of quantized models. It has not been tested on other
@@ -16,7 +16,7 @@
 
 ## Overview
 
-AMD does not support Polaris/Vega-class GPUs (gfx900) in the Windows HIP SDK, so
+AMD does not support Vega-class GPUs (gfx900) in the Windows HIP SDK, so
 llama.cpp's HIP backend normally reports zero devices on an RX Vega 56. Vega Encore
 makes the HIP backend usable on that GPU through three small, well-understood
 pieces:
@@ -35,7 +35,7 @@ pieces:
    rocBLAS, whose gfx900 `T,N` path is broken in this stack).
 
 The result is a working HIP path for llama.cpp on RX Vega 56 — verified end to end
-with generation output identical to the CPU build.
+with generation output identical to the CPU build on the small Q8_0 and IQ1_S models.
 
 ## Acceptance results
 
@@ -52,7 +52,7 @@ default ubatch 512, `-r 3` (higher is better):
 | Qwen2.5-1.5B Q5_K_M | tg128 | 108.93 | 89.71 | — | 1.21× |
 
 **Verdict.** Functional goals are met: HIP works on gfx900, generation output is
-byte-identical to the CPU build, and memory stays far below the 7.1 GB budget.
+byte-identical to the CPU build (verified for the small Q8_0 and IQ1_S models), and memory stays far below the 7.1 GB budget.
 The original performance target (pp512 at least 15–30 % faster than Vulkan) is
 **not** met on this hardware: HIP is 17–23 % slower on prefill. Decode is at parity
 or faster for IQ1_S and Qwen2.5-1.5B, and slower for Q8_0. The reason is
@@ -76,7 +76,8 @@ products with integer multiplies. The condensed engineering story is in
 ## Requirements
 
 - Windows 10 or 11, x64.
-- AMD Radeon RX Vega 56 or Vega 64 (gfx900).
+- AMD Radeon RX Vega 56 (gfx900) — validated. RX Vega 64 is the same
+  chip family and is expected to work, but **it was not tested**.
 - AMD Adrenalin driver that ships the HIP 5.7 runtime
   (`C:\Windows\System32\amdhip64.dll`; validated with 31.0.21927.6001).
 - No administrator rights are needed for the runtime path.

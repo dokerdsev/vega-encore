@@ -28,7 +28,7 @@ CPU (именно это наблюдается с официальной ROCm-�
 Поэтому подсказка — часть одной `ERROR`-записи, и она видна гарантированно.
 Про обрезку записей по 256 символов в первой версии комментария было написано
 **ошибочно** (логгер расширяет буфер); независимое ревью это поймало, формулировка
-исправлена. Подробности — `docs/06-hip-build.md` §4.5, §7.1, `docs/09-review.md` H3.
+исправлена. Подробности — `README.md` (Build from source) и `notes/release-review.md`.
 
 ### Проверка
 
@@ -50,7 +50,7 @@ llama-cli.exe --list-devices
 
 Сырые логи: `results/hip-runtime-721-listdevices.txt`,
 `results/hip-runtime-711-listdevices.txt`; полная сборка —
-`results/hip-build.txt`, `docs/06-hip-build.md`.
+`results/hip-build.txt`, `README.md` (Build from source).
 
 ### Замечание о сборке, а не о коде
 
@@ -72,7 +72,7 @@ llama-cli.exe --list-devices
    ожиданиями `hip-targets.cmake`/`hipblas-targets.cmake` → хардлинки (без прав
    администратора).
 
-Подробный разбор с ошибками и логами — `docs/06-hip-build.md` §4.
+Подробный разбор с ошибками и логами — `README.md` (Build from source) и `results/`.
 
 ## Почему больше патчей нет
 
@@ -87,16 +87,16 @@ MMQ/MMVQ для Q5_K_M и IQ1_*). В llama.cpp v1.2.0 это **уже сдела
 * dequantize IQ1_S/IQ1_M — `convert.cu:228-238,390-405,567-570`;
 * GCN-ветка FlashAttention — `fattn.cu:304`.
 
-Подробная карта — `docs/02-architecture.md`.
+Подробная карта — `docs/development-story.md`.
 
 Дублировать эти пути патчами означало бы поддерживать форк ради функциональности,
 которая уже есть. Реальный блокер находится ниже уровня llama.cpp — в HIP runtime
-(см. `docs/04-runtime-recheck.md`), и патчами llama.cpp он не решается.
+(см. `docs/development-story.md`), и патчами llama.cpp он не решается.
 
 ## Что патчить, если runtime gfx900 появится
 
 **Обновление v1.0.0:** runtime gfx900 на Windows уже доступен — через драйверный
-HIP 5.7 + прослойку `amdhip64_7.dll` (`docs/11` записи 6–11), а prefill без rocBLAS
+HIP 5.7 + прослойку `amdhip64_7.dll` (`docs/development-story.md`), а prefill без rocBLAS
 закрыт пересборкой с `-DGGML_CUDA_FORCE_MMQ`. Пункт 1 ниже (сборка без
 rocblas/hipblas) практически заменён FORCE_MMQ; остаются WDDM-бюджет и порог ubatch.
 
@@ -105,6 +105,6 @@ rocblas/hipblas) практически заменён FORCE_MMQ; остаютс
    (0 совпадений по `GGML_HIP_NO_ROCBLAS`), а `ggml/src/ggml-hip/CMakeLists.txt:46-48`
    жёстко требует `find_package(hip/hipblas/rocblas REQUIRED)` и линкует
    `roc::rocblas roc::hipblas` (строка 140). Отсутствие gfx900-ядер в поставке
-   подтверждено измерением: см. `docs/07-rocblas-gfx900.md` §2.
+   подтверждено измерением: см. `notes/tensile-gfx900-report.md`.
 2. Проверка бюджета WDDM (`D3DKMTQueryVideoMemoryInfo`) перед де-квантом в FP16.
 3. Настраиваемый порог `ubatch` для выбора MMQ/hipBLAS вместо жёсткой эвристики.

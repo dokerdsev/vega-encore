@@ -112,5 +112,5 @@ sys.exit(0 if r == 0 and name and arch.startswith('gfx900') else 1)
 
 Write-Host ''
 Write-Host "ГОТОВО: $outDll" -ForegroundColor Green
-Write-Host 'Дальше: положить прослойку рядом с ggml-hip.dll (build\hip\bin) и собрать ggml-hip с -mcode-object-version=4 (см. docs/11-diary.md, запись 9).'
+Write-Host 'Дальше: положить прослойку рядом с ggml-hip.dll (build\hip\bin) и собрать ggml-hip с -mcode-object-version=4 (см. docs/development-story.md).'
 exit 0

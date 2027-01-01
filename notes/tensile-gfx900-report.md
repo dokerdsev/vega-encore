@@ -69,7 +69,7 @@ Validation: (a) `rocblas_sgemm` via ctypes (no rocBLAS clients shipped; only hip
 - **hipBLASLt routing**: set `ROCBLAS_USE_HIPBLASLT=0` (hipBLASLt has no gfx900 kernels).
 - Host-side late arch check possible (medium) — will surface as "arch not supported" at init.
 - Machine unstable under load → run as background job, `--jobs 6`, poll every 5 min; one heavy job only.
-- `docs/07`'s "Windows rocblas.dll cannot be built" is true but **irrelevant**: the shipped 7.2.1 dll is the runtime.
+- The old engineering note "Windows rocblas.dll cannot be built" is true but **irrelevant**: the shipped 7.2.1 dll is the runtime.
 
 **Recommendation:** GO with subset-first smoke (1 YAML → sgemm), then full vega10 asm_full in background; 90-min timebox is realistic.
 

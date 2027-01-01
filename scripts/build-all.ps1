@@ -191,7 +191,7 @@ if (-not $SkipRocblas) {
         try {
             & $rbScript -Mode Tensile -TargetArch $Targets -RocmRoot $env:ROCM_PATH -DryRun
             if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) {
-                Write-Host 'rocBLAS-стадия вернула ошибку (ожидаемо на заблокированном стеке, см. docs/07-rocblas-gfx900.md).' -ForegroundColor Yellow
+                Write-Host 'rocBLAS-стадия вернула ошибку (ожидаемо на заблокированном стеке, см. notes/tensile-gfx900-report.md).' -ForegroundColor Yellow
             }
         } catch {
             Write-Host "rocBLAS-стадия пропущена: $($_.Exception.Message)" -ForegroundColor Yellow

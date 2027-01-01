@@ -7,7 +7,7 @@
 //   clang++ -x hip --offload-arch=gfx900 --hip-path=$env:ROCM_PATH -I"$env:ROCM_PATH\include" `
 //           tests\add_arrays.hip -o add_arrays.exe -L<dir-with-sys-import-lib> -lamdhip64
 // где <dir-with-sys-import-lib> содержит amdhip64.lib, сгенерированный из
-// C:\Windows\System32\amdhip64.dll (см. docs/11-diary.md, запись 6). Без него линковка
+// C:\Windows\System32\amdhip64.dll (см. docs/development-story.md). Без него линковка
 // с 7.x-заголовками требует символов R0600, которых в driver-рантайме 5.7 нет.
 //
 // ВАЖНО: hipGetDeviceProperties не вызываем — в заголовках 7.x он маппится на

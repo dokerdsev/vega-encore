@@ -54,7 +54,8 @@ function Section([string]$t) { Write-Host ''; Write-Host "==> $t" -ForegroundCol
 # Вытащить только сгенерированный текст из вывода llama-cli: строки после эха промпта
 # ("> <prompt>") до первой строки лога/таймингов.
 function Get-GeneratedText([string]$Raw) {
-    $clean = $Raw -replace "`e\[[0-9;]*m", ''
+    $esc = [char]27
+    $clean = $Raw -replace ($esc + '\[[0-9;]*m'), ''
     $lines = $clean -split "`r?`n"
     $start = -1
     for ($i = 0; $i -lt $lines.Count; $i++) {

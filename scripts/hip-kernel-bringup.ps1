@@ -3,7 +3,7 @@
 # hip-kernel-bringup.ps1 — bring-up HIP-ядра на ДРАЙВЕРНОМ рантайме (C:\Windows\System32\amdhip64.dll).
 #
 # Зачем отдельный скрипт: портативные wheels ROCm 7.x gfx900 не поддерживают (см.
-# docs/04), а драйвер Adrenalin ставит в System32 свой HIP 5.7 runtime, который эту
+# docs/development-story.md), а драйвер Adrenalin ставит в System32 свой HIP 5.7 runtime, который эту
 # карту видит и исполняет ядра. Но 5.7-рантайм не экспортирует версионированные
 # символы R06xx, на которые рассчитаны заголовки HIP SDK 7.x, поэтому линковать нужно
 # через import-lib, сгенерированный прямо из системной DLL.
@@ -93,5 +93,5 @@ if (-not $Keep) {
 }
 Write-Host ''
 Write-Host 'ГОТОВО: HIP-ядро работает на драйверном рантайме.' -ForegroundColor Green
-Write-Host 'Ядро работает. Для llama.cpp на этом рантайме нужна прослойка amdhip64_7.dll (shim/) и сборка с code object v4 — см. docs/11-diary.md записи 9-11.'
+Write-Host 'Ядро работает. Для llama.cpp на этом рантайме нужна прослойка amdhip64_7.dll (shim/) и сборка с code object v4 — см. docs/development-story.md.'
 exit 0
