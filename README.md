@@ -56,7 +56,7 @@ docs/
   08-final-report.md          ИТОГОВЫЙ отчёт: критерии приёмки ТЗ, этапы, вердикт, рекомендации
   09-review.md                независимое ревью пакета (4 HIGH / 7 MEDIUM / 4 LOW / 3 NIT, BLOCKER нет)
   10-review-fixes.md          что исправлено по итогам ревью, с доказательствами
-  11-diary.md                 дневник bring-up: карта → ядро → llama.cpp → корректность → скорость`r`n  13-usage-persistence.md     перманентность окружения, запуск, сторонний софт (LM Studio и т.п.)
+  11-diary.md                 дневник bring-up: карта → ядро → llama.cpp → корректность → скорость`r`n  12-usage-persistence.md     перманентность окружения, запуск, сторонний софт (LM Studio и т.п.)
 tests/
   add_arrays.hip              простейшее ядро a+b для проверки запуска HIP (компилируется под gfx900)
 scripts/

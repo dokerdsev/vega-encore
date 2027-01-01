@@ -1,4 +1,4 @@
-# Changelog
+﻿# Changelog
 
 Формат: [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии по SemVer.
 
@@ -17,7 +17,7 @@ Windows через драйверный HIP 5.7 runtime.
   (устройство → bench → greedy-ответ).
 - Дневник bring-up `docs/11-diary.md` (записи 0–13): карта → ядро → llama.cpp →
   корректность → скорость → FORCE_MMQ → Tensile → rocBLAS end-to-end.
-- `docs/13-usage-persistence.md`: что перманентно, что задаётся на запуск, `setx`,
+- `docs/12-usage-persistence.md`: что перманентно, что задаётся на запуск, `setx`,
   сторонний софт (LM Studio и т.п.).
 - Тест `tests/add_arrays.hip` — простейшее ядро `a+b` с проверкой против CPU.
 - Отчёты `notes/`: FORCE_MMQ, Tensile gfx900, rocBLAS end-to-end, release QA.
