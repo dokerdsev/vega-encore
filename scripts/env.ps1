@@ -1,4 +1,6 @@
-﻿# env.ps1 — единая точка настройки окружения сборки для gfx900 на этой машине.
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# env.ps1 — единая точка настройки окружения сборки для gfx900 на этой машине.
 # Использование:  powershell -ExecutionPolicy Bypass -NoProfile -Command ". .\scripts\env.ps1"
 # или:            . .\scripts\env.ps1
 #

@@ -1,4 +1,6 @@
-﻿# bench.ps1 — замеры llama-bench / llama-perplexity с фиксацией пикового VRAM.
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# bench.ps1 — замеры llama-bench / llama-perplexity с фиксацией пикового VRAM.
 #
 # Примеры:
 #   powershell -ExecutionPolicy Bypass -File .\scripts\bench.ps1 -Backend vulkan -Mode bench

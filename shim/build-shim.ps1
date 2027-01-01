@@ -1,4 +1,6 @@
-﻿# build-shim.ps1 — собрать amdhip64_7.dll-прослойку над драйверным HIP 5.7 runtime.
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# build-shim.ps1 — собрать amdhip64_7.dll-прослойку над драйверным HIP 5.7 runtime.
 #
 # Зачем: llama.cpp/rocBLAS собраны против HIP SDK 7.x и импортируют из amdhip64_7.dll
 # версионированный символ hipGetDevicePropertiesR0600, которого в 5.7 нет. Прослойка:

@@ -1,4 +1,6 @@
-﻿# fetch-deps.ps1 — скачивание всего, что нужно для проекта, без прав администратора.
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# fetch-deps.ps1 — скачивание всего, что нужно для проекта, без прав администратора.
 #
 # Что качает:
 #   * ROCm/HIP SDK для Windows (wheels rocm_sdk_core / rocm_sdk_devel / rocm_sdk_libraries_custom);

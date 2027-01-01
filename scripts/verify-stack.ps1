@@ -1,4 +1,6 @@
-﻿# verify-stack.ps1 — предполётная проверка стека «HIP + gfx900 + llama.cpp» на этой машине.
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# verify-stack.ps1 — предполётная проверка стека «HIP + gfx900 + llama.cpp» на этой машине.
 #
 # Отвечает на вопросы, которые ТЗ ставит как обязательные условия приёмки:
 #   * какая GPU и какая у неё gfx-архитектура (по PCI Device ID);

@@ -1,4 +1,6 @@
-﻿# hip-llamacpp-smoke.ps1 — smoke-тест llama.cpp на драйверном HIP 5.7 через прослойку amdhip64_7.dll.
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# hip-llamacpp-smoke.ps1 — smoke-тест llama.cpp на драйверном HIP 5.7 через прослойку amdhip64_7.dll.
 #
 # Что проверяет:
 #   1) устройство ROCm0 видно;

@@ -1,4 +1,6 @@
-﻿# hip-env.ps1 — окружение для запуска наших HIP-сборок llama.cpp на gfx900 (driver HIP 5.7).
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# hip-env.ps1 — окружение для запуска наших HIP-сборок llama.cpp на gfx900 (driver HIP 5.7).
 #
 # Dot-source перед запуском llama-cli/bench/server:
 #   . .\scripts\hip-env.ps1

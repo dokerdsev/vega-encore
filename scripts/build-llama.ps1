@@ -1,4 +1,6 @@
-﻿# build-llama.ps1 — сборка llama.cpp из исходников на этой машине (без прав администратора).
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# build-llama.ps1 — сборка llama.cpp из исходников на этой машине (без прав администратора).
 #
 # Примеры:
 #   powershell -ExecutionPolicy Bypass -File .\scripts\build-llama.ps1 -Backend cpu

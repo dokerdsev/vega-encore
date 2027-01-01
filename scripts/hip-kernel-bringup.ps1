@@ -1,4 +1,6 @@
-﻿# hip-kernel-bringup.ps1 — bring-up HIP-ядра на ДРАЙВЕРНОМ рантайме (C:\Windows\System32\amdhip64.dll).
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# hip-kernel-bringup.ps1 — bring-up HIP-ядра на ДРАЙВЕРНОМ рантайме (C:\Windows\System32\amdhip64.dll).
 #
 # Зачем отдельный скрипт: портативные wheels ROCm 7.x gfx900 не поддерживают (см.
 # docs/04), а драйвер Adrenalin ставит в System32 свой HIP 5.7 runtime, который эту

@@ -1,4 +1,6 @@
-﻿# build-rocblas-gfx900.ps1 — получение TensileLibrary_gfx900 (этап 1 ТЗ) и rocblas.dll для gfx900.
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# build-rocblas-gfx900.ps1 — получение TensileLibrary_gfx900 (этап 1 ТЗ) и rocblas.dll для gfx900.
 #
 # ЗАЧЕМ. hipBLAS/rocBLAS из HIP SDK для Windows не содержит ни одного Tensile-ядра
 # gfx900 (в 7.2.1 есть только gfx1100/1101/1102/1150/1151/1200/1201, см.

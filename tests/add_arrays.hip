@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2027 Vega Encore contributors
 // add_arrays.hip — простейшее ядро для проверки bring-up: c = a + b.
 //
 // Компиляция (driver HIP 5.7 runtime + HIP SDK 7.2.1 clang, gfx900):

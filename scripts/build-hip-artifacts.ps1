@@ -1,4 +1,6 @@
-﻿# build-hip-artifacts.ps1 -- reproducible HIP (gfx900) build of llama.cpp + runtime smoke tests.
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# build-hip-artifacts.ps1 -- reproducible HIP (gfx900) build of llama.cpp + runtime smoke tests.
 #
 # What it does (idempotent, safe to re-run):
 #   1. loads scripts\env.ps1 (portable MSVC + Windows SDK + ROCm/HIP SDK);

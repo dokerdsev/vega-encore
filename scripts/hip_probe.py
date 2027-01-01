@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
 """hip_probe.py — минимальная проверка HIP runtime без компилятора.
 
 Загружает amdhip64_7.dll из портативного ROCm SDK и отвечает на вопросы:

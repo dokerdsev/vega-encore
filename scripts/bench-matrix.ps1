@@ -1,4 +1,6 @@
-﻿# bench-matrix.ps1 -- runner for the task-3 measurement matrix.
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# bench-matrix.ps1 -- runner for the task-3 measurement matrix.
 #
 # Why not Start-Process: in this PS 5.1 environment Start-Process -PassThru returns
 # a process object whose ExitCode is always null, and it re-encodes native output.

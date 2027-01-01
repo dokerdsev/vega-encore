@@ -1,4 +1,6 @@
-﻿# fetch-rocm.ps1 — портативная (без прав администратора) установка ROCm/HIP SDK для Windows.
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# fetch-rocm.ps1 — портативная (без прав администратора) установка ROCm/HIP SDK для Windows.
 #
 # Скачивает Python-wheels `rocm_sdk_*` с repo.radeon.com и распаковывает их как zip
 # в указанный каталог. Ничего не устанавливает в систему, не трогает реестр и PATH

@@ -1,4 +1,6 @@
-﻿# build-all.ps1 — единая точка сборки проекта «HIP-бэкенд llama.cpp для gfx900».
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 Vega Encore contributors
+# build-all.ps1 — единая точка сборки проекта «HIP-бэкенд llama.cpp для gfx900».
 #
 # Полный конвейер ТЗ (раздел «Формат сдачи», п.2):
 #   1) предполётная проверка стека (verify-stack.ps1);
