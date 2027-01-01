@@ -91,5 +91,5 @@ if (-not $Keep) {
 }
 Write-Host ''
 Write-Host 'ГОТОВО: HIP-ядро работает на драйверном рантайме.' -ForegroundColor Green
-Write-Host 'ВАЖНО: llama.cpp, собранный против HIP SDK 7.x, с этим рантаймом несовместим (символ hipGetDevicePropertiesR0600) — см. docs/11-diary.md, запись 8.'
+Write-Host 'Ядро работает. Для llama.cpp на этом рантайме нужна прослойка amdhip64_7.dll (shim/) и сборка с code object v4 — см. docs/11-diary.md записи 9-11.'
 exit 0

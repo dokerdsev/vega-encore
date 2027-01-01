@@ -1,4 +1,4 @@
-# Tensile gfx900 kernels for rocBLAS 7.2.1 (Windows) — feasibility + phase-2 outcome
+﻿# Tensile gfx900 kernels for rocBLAS 7.2.1 (Windows) — feasibility + phase-2 outcome
 
 **Verdict (phase 1): MEDIUM-HIGH — feasible, ~1–1.5 h, no admin.**
 **Phase 2 (2027-01-01): EXECUTED — full 46-YAML build OK in 4.7 min (2718 kernels, 41 MB).**
@@ -39,7 +39,7 @@
 Work dir `N:\vega-hip\tensile-gfx900` (N: 200.6 GB free; C: 36.2 GB free; Python 3.13 + numpy only).
 
 ```powershell
-$py='C:\Users\L-I-E-S\AppData\Local\Programs\Python\Python313\python.exe'
+$py='C:\Users\<user>\AppData\Local\Programs\Python\Python313\python.exe'
 $w='N:\vega-hip\tensile-gfx900'; $clang='N:\vega-hip\rocm-7.2.1\_rocm_sdk_core\lib\llvm\bin\clang++.exe'
 & $py -m venv "$w\venv"
 & "$w\venv\Scripts\python.exe" -m pip install -q msgpack pyyaml joblib psutil packaging

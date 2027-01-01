@@ -1,0 +1,15 @@
+exit=0
+llama-bench.exe : load_backend: loaded RPC backend from N:\vega-hip\baseline\cpu\ggml-rpc.dll
+строка:9 знак:6
++ $o = & 'N:\vega-hip\baseline\cpu\llama-bench.exe' -m 'N:\vega-hip\mod ...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (load_backend: l...pu\ggml-rpc.dll:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+load_backend: loaded CPU backend from N:\vega-hip\baseline\cpu\ggml-cpu-haswell.dll
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | CPU        |       2 |           pp512 |         57.69 ± 1.73 |
+| qwen2 1.5B Q5_K - Medium       |   1.04 GiB |     1.54 B | CPU        |       2 |           tg128 |         13.86 ± 1.56 |
+
+build: 7bbd21307 (13805)

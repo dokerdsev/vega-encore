@@ -1,5 +1,5 @@
-llama-bench.exe : ggml_cuda_init: found 1 ROCm devices (Total VRAM: 8176 MiB):
-At C:\Users\L-I-E-S\Documents\deepseek-harness\default-workspace\vega-hip-gfx900\scripts\hip-llamacpp-smoke.ps1:46 char
+﻿llama-bench.exe : ggml_cuda_init: found 1 ROCm devices (Total VRAM: 8176 MiB):
+At C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-hip-gfx900\scripts\hip-llamacpp-smoke.ps1:46 char
 :13
 + $benchOut = & (Join-Path $bin 'llama-bench.exe') -m $Model -p 8 -n 8  ...
 +             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

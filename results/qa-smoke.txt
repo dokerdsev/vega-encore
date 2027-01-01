@@ -1,0 +1,19 @@
+exit=0
+
+==> Устройство
+    Available devices:
+    ROCm0: Radeon RX Vega (8176 MiB, 8048 MiB free)
+
+==> llama-bench: pp8/tg8, ubatch=8
+    llama-bench.exe : ggml_cuda_init: found 1 ROCm devices (Total VRAM: 8176 MiB):
+    At C:\Users\L-I-E-S\Documents\deepseek-harness\default-workspace\vega-hip-gfx900\scripts\hip-llamacpp-smoke.ps1:46 char
+    + FullyQualifiedErrorId : NativeCommandError
+    | qwen2 1B Q8_0                  | 500.79 MiB |   494.03 M | ROCm       |  99 |       2 |        8 |             pp8 |       1005.37 ± 0.00 |
+    | qwen2 1B Q8_0                  | 500.79 MiB |   494.03 M | ROCm       |  99 |       2 |        8 |             tg8 |        189.99 ± 0.00 |
+    лог: N:\vega-hip\results\hip-bench-57-ub8.txt
+
+==> llama-cli: greedy-ответ (ubatch=8)
+    ответ: > Hello, my name is | Hello! How can I assist you today?
+    лог: N:\vega-hip\results\hip-llamacpp-answer-57.txt
+
+ГОТОВО: см. логи в results/.

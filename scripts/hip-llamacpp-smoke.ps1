@@ -4,7 +4,8 @@
 #   * ggml-hip.dll пересобран с -mcode-object-version=4 (см. docs/11-diary.md, запись 10);
 #   * прослойка shim\out\amdhip64_7.dll лежит рядом с ggml-hip.dll (build\hip\bin);
 #   * DLL 7.2.1 hipblas/rocblas/rocsolver/libhipblaslt доступны (build\hip\bin или PATH);
-#   * для обхода отсутствия rocBLAS-ядер gfx900 используется -ub 8 (MMVQ-путь ggml).
+#   * рабочая сборка использует GGML_CUDA_FORCE_MMQ, поэтому default ubatch 512 тоже работает;
+#     параметр -Ubatch оставлен для сравнения с MMVQ-путём (по умолчанию 8).
 #
 # Пример:
 #   powershell -ExecutionPolicy Bypass -File .\scripts\hip-llamacpp-smoke.ps1

@@ -1,4 +1,4 @@
-# Build outputs
+﻿# Build outputs
 build/
 out/
 bin/
@@ -34,3 +34,4 @@ tmp/
 *.zip
 SHA256SUMS
 release/
+results/_tmp.json

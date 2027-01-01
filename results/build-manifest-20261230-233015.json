@@ -1,6 +1,6 @@
 ﻿{
     "timestamp":  "20261230-233015",
-    "host":  "DESKTOP-LC68O3P",
+    "host":  "<host>",
     "root":  "N:\\vega-hip",
     "source":  "N:\\vega-hip\\src\\llama.cpp",
     "llama_cpp_commit":  "e7dc1b7 -dirty",

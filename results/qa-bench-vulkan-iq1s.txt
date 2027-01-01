@@ -1,0 +1,20 @@
+exit=0
+llama-bench.exe : load_backend: loaded RPC backend from N:\vega-hip\baseline\vulkan\ggml-rpc.dll
+строка:9 знак:8
++   $o = & $exe -m $model -ngl $ngl -t 2 -p 512 -n 128 -r 3 2>&1 | Out- ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (load_backend: l...an\ggml-rpc.dll:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Radeon RX Vega (AMD proprietary driver) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp8: 0 | fp4: 0 | wa
+rp size: 64 | shared memory: 32768 | int dot: 0 | matrix cores: none
+ggml_vulkan: codegen: on (shaderc)
+load_backend: loaded Vulkan backend from N:\vega-hip\baseline\vulkan\ggml-vulkan.dll
+load_backend: loaded CPU backend from N:\vega-hip\baseline\vulkan\ggml-cpu-haswell.dll
+| model                          |       size |     params | backend    | ngl | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | --------------: | -------------------: |
+| qwen2 1B IQ1_S - 1.5625 bpw    | 295.53 MiB |   494.03 M | Vulkan     |  99 |       2 |           pp512 |     4056.51 ± 219.01 |
+| qwen2 1B IQ1_S - 1.5625 bpw    | 295.53 MiB |   494.03 M | Vulkan     |  99 |       2 |           tg128 |        175.95 ± 3.17 |
+
+build: 7bbd21307 (13805)

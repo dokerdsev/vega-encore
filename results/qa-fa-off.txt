@@ -1,0 +1,41 @@
+exit=-1073740791
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b3-e7dc1b7
+model      : N:\vega-hip\models\Qwen2.5-0.5B-Instruct-Q8_0.gguf
+ftype      : Q8_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Hello, my name is
+llama-cli.exe : 0.02.175.750 E ROCm error: CUBLAS_STATUS_INTERNAL_ERROR
+строка:15 знак:9
++   $fo = & "$bin\llama-cli.exe" -m $M8 -ngl 99 -t 2 -ub 512 -fa $fa -n ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (0.02.175.750 E ..._INTERNAL_ERROR:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+0.02.175.757 E N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:115: ROCm error
+  current device: 0, in function ggml_cuda_mul_mat_cublas_impl at N:/vega-hip/src/llama.cpp/ggml/src/ggml-cuda/mm.cu:30
+0
+0.02.175.776 E   hipblasGemmBatchedEx(cublas_h, HIPBLAS_OP_T, HIPBLAS_OP_N, ne01, ne11, ne10, alpha, (const void **) (p
+trs_src.get() + 0*ne23), cu_data_type_a, s01, (const void **) (ptrs_src.get() + 1*ne23), cu_data_type_b, s11, beta, ( v
+oid **) (ptrs_dst.get() + 0*ne23), cu_data_type, ldc, ne23, cu_compute_type, HIPBLAS_GEMM_DEFAULT)

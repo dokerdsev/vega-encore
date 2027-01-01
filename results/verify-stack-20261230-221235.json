@@ -82,7 +82,7 @@
                        "Area":  "Toolchain",
                        "Item":  "ninja",
                        "Status":  "OK",
-                       "Detail":  "C:\\Users\\L-I-E-S\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Ninja-build.Ninja_Microsoft.Winget.Source_8wekyb3d8bbwe\\ninja.exe"
+                       "Detail":  "C:\\Users\\<user>\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Ninja-build.Ninja_Microsoft.Winget.Source_8wekyb3d8bbwe\\ninja.exe"
                    },
                    {
                        "Area":  "Toolchain",
@@ -94,7 +94,7 @@
                        "Area":  "Toolchain",
                        "Item":  "python",
                        "Status":  "OK",
-                       "Detail":  "C:\\Users\\L-I-E-S\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+                       "Detail":  "C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
                    },
                    {
                        "Area":  "ROCm",
