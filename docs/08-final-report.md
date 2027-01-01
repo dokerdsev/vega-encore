@@ -300,7 +300,11 @@ FORCE_MMQ (MMQ-ядра ggml) уже работает; Tensile-путь для g
 - VRAM: модель 0.5B Q8_0 + контекст 2048 — model 500.79 MiB, compute buffer 37.51 MiB,
   KV 24.00 MiB, т.е. ~562 MiB GPU-буферов (+ контекст драйвера ~120 MiB) — с запасом ≤ 7.1 ГБ
   (`results/release-vram-verbose.txt`);
-- корректность: greedy-ответы Q8_0/IQ1_S посимвольно равны CPU (`results/hip-llamacpp-answer-*.txt`).
+- корректность: greedy-ответы Q8_0/IQ1_S посимвольно равны CPU (`results/hip-llamacpp-answer-*.txt`);
+- **perplexity на HIP не измерялась** — значения −0.31 % (8 чанков) и −1.34 % (IQ1_S, 1 чанк)
+  получены на Vulkan-пути (`docs/05`), не на HIP;
+- F16/BF16/IQ1_M при ubatch > 8: FORCE_MMQ не перехватывает эти типы → matmul уходит в
+  rocBLAS и, вероятно, падает; рабочий обход — `-ub 8`.
 
 **Вердикт по критериям ТЗ:**
 1. **Функциональные критерии — выполнены:** HIP-путь llama.cpp на gfx900 работает,

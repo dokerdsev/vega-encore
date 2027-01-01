@@ -22,12 +22,11 @@ SOFTWARE.
 
 ---
 
-Third-party components (not bundled in this release):
-- llama.cpp — MIT License (https://github.com/ggml-org/llama.cpp)
-- ROCm / rocBLAS / Tensile — MIT License (https://github.com/ROCm)
-- Microsoft Visual C++ redistributable components used to build — governed by
-  their own licenses; not redistributed here.
+Third-party components and licenses are listed in THIRD_PARTY_NOTICES.md.
+In short: HIP headers (bundled as build inputs for shim/gen_shim.py) and
+llama.cpp (patch target) are MIT, Copyright (c) Advanced Micro Devices, Inc. and
+The ggml authors respectively. No third-party binaries are redistributed.
 
-The scripts and documentation in this repository were written for this
-project and are released under the MIT License above. Patches apply to
-llama.cpp v1.2.0 (commit 7b923e6) upstream code and do not alter its license.
+The scripts and documentation in this repository were written for this project
+and are released under the MIT License above. Patches apply to llama.cpp v1.2.0
+(commit 7b923e6) upstream code and do not alter its license.

@@ -1,8 +1,9 @@
 # vega-hip-gfx900 — HIP-бэкенд llama.cpp для RX Vega 56 (gfx900) под Windows
 
-**Релиз v1.0.0 (2027-01-01).** Что входит, результаты приёмки и известные ограничения —
-[RELEASE.md](RELEASE.md); история изменений — [CHANGELOG.md](CHANGELOG.md); независимый
-QA-отчёт — [notes/release-qa-report.md](notes/release-qa-report.md).
+**Экспериментальный релиз v1.0.0 (2027-01-01).** Проверен на одной карте и одном драйвере,
+на нескольких небольших квантованных моделях; на чужом компьютере не проверялся. Что входит
+и какие ограничения — [RELEASE.md](RELEASE.md), история — [CHANGELOG.md](CHANGELOG.md),
+QA-прогон субагентом на этой же машине — [notes/release-qa-report.md](notes/release-qa-report.md).
 
 Проект закрывает исходное ТЗ «нативный HIP-бэкенд llama.cpp для AMD RX Vega 56 (gfx900)
 на Windows x64 без WSL». Итог: **llama.cpp считает на этой карте через HIP**, хотя AMD
@@ -68,7 +69,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\hip-llamacpp-smoke.ps1
 | rocBLAS/Tensile gfx900 | ⚠️ ядра собраны (2718), `sgemm` TT/NT OK; класс `T,N` не диспатчится → рабочий путь MMQ | `docs/07`, `docs/11` записи 12–13 |
 | Baseline 2 (Vulkan) | ✅ рабочий альтернативный GPU-путь, быстрее на prefill | `docs/03`, `docs/05` |
 | Сторонний софт (LM Studio и др.) | ⚠️ свой runtime не подхватит фикс; используйте Vulkan или наш `llama-server` | `docs/12` |
-| Критерий «PPL ≤ 0.1 % к CPU» | ⚠️ формально не подтверждён (измерено −0.31 % на 8 чанках) | `docs/05` §4 |
+| Perplexity на HIP | ⚠️ **не измерялась** (−0.31 % / −1.34 % — это Vulkan, не HIP) | `docs/05` §4 |
 
 ## Структура
 
@@ -91,8 +92,10 @@ tests/
   add_arrays.hip              простейшее ядро a+b (компилируется под gfx900)
 shim/
   README.md                   зачем прослойка, как устроена, как собрать
+  gen_shim.py                 генератор amdhip64_7_shim.c (офлайн, из заголовков в headers/)
+  headers/                    HIP 5.7.1 и 7.2.1 hip_runtime_api.h (MIT, AMD)
   build-shim.ps1              сборка amdhip64_7.dll
-  amdhip64_7_shim.c           исходник (генерируется gen_shim.py из заголовков 5.7/7.2.1)
+  amdhip64_7_shim.c           сгенерированный исходник прослойки
 scripts/
   env.ps1                     окружение: портативный MSVC + Windows SDK + ROCm/HIP
   fetch-deps.ps1              ROCm wheels 7.2.1, сборки llama.cpp, модель
@@ -127,11 +130,17 @@ results/                      сырые логи замеров (текстом
   31.0.21927.6001); обновление драйвера может заменить рантайм.
 * **Сторонний софт:** LM Studio и подобные со своим llama.cpp-рантаймом фикс не
   подхватят — используйте Vulkan-бэкенд или наш `llama-server` (OpenAI API).
-* **PPL-критерий** «≤ 0.1 % к CPU» формально не подтверждён (−0.31 % на 8 чанках).
+* **Perplexity на HIP не измерялась.** −0.31 % (8 чанков) и −1.34 % (IQ1_S, 1 чанк) —
+  результаты **Vulkan**-пути; PPL-критерий ТЗ «≤ 0.1 % к CPU» формально не подтверждён
+  ни для одного GPU-пути на этой машине.
+* **Кванты:** проверены Q8_0, Q5_K_M, IQ1_S; посимвольное совпадение с CPU — Q8_0 и
+  IQ1_S. «Полный quant support» не заявляется, `test-backend-ops` не прогонялся.
+* **F16 / BF16 / IQ1_M при ubatch > 8**: FORCE_MMQ не спасает (MMQ только для квантованных
+  типов) — такие matmul уходят в rocBLAS и, вероятно, падают; обход — `-ub 8`.
 * Стенд аппаратно нестабилен под длительной нагрузкой (MCE/Kernel-Power 41); замеры
   выполнены с `-t 2` — это влияет на абсолютные tg-цифры.
 
 ## Лицензия
 
-MIT — см. [LICENSE](LICENSE). Сторонние компоненты (llama.cpp, ROCm/rocBLAS/Tensile) —
+MIT — см. [LICENSE](LICENSE); уведомления по сторонним компонентам — [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Сторонние компоненты (llama.cpp, ROCm/rocBLAS/Tensile) —
 MIT и в архив не входят.

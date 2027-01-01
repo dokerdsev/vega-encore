@@ -22,9 +22,10 @@ llama.cpp (`ggml-hip.dll`) и rocBLAS 7.2.1 собраны против **HIP SD
 
 ## Как устроена перекладка структуры
 
-`gen_shim.py` (в `N:\vega-hip\bringup\`, вне репозитория) парсит два заголовка —
-`hip_runtime_api.h` из **ROCm 5.7** и из **ROCm 7.2.1** — и генерирует
-`amdhip64_7_shim.c`:
+`gen_shim.py` (в этом каталоге) парсит два заголовка — `hip_runtime_api.h` из
+**ROCm 5.7** и из **ROCm 7.2.1** — и генерирует `amdhip64_7_shim.c`. Оба заголовка
+лежат рядом в `shim/headers/` (MIT, Copyright (c) 2015-2023 Advanced Micro Devices,
+Inc.; см. `THIRD_PARTY_NOTICES.md`), поэтому кодогенерация воспроизводима офлайн:
 
 * структуры копируются из заголовков **дословно** (с переименованием типов), поэтому
   размеры/выравнивание гарантированно совпадают с настоящими;
@@ -34,11 +35,28 @@ llama.cpp (`ggml-hip.dll`) и rocBLAS 7.2.1 собраны против **HIP SD
 * массивы (`name[256]`, `gcnArchName[256]`, `maxThreadsDim[3]`, …) и вложенные
   структуры копируются `memcpy`, скаляры — присваиванием.
 
+## Генерация исходника
+
+```powershell
+python .\shim\gen_shim.py
+# при необходимости: python .\shim\gen_shim.py --header7x <path> --out amdhip64_7_shim.c
+```
+
+Скрипт печатает, сколько полей сопоставлено (55 полей 5.7 → 106 полей 7.x, 52 новых
+поля остаются нулевыми) и перезаписывает `amdhip64_7_shim.c`. Сгенерированный файл
+закоммичен, так что для сборки прослойки генератор не обязателен.
+
 ## Сборка
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\shim\build-shim.ps1
 ```
+
+**Перед запуском:** `build-shim.ps1` по умолчанию берёт рабочий каталог
+`N:\vega-hip\bringup` и SDK `N:\vega-hip\rocm-7.2.1\...` — это удобства автора,
+а не требования. Передайте `-WorkDir <свой каталог>` и `-HipSdkCore <свой ROCm>`,
+если этих путей нет (см. параметры скрипта). Import-lib системной DLL скрипт
+генерирует сам.
 
 Скрипт: (1) генерирует import-lib из `C:\Windows\System32\amdhip64.dll`
 (`dumpbin /exports` → `lib /def`), (2) собирает `shim\out\amdhip64_7.dll` MSVC

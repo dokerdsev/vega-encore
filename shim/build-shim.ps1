@@ -7,6 +7,10 @@
 #   * hipGetDevicePropertiesR0600 реализуется здесь: вызов 5.7-функции + перекладка
 #     полей старой структуры в новую (сгенерировано gen_shim.py).
 #
+# ВНИМАНИЕ: значения по умолчанию содержат пути автора (N:\vega-hip\bringup,
+# N:\vega-hip\rocm-7.2.1\_rocm_sdk_core). Если у вас другая раскладка — передайте
+# -WorkDir и -HipSdkCore явно.
+#
 # Пример:
 #   powershell -ExecutionPolicy Bypass -File .\shim\build-shim.ps1
 # Результат: .\shim\out\amdhip64_7.dll (+ .def/.lib). Требует env.ps1 (MSVC) и
