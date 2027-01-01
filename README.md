@@ -1,9 +1,5 @@
 # Vega Encore
 
-<p align="center">
-  <img src="assets/avatar.png" width="168" alt="Vega Encore">
-</p>
-
 **Experimental HIP backend for llama.cpp on AMD RX Vega 56 (gfx900) under Windows.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
