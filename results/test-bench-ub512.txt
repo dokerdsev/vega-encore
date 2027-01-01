@@ -1,0 +1,14 @@
+llama-bench.exe : ggml_cuda_init: found 1 ROCm devices (Total VRAM: 8176 MiB):
+C:\Users\L-I-E-S\Documents\deepseek-harness\default-workspace\vega-encore\scripts\run-tests.ps1:61 знак:12
++     $out = & (Join-Path $bin 'llama-bench.exe') -m $q8 -p 64 -n 32 -r ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_cuda_init:...RAM: 8176 MiB)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Device 0: Radeon RX Vega, gfx900:xnack- (0x900), VMM: no, Wave Size: 64, VRAM: 8176 MiB
+| model                          |       size |     params | backend    | ngl | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | --------------: | -------------------: |
+| qwen2 1B Q8_0                  | 500.79 MiB |   494.03 M | ROCm       |  99 |       2 |            pp64 |       1861.99 ± 0.00 |
+| qwen2 1B Q8_0                  | 500.79 MiB |   494.03 M | ROCm       |  99 |       2 |            tg32 |        206.00 ± 0.00 |
+
+build: e7dc1b7 (3)

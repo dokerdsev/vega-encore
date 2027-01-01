@@ -1,110 +1,110 @@
-# Патчи
+# Patches
 
 ## 0001-hip-gfx900-diagnostics.patch
 
-Единственный патч, который имеет смысл на текущем стеке: **диагностика случая
-«HIP runtime не даёт устройство»**. Сейчас llama.cpp в этой ситуации молча уходит на
-CPU (именно это наблюдается с официальной ROCm-сборкой на gfx900), а пользователь не
-понимает, почему `-ngl 99` не даёт ускорения.
+The only patch that makes sense on the current stack: **diagnostics for the case
+"the HIP runtime does not expose the device"**. Today llama.cpp in this situation silently
+falls back to CPU (which is exactly what is observed with the official ROCm build on gfx900),
+and the user does not understand why `-ngl 99` gives no speedup.
 
-Патч трогает одно место — `ggml_cuda_init()` в `ggml/src/ggml-cuda/ggml-cuda.cu`
-(+19 строк относительно `v1.2.0`, только под `#if defined(GGML_USE_HIP)`) и закрывает
-**оба** режима отказа HIP runtime, наблюдаемых на gfx900/Windows:
+The patch touches one place — `ggml_cuda_init()` in `ggml/src/ggml-cuda/ggml-cuda.cu`
+(+19 lines relative to `v1.2.0`, only under `#if defined(GGML_USE_HIP)`) — and covers
+**both** failure modes of the HIP runtime observed on gfx900/Windows:
 
-| Режим отказа | Что делает патч | Пример на стенде |
+| Failure mode | What the patch does | Example on the test bench |
 |---|---|---|
-| `hipGetDeviceCount()` вернул ошибку (например, 7.1.1: код 100 «no ROCm-capable device») | в существующую `ERROR`-запись инициализации вклеивается условная подсказка «…; if this is a gfx900 (RX Vega 56/64): gfx900 on Windows needs the amdhip64_7.dll shim over the driver HIP 5.7 runtime, see shim/README.md» | `llama-cli --list-devices` печатает подсказку и `(none)` (exit 0) |
-| `hipGetDeviceCount()` вернул успех, но устройств 0 | добавляется `WARN` «HIP runtime reported 0 devices… gfx900 needs the amdhip64_7.dll shim over the driver HIP 5.7 runtime, see shim/README.md» | печатается при любом runtime, отдающем 0 без ошибки |
+| `hipGetDeviceCount()` returned an error (for example, 7.1.1: code 100 "no ROCm-capable device") | a conditional hint is appended to the existing initialization `ERROR` record: "…; if this is a gfx900 (RX Vega 56/64): gfx900 on Windows needs the amdhip64_7.dll shim over the driver HIP 5.7 runtime, see shim/README.md" | `llama-cli --list-devices` prints the hint and `(none)` (exit 0) |
+| `hipGetDeviceCount()` returned success, but there are 0 devices | a `WARN` is added: "HIP runtime reported 0 devices… gfx900 needs the amdhip64_7.dll shim over the driver HIP 5.7 runtime, see shim/README.md" | printed with any runtime that reports 0 without an error |
 
-Формулировка условная («if this is a gfx900»), потому что в error-ветку попадает любая
-ошибка счёта устройств (нет драйвера, неподдерживаемая GPU, …) — подсказка не должна
-уводить по ложному следу.
+The wording is conditional ("if this is a gfx900"), because any device-count error
+(no driver, unsupported GPU, …) reaches the error branch — the hint must not
+lead you down a false trail.
 
-Почему подсказка вклеена в ту же `ERROR`-запись, а не отдельным `WARN` (выяснено
-экспериментально, 6 прогонов): обработчик `--list-devices` (`common/arg.cpp:2735-2737`)
-перечисляет устройства и сразу `exit(0)`, а логгер llama-common асинхронный
-(`common/log.cpp`; в исходниках прямо написано, что записи могут теряться перед
-выходом) — вторая, отдельно поставленная в очередь запись не успевает сброситься.
-Поэтому подсказка — часть одной `ERROR`-записи, и она видна гарантированно.
-Про обрезку записей по 256 символов в первой версии комментария было написано
-**ошибочно** (логгер расширяет буфер); независимое ревью это поймало, формулировка
-исправлена. Подробности — `README.md` (Build from source) и `notes/release-review.md`.
+Why the hint is folded into the same `ERROR` record rather than a separate `WARN` (established
+experimentally, 6 runs): the `--list-devices` handler (`common/arg.cpp:2735-2737`)
+enumerates the devices and immediately `exit(0)`, while the llama-common logger is asynchronous
+(`common/log.cpp`; the sources say outright that records may be lost before
+exit) — a second record queued separately does not have time to flush.
+That is why the hint is part of a single `ERROR` record, and it is guaranteed to be visible.
+The bit about truncating records at 256 characters was written **erroneously** in the first
+version of the comment (the logger grows the buffer); an independent review caught this and the
+wording was corrected. Details — `README.md` (Build from source) and `notes/release-review.md`.
 
-### Проверка
+### Verification
 
-Патч применён к тегу `v1.2.0` и собран в реальную HIP-сборку под gfx900:
-`N:\vega-hip\build\hip\bin\ggml-hip.dll` (127.58 MB, device-код gfx900).
+The patch was applied to the `v1.2.0` tag and built into a real HIP build for gfx900:
+`N:\vega-hip\build\hip\bin\ggml-hip.dll` (127.58 MB, device code gfx900).
 
 ```powershell
-# 1) применимость к чистому v1.2.0 (commit 7b923e6)
-git -C <путь-к-llama.cpp> worktree add --detach <tmp> 7b923e6
+# 1) applicability to a clean v1.2.0 (commit 7b923e6)
+git -C <path-to-llama.cpp> worktree add --detach <tmp> 7b923e6
 git -C <tmp> apply --check patches\0001-hip-gfx900-diagnostics.patch
 #   → exit 0, 1 file changed, 19 insertions(+)
-git -C <путь-к-llama.cpp> worktree remove --force <tmp>
+git -C <path-to-llama.cpp> worktree remove --force <tmp>
 
-# 2) поведение собранного бинарника (PATH = нужный HIP runtime + его libraries_custom\bin)
-#    7.2.1: краш 0xC0000005 (падение до печати) — ожидаемо, регрессия runtime
-#    7.1.1: exit 0, "(none)" + подсказка про gfx900/шим из патча
+# 2) behaviour of the built binary (PATH = the required HIP runtime + its libraries_custom\bin)
+#    7.2.1: crash 0xC0000005 (fails before printing) — expected, a runtime regression
+#    7.1.1: exit 0, "(none)" + the hint about gfx900/the shim from the patch
 llama-cli.exe --list-devices
 ```
 
-Сырые логи: `results/hip-runtime-721-listdevices.txt`,
-`results/hip-runtime-711-listdevices.txt`; полная сборка —
+Raw logs: `results/hip-runtime-721-listdevices.txt`,
+`results/hip-runtime-711-listdevices.txt`; the full build —
 `results/hip-build.txt`, `README.md` (Build from source).
 
-### Замечание о сборке, а не о коде
+### A note about the build, not the code
 
-Часть «патчей под gfx900» не нужна самому llama.cpp, но нужна **сборочной
-конфигурации** (в upstream-коде это не исправлено, поэтому живёт в
-`scripts/build-hip-artifacts.ps1`, а не в patch-файле):
+Part of the "patches for gfx900" is not needed by llama.cpp itself but is needed by the **build
+configuration** (it is not fixed in the upstream code, which is why it lives in
+`scripts/build-hip-artifacts.ps1` rather than in the patch file):
 
-1. `GGML_HIP` на WIN32 принудительно ставит `CXX_IS_HIPCC=TRUE` и **не прокидывает**
-   `GPU_TARGETS` в `CMAKE_HIP_ARCHITECTURES` → без явного `--offload-arch=gfx900`
-   `hipcc` молча собирает device-код под **gfx906**;
-2. `hipcc.exe` на Windows ломает экранированные кавычки в `-D`-макросах
-   (`GGML_CUDA_FA_QUANTS="…"`) → лечение: `CMAKE_CXX_COMPILER=clang++.exe --hip-path=<core>`
-   (и это в разы быстрее);
-3. CMake 4.4 запрещает смешивать MSVC (C) и Clang (C++/HIP);
-4. в wheel-раскладке ROCm `HIP_PLATFORM` не определяется (`hip-config.cmake` ждёт
-   `hipconfig --platform`, а в распаковке переменная не выставлена) → лечится
+1. On WIN32 `GGML_HIP` forcibly sets `CXX_IS_HIPCC=TRUE` and **does not pass**
+   `GPU_TARGETS` to `CMAKE_HIP_ARCHITECTURES` → without an explicit `--offload-arch=gfx900`
+   `hipcc` silently builds device code for **gfx906**;
+2. `hipcc.exe` on Windows breaks escaped quotes in `-D` macros
+   (`GGML_CUDA_FA_QUANTS="…"`) → the fix: `CMAKE_CXX_COMPILER=clang++.exe --hip-path=<core>`
+   (and it is many times faster as well);
+3. CMake 4.4 forbids mixing MSVC (C) and Clang (C++/HIP);
+4. in the wheel layout of ROCm `HIP_PLATFORM` is not detected (`hip-config.cmake` waits for
+   `hipconfig --platform`, but the variable is not set in the unpacked tree) → fixed by
    `$env:HIP_PLATFORM='amd'`;
-5. три wheel-префикса (`_rocm_sdk_core`/`_devel`/`_libraries_custom`) не совпадают с
-   ожиданиями `hip-targets.cmake`/`hipblas-targets.cmake` → хардлинки (без прав
-   администратора).
+5. the three wheel prefixes (`_rocm_sdk_core`/`_devel`/`_libraries_custom`) do not match the
+   expectations of `hip-targets.cmake`/`hipblas-targets.cmake` → hardlinks (without
+   administrator rights).
 
-Подробный разбор с ошибками и логами — `README.md` (Build from source) и `results/`.
+A detailed analysis with errors and logs — `README.md` (Build from source) and `results/`.
 
-## Почему больше патчей нет
+## Why there are no more patches
 
-ТЗ предполагает переписать ядра под gfx900 (half2-распаковка, LDS-тайлы, wave64,
-MMQ/MMVQ для Q5_K_M и IQ1_*). В llama.cpp v1.2.0 это **уже сделано upstream**:
+The specification assumes rewriting the kernels for gfx900 (half2 unpacking, LDS tiles, wave64,
+MMQ/MMVQ for Q5_K_M and IQ1_*). In llama.cpp v1.2.0 this is **already done upstream**:
 
-* `GGML_CUDA_CC_VEGA` и физический wave64 — `common.cuh:64,236`;
-* решение «gfx900: плотные матрицы — dequant + hipBLAS, MMQ только для MoE» —
+* `GGML_CUDA_CC_VEGA` and physical wave64 — `common.cuh:64,236`;
+* the decision "gfx900: dense matrices — dequant + hipBLAS, MMQ only for MoE" —
   `mmq.cu:525-530`;
-* GCN-конфигурации MMQ — `mmq-config-gcn.cuh`, `mmq-config.cuh:146`;
-* GCN-параметры MMVQ — `mmvq.cu:105,126,157,538`;
+* GCN configurations of MMQ — `mmq-config-gcn.cuh`, `mmq-config.cuh:146`;
+* GCN parameters of MMVQ — `mmvq.cu:105,126,157,538`;
 * dequantize IQ1_S/IQ1_M — `convert.cu:228-238,390-405,567-570`;
-* GCN-ветка FlashAttention — `fattn.cu:304`.
+* the GCN branch of FlashAttention — `fattn.cu:304`.
 
-Подробная карта — `docs/development-story.md`.
+A detailed map — `docs/development-story.md`.
 
-Дублировать эти пути патчами означало бы поддерживать форк ради функциональности,
-которая уже есть. Реальный блокер находится ниже уровня llama.cpp — в HIP runtime
-(см. `docs/development-story.md`), и патчами llama.cpp он не решается.
+Duplicating these paths with patches would mean maintaining a fork for functionality
+that already exists. The real blocker sits below the llama.cpp level — in the HIP runtime
+(see `docs/development-story.md`), and it cannot be solved with llama.cpp patches.
 
-## Что патчить, если runtime gfx900 появится
+## What to patch if a gfx900 runtime appears
 
-**Обновление v1.0.0:** runtime gfx900 на Windows уже доступен — через драйверный
-HIP 5.7 + прослойку `amdhip64_7.dll` (`docs/development-story.md`), а prefill без rocBLAS
-закрыт пересборкой с `-DGGML_CUDA_FORCE_MMQ`. Пункт 1 ниже (сборка без
-rocblas/hipblas) практически заменён FORCE_MMQ; остаются WDDM-бюджет и порог ubatch.
+**v1.0.0 update:** a gfx900 runtime on Windows is already available — via the driver
+HIP 5.7 + the `amdhip64_7.dll` shim (`docs/development-story.md`), and prefill without rocBLAS
+is covered by rebuilding with `-DGGML_CUDA_FORCE_MMQ`. Item 1 below (a build without
+rocblas/hipblas) is practically superseded by FORCE_MMQ; what remains is the WDDM budget and the ubatch threshold.
 
-1. `GGML_HIP_NO_ROCBLAS` — сборка без `rocblas`/`hipblas` для случая, когда в
-   HIP SDK нет gfx900-Tensile-ядер. Проверено на v1.2.0: такой опции в upstream нет
-   (0 совпадений по `GGML_HIP_NO_ROCBLAS`), а `ggml/src/ggml-hip/CMakeLists.txt:46-48`
-   жёстко требует `find_package(hip/hipblas/rocblas REQUIRED)` и линкует
-   `roc::rocblas roc::hipblas` (строка 140). Отсутствие gfx900-ядер в поставке
-   подтверждено измерением: см. `notes/tensile-gfx900-report.md`.
-2. Проверка бюджета WDDM (`D3DKMTQueryVideoMemoryInfo`) перед де-квантом в FP16.
-3. Настраиваемый порог `ubatch` для выбора MMQ/hipBLAS вместо жёсткой эвристики.
+1. `GGML_HIP_NO_ROCBLAS` — a build without `rocblas`/`hipblas` for the case when the
+   HIP SDK has no gfx900 Tensile kernels. Verified on v1.2.0: there is no such option upstream
+   (0 matches for `GGML_HIP_NO_ROCBLAS`), while `ggml/src/ggml-hip/CMakeLists.txt:46-48`
+   hard-requires `find_package(hip/hipblas/rocblas REQUIRED)` and links
+   `roc::rocblas roc::hipblas` (line 140). The absence of gfx900 kernels in the distribution
+   is confirmed by measurement: see `notes/tensile-gfx900-report.md`.
+2. Checking the WDDM budget (`D3DKMTQueryVideoMemoryInfo`) before de-quantizing to FP16.
+3. A configurable `ubatch` threshold for choosing MMQ/hipBLAS instead of a hard-coded heuristic.

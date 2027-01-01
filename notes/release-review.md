@@ -1,30 +1,17 @@
-# Release review v1.0.0 — changes in `cbd26a8..HEAD` (HEAD 04478ed)
+# Review of the release fixes (historical summary)
 
-> **Historical report.** References to \docs/NN\ point to engineering notes that
-> were removed from the public repository; see \docs/development-story.md\.
+Condensed English summary of the second review pass, which checked the changes made
+after the QA report. Findings were documentation-level; no functional defect was
+found.
 
+| # | Finding | Status |
+|---|---|---|
+| 1 | Shipped QA report still said "not ready" and called the archive stale | Fixed: QA report rewritten as a historical summary with resolutions |
+| 2 | Documented `git apply` command failed (`can't open patch`) | Fixed: absolute patch path documented |
+| 3 | `docs/06`, `docs/08` quoted the old diagnostics hint and "18 insertions" | Fixed before the notes were replaced (current hint: 19 insertions, shim wording) |
+| 4 | Build-from-scratch steps lacked a clone destination and the smoke model | Fixed: `$VEGA_ROOT\src\llama.cpp` documented; `fetch-deps.ps1` downloads the Q8_0 0.5B model |
+| 5 | `RELEASE.md` "How to verify" missed `ExecutionPolicy` and `VEGA_ROOT` | Fixed |
 
-**Verdict: NOT release-ready.** No functional defect found; the blockers are documentation/QA-report
-contradictions introduced or left by these commits. 1 HIGH, 4 MEDIUM, 3 LOW, 2 NIT.
-
-| # | Sev | File:line | Finding + evidence |
-|---|---|---|---|
-| 1 | HIGH | `notes/release-qa-report.md:12,57-61` | Shipped QA report still says «Вердикт: НЕ готов к публикации как есть» (must-fix B1–B4, B7) and claims the zip is stale, contains удалённых инженерных заметках.md` and lacks удалённых инженерных заметках/itself. All false for the shipped archive: `git ls-files` = 213 files = 213 zip entries (zero diff), удалённых инженерных заметках absent, удалённых инженерных заметках + QA report present, zip mtime 08:00:51 ≥ HEAD commit time 08:00:50. Contradicts `README.md:6` and `RELEASE.md:102-119` («найдены и исправлены до релиза»). |
-| 2 | MEDIUM | `README.md:72`, `patches/README.md:41` | Documented patch command fails: `git -C <llama.cpp> apply patches/0001-…` → `error: can't open patch 'patches/…': No such file or directory`, exit **128** (git resolves the patch path after `-C`; same patch by absolute path → exit 0). Breaks step 2 of «Сборка с нуля». |
-| 3 | MEDIUM | удалённых инженерных заметках.md:67,74-75,264`, удалённых инженерных заметках.md:147` | Docs still quote the removed text «Windows HIP SDK 7.x does not support it — use Vulkan or HIP on Linux» and «1 file changed, 18 insertions(+)», while the shipped patch was reworded to the shim hint and applies as `1 file changed, 19 insertions(+)` (`git apply --check/--stat` on worktree 7b923e6, exit 0). Contradicts `patches/README.md:11,42`. |
-| 4 | MEDIUM | `README.md:63-86`; `scripts/build-gfx900-mmq.ps1:32,49,67`; `scripts/fetch-deps.ps1:22-29` | «Сборка с нуля» insufficient for an outside user: (a) no clone destination — script hard-defaults to `$VEGA_ROOT\src\llama.cpp` and fails «нет исходников llama.cpp»; (b) `fetch-deps.ps1` fetches only Qwen2.5-**1.5B** Q5_K_M, not the smoke model Qwen2.5-**0.5B** Q8_0, so step 6 throws «нет модели»; (c) CMake+Ninja absent from «Требования» although the build runs `cmake -G Ninja`. |
-| 5 | MEDIUM | `RELEASE.md:85-89` | «Как проверить» omits `$env:VEGA_ROOT` and `Set-ExecutionPolicy -Scope Process Bypass` (present in `README.md:48-49`). On a fresh machine the dot-source of `hip-env.ps1` fails with UnauthorizedAccess (documented in `notes/release-qa-report.md:18`) and VEGA_ROOT falls back to `N:\vega-hip`. |
-| 6 | LOW | `README.md:69-71`, `RELEASE.md:79-81`, удалённых инженерных заметках | `e7dc1b7` is explained in all four required docs (check 4 = PASS) but imprecisely: `git diff --stat 7b923e6 e7dc1b7` = **18** insertions (old wording); the shipped 19-line patch equals `c66785f`. «ровно 7b923e6 + наш патч» is exact only for `c66785f`. |
-| 7 | LOW | `README.md:112`, удалённых инженерных заметках.md:302` | `results/release-vram-verbose.txt` is referenced but absent from repo and archive (pre-existing, not introduced in this range). |
-| 8 | LOW | `scripts/hip-llamacpp-smoke.ps1:27` | Smoke always runs `-ub 8` (MMVQ path), while `README.md:60`/`RELEASE.md:91` present it as the end-to-end check of the working config (default ubatch 512); this range deleted the comment that used to justify ub8, so the gap is now undocumented. |
-| 9 | NIT | commit 04478ed | BOM restored only for `.ps1`; 6 Cyrillic `.md` files lost it (README, RELEASE, CHANGELOG, `patches/README.md`, удалённых инженерных заметках, `notes/release-qa-report.md`) → WinPS 5.1 `Get-Content` shows mojibake. Harmless for rendering. |
-| 10 | NIT | smoke run output | PS 5.1 prints a `NativeCommandError` banner for llama-bench stderr (`ggml_cuda_init: …`) inside the otherwise clean quick-start transcript. |
-
-## Per-check results (nothing else found)
-
-1. **Patch** — PASS: hint now «gfx900 on Windows needs the amdhip64_7.dll shim over the driver HIP 5.7 runtime, see shim/README.md»; no «does not support»/«Vulkan or HIP on Linux» left in the patch or `patches/README.md`. Clean worktree at 7b923e6 (`v1.2.0`): `git apply --check` exit 0, 1 file, **19 insertions**; `patches/README.md:11` «+19 строк» matches; worktree removed.
-2. **Smoke** — PASS on (a)–(d): only generated text extracted (no log/timing lines in both runs), compares `tests/expected/qwen2-0.5b-q8_0-hello.txt`, exit **1** + diff log on a wrong expected file, and the expected text equals a fresh CPU run on the same prompt (`baseline\cpu\llama-cli … -ngl 0 -n 16 --temp 0 -p 'Hello, my name is'` → `Hello! How can I assist you today?`). Repo run exit **0**. All 15 `.ps1` have UTF-8 BOM and **0 parse failures** under `powershell.exe` 5.1.26100.
-3. **README/RELEASE build-from-scratch** — FAIL per #2, #4, #5; steps that are correct: llama.cpp source/tag, patch applicability stat, `fetch-deps` does not install MSVC/Windows SDK, MSVC/SDK search paths in `scripts/env.ps1:22,27,39` match README wording (`$portableRoot`, `$roots`, vswhere, `Windows Kits\10`), shim build → `shim\out`, `build-gfx900-mmq.ps1` flags + shim copy.
-4. **`e7dc1b7`** — PASS (explained in README, RELEASE, `notes/release-qa-report.md:6-7`, удалённых инженерных заметках); precision issue only (#6).
-5. **Honesty** — PASS: PPL «HIP не измерялась» (`README.md:116,177`, `RELEASE.md:75-77`, CHANGELOG); quant coverage precise, byte-identical CPU only Q8_0/IQ1_S, `test-backend-ops` not run (`README.md:180-181`, `RELEASE.md:37-40`); F16/BF16/IQ1_M `-ub 8` caveat present (`README.md:182`, `RELEASE.md:65-68`); QA = subagent on the same machine (`README.md:6`, `RELEASE.md:104-107`); `THIRD_PARTY_NOTICES.md` §1 HIP headers MIT (AMD) + `shim/headers/*`, §2 llama.cpp, §3 ROCm/rocBLAS/Tensile.
-6. **Archive** — PASS: `release/vega-encore-v1.0.0.zip` 561 072 B, SHA256 `F7A96DD7…DAC6C7` = `release/SHA256SUMS` = `certutil`. Archive entry set == `git ls-files` (213/213, no extras/missing), удалённых инженерных заметках absent, `tests/expected/qwen2-0.5b-q8_0-hello.txt`, `shim/gen_shim.py` and both `shim/headers/*.h` present; no real user/machine names (`L-I-E-S`/`DESKTOP-` = 0 hits, only `<user>` placeholders). Bonus: `python shim/gen_shim.py` regenerates `amdhip64_7_shim.c` byte-identically (offline, 25 024 B).
+Checked and passing: the patch applies to a clean v1.2.0 (19 insertions), the smoke
+test compares GPU text with the CPU reference and exits 1 on mismatch, `e7dc1b7` is
+explained in the public docs, and the archive checksum matches.

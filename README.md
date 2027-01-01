@@ -194,6 +194,8 @@ Both scripts exit non-zero on failure and write their logs to `results/`.
    ```
 
    This configures CMake with `-mcode-object-version=4 --no-offload-compress
+  (`--no-offload-compress` is kept for compatibility; the current clang++ reports it
+  as unused, so it has no effect on this toolchain)
    -DGGML_CUDA_FORCE_MMQ`, builds `llama-cli`, `llama-bench`, and `llama-server`,
    and copies the shim next to them.
 

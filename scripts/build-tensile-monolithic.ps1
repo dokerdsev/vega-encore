@@ -10,9 +10,9 @@ param(
     [string]$TensileVenv   = 'N:\vega-hip\tensile-gfx900\venv',
     [string]$LogicDir      = 'N:\vega-hip\tensile-gfx900\rocBLAS\library\src\blas3\Tensile\Logic\asm_full\vega10',
     [string]$OutDir        = 'N:\vega-hip\tensile-gfx900\tuned',
-    [string]$MsvcDir       = 'N:\toolchain\msvc\Contents\VC\Tools\MSVC\14.44.35207',
-    [string]$WinSdkDir     = 'N:\toolchain\winsdk\c',
-    [string]$WinSdkVersion = '10.0.28000.0',
+    [string]$MsvcDir       = $(if ($env:VEGA_MSVC_ROOT) { $env:VEGA_MSVC_ROOT } else { 'N:\toolchain\msvc\Contents\VC\Tools\MSVC\14.44.35207' }),
+    [string]$WinSdkDir     = $(if ($env:VEGA_WINSDK_ROOT) { $env:VEGA_WINSDK_ROOT } else { 'N:\toolchain\winsdk\c' }),
+    [string]$WinSdkVersion = $(if ($env:VEGA_WINSDK_VERSION) { $env:VEGA_WINSDK_VERSION } else { '10.0.28000.0' }),
     [string]$Architecture  = 'gfx900',
     [int]$Jobs             = 6
 )
@@ -29,6 +29,14 @@ foreach ($p in $core, $devel, $custom, $LogicDir) {
 }
 if (-not (Test-Path $exe)) { throw "TensileCreateLibrary.exe not found: $exe" }
 if (-not (Test-Path $MsvcDir)) { throw "MSVC directory not found: $MsvcDir" }
+$sdkInclude = Join-Path $WinSdkDir "Include\$WinSdkVersion"
+if (-not (Test-Path $sdkInclude)) {
+    $candidates = Get-ChildItem (Join-Path $WinSdkDir 'Include') -Directory -ErrorAction SilentlyContinue |
+        Sort-Object Name -Descending
+    if (-not $candidates) { throw "Windows SDK include directory not found under $WinSdkDir" }
+    $WinSdkVersion = $candidates[0].Name
+    Write-Host "Windows SDK $WinSdkVersion selected from $WinSdkDir"
+}
 
 $libraryOut = Join-Path $OutDir 'library'
 New-Item -ItemType Directory -Force $OutDir | Out-Null

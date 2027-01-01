@@ -21,7 +21,7 @@ function Prepend-Path([string]$p) {
 
 function Find-Msvc {
     $candidates = @()
-    $portableRoot = 'N:\toolchain\msvc\Contents\VC\Tools\MSVC'
+    $portableRoot = if ($env:VEGA_MSVC_ROOT) { $env:VEGA_MSVC_ROOT } else { 'N:\toolchain\msvc\Contents\VC\Tools\MSVC' }
     if (Test-Path $portableRoot) {
         $candidates += Get-ChildItem $portableRoot -Directory | Sort-Object Name -Descending |
             ForEach-Object { Join-Path $_.FullName 'bin\Hostx64\x64\cl.exe' }
@@ -38,7 +38,7 @@ function Find-Msvc {
 }
 
 function Find-Winsdk {
-    $roots = @('C:\Program Files (x86)\Windows Kits\10', 'N:\toolchain\winsdk\c')
+    $roots = @('C:\Program Files (x86)\Windows Kits\10', $(if ($env:VEGA_WINSDK_ROOT) { $env:VEGA_WINSDK_ROOT } else { 'N:\toolchain\winsdk\c' }))
     foreach ($root in $roots) {
         $lib = Join-Path $root 'Lib'
         if (-not (Test-Path $lib)) { continue }
