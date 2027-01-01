@@ -14,9 +14,14 @@ $VegaRoot = if ($env:VEGA_ROOT) { $env:VEGA_ROOT } else { 'N:\vega-hip' }
 $HipBin   = Join-Path $VegaRoot 'build\hip\bin'
 $LibsBin  = Join-Path $VegaRoot 'rocm-7.2.1\_rocm_sdk_libraries_custom\bin'
 $CoreBin  = Join-Path $VegaRoot 'rocm-7.2.1\_rocm_sdk_core\bin'
-$Tensile  = Join-Path $VegaRoot 'tensile-gfx900\full-out\library'
+$TensileTuned = Join-Path $VegaRoot 'tensile-gfx900\tuned\library'
+$Tensile      = Join-Path $VegaRoot 'tensile-gfx900\full-out\library'
+if (Test-Path $TensileTuned) { $Tensile = $TensileTuned }
 
 $env:PATH = "$HipBin;$LibsBin;$CoreBin;" + $env:PATH
+foreach ($p in $HipBin, $LibsBin) {
+    if (-not (Test-Path $p)) { throw "HIP environment incomplete: $p not found (check VEGA_ROOT)" }
+}
 if (Test-Path $Tensile) { $env:ROCBLAS_TENSILE_LIBPATH = $Tensile }
 $env:ROCBLAS_USE_HIPBLASLT = '0'
 

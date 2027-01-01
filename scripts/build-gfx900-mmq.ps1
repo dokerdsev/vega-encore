@@ -93,13 +93,10 @@ Step 'Прослойка amdhip64_7.dll'
 if ($SkipShimCopy) { Info 'пропущено (-SkipShimCopy)' }
 else {
     $shimSrc = Join-Path $projectRoot 'shim\out\amdhip64_7.dll'
-    if (-not (Test-Path $shimSrc)) { $shimSrc = Join-Path (Join-Path $VegaRoot 'build\hip\bin') 'amdhip64_7.dll' }
-    if (Test-Path $shimSrc) {
-        Copy-Item $shimSrc (Join-Path $bin 'amdhip64_7.dll') -Force
-        Info "скопирована: $shimSrc"
-    } else {
-        Write-Host '    ВНИМАНИЕ: не найден amdhip64_7.dll. Соберите shim/build-shim.ps1 и повторите.' -ForegroundColor Yellow
-    }
+    if (-not (Test-Path $shimSrc)) { Fail "нет shim\out\amdhip64_7.dll — соберите shim/build-shim.ps1 и повторите" }
+    $shimDst = Join-Path $bin 'amdhip64_7.dll'
+    if ($shimSrc -ne $shimDst) { Copy-Item $shimSrc $shimDst -Force }
+    Info "скопирована: $shimSrc"
 }
 
 Write-Host ''

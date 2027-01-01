@@ -67,7 +67,9 @@ under Windows, using the driver-shipped HIP 5.7 runtime.
 ### Known issues
 
 - Prefill is 17–23 % slower than Vulkan on this hardware.
-- rocBLAS `T,N` (`Bljk`) dispatch fails; forced MMQ is required.
+- rocBLAS `T,N` (`Bljk`) dispatch fails with the lazy Tensile catalog; fixed on
+  `main` with a monolithic catalog (see `docs/rocblas-gfx900-fix.md`). Forced MMQ
+  is the default in v1.0.0.
 - F16 / BF16 / IQ1_M with ubatch > 8 are expected to fail (use `-ub 8`).
 - `-fa off` with ubatch > 8 crashes in rocBLAS.
 - Perplexity on HIP was not measured.

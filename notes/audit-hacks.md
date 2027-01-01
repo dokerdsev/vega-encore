@@ -1,0 +1,49 @@
+# Audit — remaining crutches, omissions and unverifiable claims (HEAD e321ac8, tag v1.0.0)
+
+Audit-only pass on Windows/pwsh 7 + Windows PowerShell 5.1; no builds. Counts: **4 HIGH, 12 MEDIUM, 7 LOW, 3 NIT**.
+
+| Sev | # | Where | Evidence | Suggested fix |
+|---|---|---|---|---|
+| HIGH | H1 | README.md:225-227 vs README.md:64-83 | Same file says "rocBLAS path is unusable" and "optional tuned rocBLAS path ... prefill beats Vulkan"; RELEASE.md:72-74 and CHANGELOG.md:70 repeat the stale claim | Mark the stale section superseded, or move all rocBLAS status into one place |
+| HIGH | H2 | README.md:42-52,73-77; RELEASE.md:54-63; docs/rocblas-gfx900-fix.md:70-76 | Claimed 3110.39/176.96/4945.28 pp/tg appear in **no raw log** — only in hand-written `results/rocblas-tuned-bench.txt:18-20`; raw runs are 3085.24/190.17 and 3102.48/182.09 (`results/qa-bench-hip-q8.txt:10-11`, `notes/release-qa-report.md:37-38`), Vulkan 1373.45/111.53 (`results/vulkan-bench-base.txt:7`) or 3887.39 (QA) but never 3881.00/232.41; the summary says IQ1_S/Q5_K_M were `-r 1` (`rocblas-tuned-bench.txt:22`) while README:43 claims `-r 3` for the table | Commit the raw llama-bench logs behind every table cell; fix the `-r` mismatch |
+| HIGH | H3 | scripts/hip-llamacpp-smoke.ps1:28-29 | Smoke defaults are literals `N:\vega-hip...` and ignore `$env:VEGA_ROOT`; every other script falls back to it. README.md:125 sets `VEGA_ROOT`, then step 3 runs smoke → `нет модели` on any other layout | Read `$env:VEGA_ROOT` first, like the other scripts; fail with a usage hint |
+| HIGH | H4 | scripts/hip-env.ps1:17-20 | Default `ROCBLAS_TENSILE_LIBPATH = tensile-gfx900\full-out\library` — the lazy catalog the project itself proves only registers TT (docs/rocblas-gfx900-fix.md:22-36); fix uses `tuned\library` (docs:54) and hip-env never points there | Point hip-env at `tuned\library` when present, and warn when it falls back |
+| MED | M1 | release/vega-encore-v1.0.0.zip (built from 76f5c14), git HEAD e321ac8 | Archive contains no `docs/rocblas-gfx900-fix.md`, no `scripts/build-tensile-monolithic.ps1`, no `rocblas-tuned-bench.txt` (zip listing); only note that main is ahead is docs/rocblas-gfx900-fix.md:3-4, which is itself not in the release; RELEASE.md/CHANGELOG have no "not in v1.0.0" note for the fix | Add a release-page/CHANGELOG line "Tensile fix is on main, not in v1.0.0" or cut v1.0.1 |
+| MED | M2 | tests/expected/ (only qwen2-0.5b-q8_0-hello.txt); .github absent | No CI; no `test-backend-ops`; smoke is one model/one prompt at `-ub 8`; RELEASE.md:47-48 says smoke enforces byte-identity for Q8_0 **and** IQ1_S — only Q8_0 has an expected file | Add expected files/tests for IQ1_S, FA on/off and ubatch 512, plus a CI doc-tests job |
+| MED | M3 | results/rocblas-tuned-bench.txt:27; docs/rocblas-gfx900-fix.md:65 | "`-fa off -ub 64` no longer crashes" exists only as an assertion in a hand-written summary; no raw log for that run | Commit the run log or drop the claim |
+| MED | M4 | scripts/env.ps1:15,24,41; scripts/verify-stack.ps1:158,182; scripts/build-hip-artifacts.ps1:297,304; scripts/hip_probe.py:17; shim/gen_shim.py:78; shim/build-shim.ps1:24,33; scripts/build-tensile-monolithic.ps1:9-14 | Publisher-private constants: `N:\vega-hip`, `N:\toolchain\msvc`, `N:\toolchain\winsdk\c`. `env.ps1` has **no parameters at all**, so MSVC/SDK roots cannot be overridden without editing; docs/README quick starts still pass `N:\vega-hip` | Parameterise env.ps1/verify-stack; document one root variable and make every script honour it |
+| MED | M5 | scripts/build-tensile-monolithic.ps1:9-15 | The advertised "reproducible wrapper" (docs/rocblas-gfx900-fix.md:57) hardcodes all N: paths, MSVC `14.44.35207` and SDK `10.0.28000.0`, while README.md:111 documents SDK `10.0.26100`; it never uses env.ps1 | Take `-Root`/`-MsvcDir` from env.ps1/VEGA_ROOT and validate the SDK version |
+| MED | M6 | shim/README.md (whole file), patches/README.md, script error strings | External-facing text is Russian-only: the diagnostics patch hint says "see shim/README.md", which has no English content; README.md:258 claims English docs. Script errors (`нет модели`, `не найдено`) are Russian too | Translate shim/README.md and patch README to English (or bilingual) |
+| MED | M7 | notes/release-qa-report.md:3,21-22,25,62,67,70; notes/release-review.md:3,12 | Shipped (and release-archived) notes are corrupted: filenames/words replaced by "удалённых инженерных заметках", so rows are unreadable; the QA verdict "НЕ готов к публикации" (:16) is still prominent | Rebuild the notes from clean sources or exclude them from the release |
+| MED | M8 | docs/development-story.md:45-47 | Says rocBLAS "has no usable gfx900 kernels" and forced MMQ "turned out to be faster", contradicted by the tuned path (+27 % prefill, docs/rocblas-gfx900-fix.md:74) | Update the narrative to mention the two paths |
+| MED | M9 | scripts/build-gfx900-mmq.ps1:95-102 | Shim copy falls back to `$VegaRoot\build\hip\bin` (same dir as destination → self-copy error) and only **warns** when absent, so a 40-60 min build can finish without the shim and fail at load with 0xC0000139 | Fail hard if the shim is missing; drop the self-copy fallback |
+| MED | M10 | scripts/fetch-deps.ps1:23-30,39,54 | Byte-exact pinning of 8 downloads with no checksum and no `-Version`; any upstream re-upload fails resume forever (throws after 8 attempts). Uses `C:\Windows\System32\curl.exe` (Win10 1803+) | Add SHA256 checks and a `-Root/-Version` switch; verify archive hashes |
+| MED | M11 | RELEASE.md:96-104 | "How to verify" still omits `Set-ExecutionPolicy -Scope Process Bypass` (README.md:124 has it); on a fresh PS 5.1 the dot-source fails UnauthorizedAccess (exact failure documented in notes/release-qa-report.md:28) | Add the ExecutionPolicy line to RELEASE.md |
+| MED | M12 | README.md:3-4,10-13,93-94 | "Reproducible: PowerShell build scripts" and "verified end to end" overstate: scripts assume the publisher's `N:\` layout, are Russian-only, and QA was same machine (RELEASE.md:112-114 admits it) | Scope the wording to "reproducible on the author's layout" |
+| LOW | L1 | README.md:191; CHANGELOG.md:40 | `--no-offload-compress` is sold as a required flag but the project's own build log says `clang++: warning: argument unused during compilation: '--no-offload-compress'` (`results/force-mmq-build-head.txt:6`, `results/force-mmq-build-tail.txt:4,16,34,...`); no doc explains why it is there | Drop it or document/verify what it actually changes |
+| LOW | L2 | README.md:228-231; RELEASE.md:75-77 | F16/BF16/IQ1_M "expected to fail" with `-ub 8` is asserted only; no log of the failure or of `-ub 8` working for those types | Add one recorded run, or label as "untested hypothesis" |
+| LOW | L3 | 8 tracked zero-byte files (results/hip-bench-721.txt, hip-runtime-721-listdevices.txt, t721.txt, ...) | "Raw logs behind every number" (docs/development-story.md:83) includes empty evidence files; 7.2.1 HIP results are empty | Delete empty logs or annotate why they are empty |
+| LOW | L4 | results/hip-probe-7.2.1.txt:37-45; notes/tensile-gfx900-report.md:42 | Accidental host data: unrelated crash reports (PrismLauncher `javaw.exe`, OCCT paths, event GUIDs, timestamps) and an absolute `C:\Users\<user>\AppData\...python.exe`; usernames are otherwise redacted (`<user>`) | Strip unrelated OS logs; replace absolute paths with `<VEGA_ROOT>` |
+| LOW | L5 | README.md:278; RELEASE.md:3-4 | "All source files carry SPDX headers" is false for the two bundled AMD headers and `patches/0001-*.patch` (verified: only those lack SPDX) | Reword to "all first-party source files", or state the exceptions |
+| LOW | L6 | scripts/hip-env.ps1:5-11 | Comment promises "sanity checks" / ROcBLAS setting, but paths are only printed; no `Test-Path` validation and no non-zero exit when missing | Validate paths, exit non-zero with a clear message |
+| NIT | N1 | scripts/build-gfx900-mmq.ps1:95-98 | `Copy-Item $shimSrc (Join-Path $bin ...)` can copy a file onto itself (fallback path == destination) | Guard against source == destination |
+| NIT | N2 | scripts/build-tensile-monolithic.ps1:1 | Only `.ps1` without a UTF-8 BOM (all others have one; PS 5.1 parses all 16 files OK, verified). Harmless now because the file is ASCII-only, but breaks the stated rule | Add BOM for consistency |
+| NIT | N3 | results/hip-bench-57-first.txt:2; results/hip-llamacpp-answer-57.txt:5 | Logs captured under PS 5.1 contain mojibake (`СЃС‚СЂРѕРєР°`, `в–„в–„` logo) and `NativeCommandError` banners because output encoding is not set in scripts | Set `[Console]::OutputEncoding`/`$OutputEncoding` in capture helpers |
+
+Positives verified: shim generator is byte-identical on regeneration (SHA256 55E2DAB5…, 25109 B); all 16 `.ps1` parse under Windows PowerShell 5.1; `release/SHA256SUMS` matches the zip; no real username/e-mail/`DESKTOP-` leak in tracked files (only `<user>` placeholders).
+
+## Status after the fix pass (same day)
+
+Fixed on `main`: H1 (rocBLAS wording), H2 (all tables now cite committed `results/`
+logs; benchmarks re-run with `-r 3`), H3 (smoke honours `$env:VEGA_ROOT`), H4
+(`hip-env.ps1` prefers `tuned\library`, fails on missing paths), M1 (RELEASE.md now
+says the Tensile fix is not in v1.0.0; release page gets the same note), M3 (raw
+`results/fa-off-ub64.txt`), M8 (story updated), M9/N1 (build fails hard without the
+shim; self-copy guarded), M11, L3 (empty logs removed), L5 (SPDX wording), N2 (BOM).
+
+Open backlog: M2 (CI and wider tests: IQ1_S expected file, FA on/off and ubatch 512
+coverage), M4/M5 (parameterise `env.ps1`; reuse it from the Tensile script), M6
+(translate `shim/README.md` and `patches/README.md` to English), M7 (corrupted
+shipped notes), M10 (checksums/version pinning in `fetch-deps.ps1`), L1
+(`--no-offload-compress` reported unused), L2 (F16/BF16/IQ1_M with `-ub 8` not
+recorded), L4 (host data in `results/hip-probe-7.2.1.txt`), N3 (log encoding).

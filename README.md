@@ -42,23 +42,26 @@ with generation output identical to the CPU build on the small Q8_0 and IQ1_S mo
 Measured on Windows 11, Radeon RX Vega 56, Adrenalin 31.0.21927.6001, 2 threads,
 default ubatch 512, `-r 3` (higher is better):
 
-| Model | Test | HIP | Vulkan | CPU | HIP / Vulkan |
+| Model | Test | HIP (default MMQ) | Vulkan | CPU | HIP / Vulkan |
 |---|---|---:|---:|---:|---:|
-| Qwen2.5-0.5B Q8_0 | pp512 | 3110.39 | 3881.00 | 132.66 | 0.80× |
-| Qwen2.5-0.5B Q8_0 | tg128 | 176.96 | 232.41 | 31.28 | 0.76× |
-| Qwen2.5-0.5B IQ1_S | pp512 | 3360.15 | 4038.23 | 165.60 | 0.83× |
-| Qwen2.5-0.5B IQ1_S | tg128 | 203.03 | 181.24 | 9.00 | 1.12× |
-| Qwen2.5-1.5B Q5_K_M | pp512 | 1071.72 | 1386.21 | — | 0.77× |
-| Qwen2.5-1.5B Q5_K_M | tg128 | 108.93 | 89.71 | — | 1.21× |
+| Qwen2.5-0.5B Q8_0 | pp512 | 3110.27 | 3903.69 | 132.66 | 0.80× |
+| Qwen2.5-0.5B Q8_0 | tg128 | 201.82 | 233.87 | 31.28 | 0.86× |
+| Qwen2.5-0.5B IQ1_S | pp512 | 3305.26 | 4083.38 | 165.60 | 0.81× |
+| Qwen2.5-0.5B IQ1_S | tg128 | 220.04 | 181.77 | 9.00 | 1.21× |
+| Qwen2.5-1.5B Q5_K_M | pp512 | 1069.56 | 1390.17 | — | 0.77× |
+| Qwen2.5-1.5B Q5_K_M | tg128 | 120.05 | 116.40 | — | 1.03× |
+
+Raw logs: `results/hip-mmq-*.txt` and `results/vulkan-*.txt`.
 
 **Verdict.** Functional goals are met: HIP works on gfx900, generation output is
-byte-identical to the CPU build (verified for the small Q8_0 and IQ1_S models), and memory stays far below the 7.1 GB budget.
-The original performance target (pp512 at least 15–30 % faster than Vulkan) is
-**not** met on this hardware: HIP is 17–23 % slower on prefill. Decode is at parity
-or faster for IQ1_S and Qwen2.5-1.5B, and slower for Q8_0. The reason is
-architectural: gfx900 has no dp4a or matrix cores, so the MMQ path emulates dot
-products with integer multiplies. The condensed engineering story is in
-[docs/development-story.md](docs/development-story.md); raw logs are in `results/`.
+byte-identical to the CPU build (verified for the small Q8_0 and IQ1_S models), and
+memory stays far below the 7.1 GB budget. With the default forced-MMQ build the
+prefill target (+15–30 % over Vulkan) is **not** met (HIP is about 20 % slower);
+the optional tuned rocBLAS path (below) **meets it** on 0.5B models (+25–26 %).
+Decode is at parity or faster for IQ1_S and Qwen2.5-1.5B. The reason for the
+default gap is architectural: gfx900 has no dp4a or matrix cores, so the MMQ path
+emulates dot products. Condensed engineering story:
+[docs/development-story.md](docs/development-story.md); raw logs: `results/`.
 
 
 ## Tuned rocBLAS path (optional)
@@ -72,9 +75,11 @@ measurements: [docs/rocblas-gfx900-fix.md](docs/rocblas-gfx900-fix.md).
 
 | Model | HIP rocBLAS (tuned) | HIP MMQ (default) | Vulkan | vs Vulkan |
 |---|---:|---:|---:|---:|
-| Qwen2.5-0.5B Q8_0 | 4945.28 / 198.77 | 3110.39 / 176.96 | 3881.00 / 232.41 | +27 % / −14 % |
-| Qwen2.5-0.5B IQ1_S | 5167.30 / 208.14 | 3360.15 / 203.03 | 4038.23 / 181.24 | +28 % / +15 % |
-| Qwen2.5-1.5B Q5_K_M | 1564.86 / 118.10 | 1071.72 / 108.93 | 1386.21 / 89.71 | +13 % / +32 % |
+| Qwen2.5-0.5B Q8_0 | 4916.37 / 209.97 | 3110.27 / 201.82 | 3903.69 / 233.87 | +26 % / −10 % |
+| Qwen2.5-0.5B IQ1_S | 5098.19 / 219.05 | 3305.26 / 220.04 | 4083.38 / 181.77 | +25 % / +20 % |
+| Qwen2.5-1.5B Q5_K_M | 1558.86 / 120.52 | 1069.56 / 120.05 | 1390.17 / 116.40 | +12 % / +4 % |
+
+Raw logs: `results/hip-tuned-*.txt`, `results/hip-mmq-*.txt`, `results/vulkan-*.txt`.
 
 `pp512 / tg128` in tokens per second (`-ngl 99 -t 2`, default ubatch). With the tuned
 rocBLAS path prefill beats Vulkan and `-fa off` with `ubatch > 8` no longer crashes.
@@ -222,9 +227,10 @@ Vulkan backend or point them at `llama-server`. See
 - **Prefill is slower than Vulkan in the default forced-MMQ build** (0.76–0.83×).
   The optional tuned rocBLAS path removes this gap (see above); the hardware itself
   still lacks dp4a and matrix cores.
-- **rocBLAS path is unusable.** Tensile kernels for gfx900 can be generated and
-  rocBLAS accepts them, but the `T,N` (`Bljk`) dispatch that llama.cpp needs fails.
-  The working path is forced MMQ.
+- **rocBLAS `T,N` path is broken in the default setup.** rocBLAS 7.2.1 does not
+  load the lazy Tensile catalog for gfx900, so only `T,T` dispatches while llama.cpp
+  needs `T,N`. The optional tuned rocBLAS path (see above) fixes this with a
+  monolithic catalog; the forced-MMQ build remains the reference configuration.
 - **F16 / BF16 / IQ1_M with ubatch > 8.** `GGML_CUDA_FORCE_MMQ` only routes
   quantized types through MMQ. For these types the matmul still goes to rocBLAS
   and is expected to fail; use `-ub 8` as a workaround. This was not exhaustively
@@ -275,7 +281,8 @@ results/         Raw measurement logs (text)
 
 ## License
 
-MIT — see [LICENSE](LICENSE). All source files carry SPDX headers. Third-party
+MIT — see [LICENSE](LICENSE). All first-party source files carry SPDX headers (bundled AMD HIP headers and the
+patch file are exempt). Third-party
 components are MIT as well: AMD HIP headers (bundled as generator inputs), llama.cpp
 (patch target), and ROCm/rocBLAS/Tensile. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No third-party binaries are

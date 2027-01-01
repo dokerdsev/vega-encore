@@ -67,16 +67,21 @@ Verified properties:
 
 ## Measured results
 
-llama-bench, `-ngl 99 -t 2`, pp512 / tg128, default ubatch:
+llama-bench, `-ngl 99 -t 2`, `-r 3`, pp512 / tg128, default ubatch:
 
 | Model | HIP rocBLAS (tuned) | HIP MMQ (force) | Vulkan | vs Vulkan |
 |---|---:|---:|---:|---:|
-| Qwen2.5-0.5B Q8_0 | 4945.28 / 198.77 | 3110.39 / 176.96 | 3881.00 / 232.41 | +27 % / −14 % |
-| Qwen2.5-0.5B IQ1_S | 5167.30 / 208.14 | 3360.15 / 203.03 | 4038.23 / 181.24 | +28 % / +15 % |
-| Qwen2.5-1.5B Q5_K_M | 1564.86 / 118.10 | 1071.72 / 108.93 | 1386.21 / 89.71 | +13 % / +32 % |
+| Qwen2.5-0.5B Q8_0 | 4916.37 / 209.97 | 3110.27 / 201.82 | 3903.69 / 233.87 | +26 % / −10 % |
+| Qwen2.5-0.5B IQ1_S | 5098.19 / 219.05 | 3305.26 / 220.04 | 4083.38 / 181.77 | +25 % / +20 % |
+| Qwen2.5-1.5B Q5_K_M | 1558.86 / 120.52 | 1069.56 / 120.05 | 1390.17 / 116.40 | +12 % / +4 % |
 
-This meets the project goal of +15–30 % prefill over Vulkan (0.5B models) and
-improves decode on IQ1_S and the 1.5B model.
+Raw logs: 
+esults/hip-tuned-*.txt, 
+esults/hip-mmq-*.txt, 
+esults/vulkan-*.txt.
+
+This meets the project goal of +15–30 % prefill over Vulkan on 0.5B models
+(+25–26 %) and improves decode on IQ1_S and the 1.5B model.
 
 ## Caveats
 

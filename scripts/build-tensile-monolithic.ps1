@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+﻿# SPDX-License-Identifier: MIT
 # Copyright (c) 2027 Vega Encore contributors
 #
 # Build a monolithic (non-lazy) Tensile library for gfx900 so that rocBLAS 7.2.1

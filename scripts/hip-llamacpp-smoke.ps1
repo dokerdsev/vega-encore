@@ -25,8 +25,8 @@
 
 [CmdletBinding()]
 param(
-    [string]$VegaRoot = 'N:\vega-hip',
-    [string]$Model = 'N:\vega-hip\models\Qwen2.5-0.5B-Instruct-Q8_0.gguf',
+    [string]$VegaRoot = $(if ($env:VEGA_ROOT) { $env:VEGA_ROOT } else { 'N:\vega-hip' }),
+    [string]$Model = '',
     [string]$Prompt = 'Hello, my name is',
     [int]$Ubatch = 8,
     [int]$Threads = 2,
@@ -38,6 +38,10 @@ $ErrorActionPreference = 'Continue'
 $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } elseif ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyCommand.Path } else { (Get-Location).Path }
 $projectRoot = Split-Path -Parent $scriptDir
 $bin        = Join-Path $VegaRoot 'build\hip\bin'
+if (-not $Model) { $Model = Join-Path $VegaRoot 'models\Qwen2.5-0.5B-Instruct-Q8_0.gguf' }
+if (-not (Test-Path $Model)) {
+    throw "model not found: $Model (pass -Model or set `$env:VEGA_ROOT; see README Build from source)"
+}
 $libs       = Join-Path $VegaRoot 'rocm-7.2.1\_rocm_sdk_libraries_custom\bin'
 $core       = Join-Path $VegaRoot 'rocm-7.2.1\_rocm_sdk_core\bin'
 $results    = Join-Path $VegaRoot 'results'

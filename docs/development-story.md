@@ -42,9 +42,11 @@ following an error message:
    properties structure between versions.
 2. **A compatible code object version.** The 5.7 runtime rejects newer code object
    versions for gfx900, so the GPU code is built with version 4.
-3. **A different matrix-multiplication route.** rocBLAS has no usable gfx900
+3. **A different matrix-multiplication route.** rocBLAS had no usable gfx900
    kernels for the layout llama.cpp needs. Forcing ggml's own MMQ kernels made
-   prefill work with the default batch size and turned out to be faster as well.
+   prefill work with the default batch size. Later the rocBLAS path itself was
+   repaired with a monolithic Tensile catalog (see `docs/rocblas-gfx900-fix.md`);
+   forced MMQ remains the default.
 
 At that point llama.cpp ran on the GPU: the same prompts, the same answers as the
 CPU build, and real throughput numbers.
@@ -56,7 +58,9 @@ gfx900 so rocBLAS could be used. That work succeeded in an unexpected way — th
 kernels were generated, rocBLAS accepted them, and one matrix layout worked — but
 the layout llama.cpp actually calls failed inside rocBLAS. The detour produced a
 complete, honest answer instead of a working rocBLAS path, and the forced-MMQ route
-remained the practical one.
+remained the default. A later pass found the real cause of the rocBLAS failure
+(lazy Tensile packaging that rocBLAS 7.2.1 could not dispatch) and repaired it
+with a monolithic catalog, which made rocBLAS prefill faster than Vulkan.
 
 ## The result
 

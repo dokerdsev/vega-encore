@@ -4,6 +4,10 @@
 `LICENSE` and the SPDX headers in every source file. Bundled HIP headers and the
 llama.cpp patch target are MIT as well; see `THIRD_PARTY_NOTICES.md`.
 
+**Not included in this archive:** the rocBLAS/Tensile fix documented in
+`docs/rocblas-gfx900-fix.md` landed on `main` after v1.0.0. This archive
+corresponds to commit `76f5c14` and uses the forced-MMQ configuration only.
+
 **Experimental HIP path for llama.cpp on AMD RX Vega 56 under Windows.** Validated
 on one GPU and one driver version, with a small set of quantized models. Prefill is
 slower than Vulkan; generation speed depends on the model.
@@ -70,8 +74,9 @@ gfx900 has no dp4a or matrix cores, so the MMQ path emulates dot products.
 ## Known limitations
 
 - **rocBLAS path:** Tensile kernels for gfx900 can be generated and are accepted by
-  rocBLAS (`sgemm` for T,T and N,T works), but the `T,N` (`Bljk`) dispatch that
-  llama.cpp requires fails. The working path is forced MMQ.
+  rocBLAS, but rocBLAS 7.2.1 does not load the lazy catalog, so the `T,N` dispatch
+  that llama.cpp requires fails. A monolithic Tensile catalog fixes it on `main`
+  (see `docs/rocblas-gfx900-fix.md`); this archive still uses forced MMQ.
 - **F16 / BF16 / IQ1_M with ubatch > 8:** `GGML_CUDA_FORCE_MMQ` only routes
   quantized types to MMQ. For these types the matmul still reaches rocBLAS and is
   expected to fail; use `-ub 8`. This has not been exhaustively tested.
