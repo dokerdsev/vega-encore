@@ -1,5 +1,9 @@
 # Release review v1.0.0 — changes in `cbd26a8..HEAD` (HEAD 04478ed)
 
+> **Historical report.** References to \docs/NN\ point to engineering notes that
+> were removed from the public repository; see \docs/development-story.md\.
+
+
 **Verdict: NOT release-ready.** No functional defect found; the blockers are documentation/QA-report
 contradictions introduced or left by these commits. 1 HIGH, 4 MEDIUM, 3 LOW, 2 NIT.
 

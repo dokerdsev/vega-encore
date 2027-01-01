@@ -1,5 +1,9 @@
 # Release QA — v1.0.0 (прогон субагентом на той же машине, «свежий взгляд»)
 
+> **Historical report.** References to \docs/NN\ point to engineering notes that
+> were removed from the public repository; see \docs/development-story.md\.
+
+
 Оговорка: прогон выполнялся субагентом на той же машине и драйвере, что и разработка;
 на чужом компьютере сборка не проверялась.
 
