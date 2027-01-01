@@ -1,4 +1,4 @@
-# Release QA — v1.0.0 (независимая проверка, fresh eyes)
+﻿# Release QA — v1.0.0 (независимая проверка, fresh eyes)
 
 Дата: 2027-01-01. Аудит: git HEAD `37c638d` (репо правилось параллельно; zip `release/` собран ДО
 последнего коммита). Стенд: RX Vega 56 gfx900, Adrenalin 31.0.21927.6001, HP 5.7 (`amdhip64.dll
@@ -54,7 +54,7 @@ docs/12:55 и docs/10:43 подтверждён. Корректность: greed
 4. **B4** переименование доки не завершено: `docs/12-usage-persistence.md:1` — заголовок «# 13»;
    `RELEASE.md:17,65` ссылаются на несуществующий `docs/13`.
 5. **B5** ограничение FA не задокументировано (RELEASE.md:34 звучит как «FA опциональна»).
-6. **B6 приватность**: `C:\Users\L-I-E-S` в 5 tracked-файлах (`notes/tensile-gfx900-report.md:42`,
+6. **B6 приватность**: `C:\Users\<user>` в 5 tracked-файлах (`notes/tensile-gfx900-report.md:42`,
    `results/hip-artifacts-run.txt`, `hip-bench-57-ub8.txt`, `hip-probe-7.2.1.txt`, `review-rocblas-full.txt`);
    в дереве лишние `projectNo1.zip`, `amdhip64_7_shim.obj`.
 7. **B7 воспроизводимость**: ни один скрипт не собирает рабочую конфигурацию —

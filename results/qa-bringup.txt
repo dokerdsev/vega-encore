@@ -1,4 +1,4 @@
-exit=0
+﻿exit=0
 
 ==> Драйверный HIP runtime
     OK   C:\Windows\System32\amdhip64.dll (19 434 136 байт, версия 10.0.3584.0)
@@ -14,7 +14,7 @@ ROCm        = N:\vega-hip\rocm-7.2.1\_rocm_sdk_core
     ..   экспортов найдено: 554
     OK   import-lib: N:\vega-hip\bringup\amdhip64.lib
 
-==> Компиляция ядра (C:\Users\L-I-E-S\Documents\deepseek-harness\default-workspace\vega-hip-gfx900\tests\add_arrays.hip)
+==> Компиляция ядра (C:\Users\<user>\Documents\deepseek-harness\default-workspace\vega-hip-gfx900\tests\add_arrays.hip)
     OK   exe: 164 864 байт (code object v4)
 
 ==> Запуск на driver-рантайме
