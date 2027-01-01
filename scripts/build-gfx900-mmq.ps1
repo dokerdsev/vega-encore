@@ -1,4 +1,4 @@
-# build-gfx900-mmq.ps1 — собрать РАБОЧУЮ HIP-сборку llama.cpp для gfx900 под Windows.
+﻿# build-gfx900-mmq.ps1 — собрать РАБОЧУЮ HIP-сборку llama.cpp для gfx900 под Windows.
 #
 # Конфигурация (проверена в v1.0.0):
 #   * clang++ из HIP SDK 7.2.1, --offload-arch=gfx900;
