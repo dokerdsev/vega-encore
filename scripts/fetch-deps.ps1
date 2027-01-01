@@ -3,7 +3,8 @@
 # Что качает:
 #   * ROCm/HIP SDK для Windows (wheels rocm_sdk_core / rocm_sdk_devel / rocm_sdk_libraries_custom);
 #   * официальные сборки llama.cpp (Vulkan = Baseline 2, ROCm = Baseline 1);
-#   * модель Qwen2.5-1.5B-Instruct Q5_K_M и тестовый корпус wikitext-2.
+#   * модели Qwen2.5-1.5B-Instruct Q5_K_M и Qwen2.5-0.5B-Instruct Q8_0 (smoke-тест)
+#     и тестовый корпус wikitext-2.
 #
 # Все файлы кладутся в $VEGA_ROOT (по умолчанию N:\vega-hip) и докачиваются
 # с резюмом (-C -), если загрузка была прервана.
@@ -23,6 +24,7 @@ $files = @(
     @{ Url = 'https://github.com/ggml-org/llama.cpp/releases/download/b13805/llama-b13805-bin-win-vulkan-x64.zip';         Out = 'baseline\llama-b13805-bin-win-vulkan-x64.zip';                   Size = 31227265 },
     @{ Url = 'https://github.com/ggml-org/llama.cpp/releases/download/b13805/llama-b13805-bin-win-rocm-10.0-x64.zip';       Out = 'baseline\llama-b13805-bin-win-rocm-10.0-x64.zip';                Size = 432287303 },
     @{ Url = 'https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-1.5B-Instruct-Q5_K_M.gguf';  Out = 'models\Qwen2.5-1.5B-Instruct-Q5_K_M.gguf';                      Size = 1125050624 },
+    @{ Url = 'https://huggingface.co/bartowski/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/Qwen2.5-0.5B-Instruct-Q8_0.gguf'; Out = 'models\Qwen2.5-0.5B-Instruct-Q8_0.gguf'; Size = 531068480 },
     @{ Url = 'https://huggingface.co/datasets/ggml-org/ci/resolve/main/wikitext-2-raw-v1.zip';                              Out = 'models\corpus\wikitext-2-raw-v1.zip';                           Size = 4710186 }
 )
 

@@ -13,6 +13,8 @@
 #   * прослойка amdhip64_7.dll лежит рядом с ggml-hip.dll (build\hip\bin);
 #   * DLL 7.2.1 hipblas/rocblas/rocsolver/libhipblaslt доступны (bin или PATH);
 #   * модель Q8_0 0.5B и CPU-сборка baseline\cpu (для -RegenerateExpected).
+#   * smoke по умолчанию гоняет -ub 8 (MMVQ-путь); default ubatch 512 проверяется
+#     отдельным прогоном llama-bench/llama-cli без -ub.
 #
 # Пример:
 #   powershell -ExecutionPolicy Bypass -File .\scripts\hip-llamacpp-smoke.ps1

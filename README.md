@@ -64,17 +64,24 @@ powershell -ExecutionPolicy Bypass -File .\scripts\hip-llamacpp-smoke.ps1
 
 Порядок (Windows x64, без прав администратора):
 
-1. **llama.cpp v1.2.0.** `git clone https://github.com/ggml-org/llama.cpp` и
-   `git checkout 7b923e6` (это тег v1.2.0). В upstream нет ветки `vega-gfx900` — в этом
+1. **llama.cpp v1.2.0.** Клонируйте в `$env:VEGA_ROOT\src\llama.cpp` (именно этот путь
+   по умолчанию использует `scripts/build-gfx900-mmq.ps1`):
+   `git clone https://github.com/ggml-org/llama.cpp "$env:VEGA_ROOT\src\llama.cpp"`,
+   затем `git -C "$env:VEGA_ROOT\src\llama.cpp" checkout 7b923e6` (это тег v1.2.0).
+   В upstream нет ветки `vega-gfx900` — в этом
    проекте она создавалась локально: коммиты `7de3b7f`, `e7dc1b7` (позже `c66785f`) —
    это ровно `7b923e6` **+ наш патч**. Если в логах проекта/QA встречается `e7dc1b7`,
    речь о локальной сборке v1.2.0 с патчем, а не об upstream-коммите.
-2. **Патч:** `git -C <llama.cpp> apply patches/0001-hip-gfx900-diagnostics.patch`.
+2. **Патч** (путь к патчу абсолютный: `git -C <llama.cpp>` иначе не найдёт файл):
+   `git -C "$env:VEGA_ROOT\src\llama.cpp" apply "$PWD\patches\0001-hip-gfx900-diagnostics.patch"`.
    Проверка применимости к чистому v1.2.0: `git apply --check` → `1 file changed,
    19 insertions(+)`.
+   В логах проекта встречается локальный коммит `e7dc1b7` — там патч был ещё
+   18-строчным; в релизном патче 19 строк (правка текста подсказки).
 3. **Зависимости и SDK:** `scripts/fetch-deps.ps1` (ROCm wheels 7.2.1, официальные
-   сборки llama.cpp, модель) и при необходимости `scripts/fetch-rocm.ps1 -Version 7.1.1`.
-   Компилятор эти скрипты **не ставят** — см. «Требования».
+   сборки llama.cpp, модели Qwen2.5-1.5B Q5_K_M **и Qwen2.5-0.5B Q8_0** для smoke-теста)
+   и при необходимости `scripts/fetch-rocm.ps1 -Version 7.1.1`. Компилятор и CMake/Ninja
+   эти скрипты **не ставят** — см. «Требования».
 4. **Прослойка:** `shim/build-shim.ps1` → `shim/out/amdhip64_7.dll`. Исходник
    генерируется `python shim/gen_shim.py` (офлайн, заголовки HIP 5.7.1/7.2.1 лежат в
    `shim/headers/`); готовый `amdhip64_7_shim.c` закоммичен.
@@ -99,6 +106,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\hip-llamacpp-smoke.ps1
     `N:\toolchain\msvc\Contents\VC\Tools\MSVC\<ver>\bin\Hostx64\x64\cl.exe`) и
     Windows SDK в `N:\toolchain\winsdk\c`; эти пути зашиты в `scripts/env.ps1` —
     при другой раскладке поправьте `$portableRoot` / `$roots`.
+- **CMake ≥ 3.24 и Ninja** — `fetch-deps.ps1` их не скачивает. Либо установите (pip/VS),
+  либо используйте портативные из `N:\toolchain` (как в этом проекте); `build-gfx900-mmq.ps1`
+  вызывает `cmake`/`ninja` из `PATH`.
 - Python 3.10+ — для `scripts/hip_probe.py` и `shim/gen_shim.py` (диагностика и
   кодогенерация; для самой сборки не требуется).
 

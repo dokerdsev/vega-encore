@@ -144,7 +144,7 @@ CPU-сборкой `baseline\cpu`. Это же правило внесено в 
 
 | Проверка | 7.2.1 | 7.1.1 |
 |---|---|---|
-| `llama-cli --list-devices` | краш `0xC0000005` (падение до печати) | exit 0, `(none)` + **подсказка из патча**: «gfx900 (RX Vega 56/64) is unsupported on Windows HIP SDK 7.x -- use Vulkan or HIP on Linux» |
+| `llama-cli --list-devices` | краш `0xC0000005` (падение до печати) | exit 0, `(none)` + **подсказка из патча**: «gfx900 (RX Vega 56/64): gfx900 on Windows needs the amdhip64_7.dll shim over the driver HIP 5.7 runtime, see shim/README.md» |
 | `llama-bench -p 32 -n 8 -ngl 99` | краш `0xC0000005` | exit 0, CPU-fallback: pp32 **48.8–54.1** t/s / tg8 **14.6–19.0** t/s (архивный `-r 3`: 54.05 ± 1.91 / 18.34 ± 1.17, `results/hip-bench-711-rerun.txt`; `-r 1`: 51.88/18.99, `results/hip-bench-711.txt`) |
 | `llama-server` (порт 8901) | — | стартует, `model loaded`, `/health` = `ok`, `/v1/chat/completions` → `OK`; счёт на CPU |
 

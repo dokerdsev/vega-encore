@@ -83,6 +83,8 @@ llama.cpp через **драйверный HIP 5.7 runtime** (`C:\Windows\Syste
 ## Как проверить
 
 ```powershell
+Set-ExecutionPolicy -Scope Process Bypass -Force
+$env:VEGA_ROOT = 'N:\vega-hip'     # каталог с build\, rocm-7.2.1\, models\
 . .\scripts\hip-env.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\hip-kernel-bringup.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\hip-llamacpp-smoke.ps1
