@@ -198,5 +198,7 @@ results/                      сырые логи замеров (текстом
 
 ## Лицензия
 
-MIT — см. [LICENSE](LICENSE); уведомления по сторонним компонентам — [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Сторонние компоненты (llama.cpp, ROCm/rocBLAS/Tensile) —
+**MIT** — весь код и документация репозитория (см. [LICENSE](LICENSE), SPDX-заголовки
+в исходниках). Сторонние компоненты — тоже MIT: HIP-заголовки AMD и llama.cpp;
+уведомления — [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Сторонние компоненты (llama.cpp, ROCm/rocBLAS/Tensile) —
 MIT и в архив не входят.
