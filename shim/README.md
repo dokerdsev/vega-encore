@@ -99,4 +99,4 @@ llama-bench -m Qwen2.5-0.5B-Instruct-Q8_0.gguf -p 512 -n 64 -ngl 99 -t 2
   pp512 3084.02 t/s | tg64 190.84 t/s        (ROCm backend)
 ```
 
-greedy-ответы Q8_0/IQ1_S совпали с CPU посимвольно. Без FORCE_MMQ батчи > 8 уходят в rocBLAS, а Tensile-ядер gfx900 в rocBLAS 7.2.1 нет (`TensileLibrary.dat`) — Tensile-путь остаётся альтернативой. Подробности — `docs/11-diary.md`, записи 9–11.
+greedy-ответы Q8_0/IQ1_S совпали с CPU посимвольно. Без FORCE_MMQ батчи > 8 уходят в rocBLAS, а Tensile-ядер gfx900 в rocBLAS 7.2.1 нет (`TensileLibrary.dat`) — Tensile-путь остаётся альтернативой. Подробности — `docs/development-story.md.md`, записи 9–11.
